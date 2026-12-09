@@ -1,0 +1,681 @@
+Apps in this namespace:
+frappe, erpnext, healthcare
+
+In [1]: 
+==========================================================================================
+HEALTHCARE 16 - READ ONLY INSPECTION
+SITE: medical_new.local
+COMPANY: Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary
+
+==========================================================================================
+
+1. HEALTHCARE SETTINGS
+
+==========================================================================================
+DocType: Healthcare Settings
+Module: Healthcare
+
+--- ALL SETTINGS FIELDS ---
+{"fieldname": "patient_name_by", "label": "Patient Name By", "type": "Select", "options": "Patient Name\nNaming Series\nAuto Name", "default": null, "current_value": "Patient Name", "required": 0, "read_only": 0}
+{"fieldname": "link_customer_to_patient", "label": "Link Customer to Patient", "type": "Check", "options": null, "default": "1", "current_value": 1, "required": 0, "read_only": 0}
+{"fieldname": "default_code_system", "label": "Default Code System", "type": "Link", "options": "Code System", "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "validate_nursing_checklists", "label": "Validate Nursing Checklists", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "default_google_calendar", "label": "Default Google Calendar", "type": "Link", "options": "Google Calendar", "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "collect_registration_fee", "label": "Collect Fee for Patient Registration", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "registration_item", "label": "Registration Item", "type": "Link", "options": "Item", "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "registration_fee", "label": "Registration Fee", "type": "Currency", "options": "Currency", "default": null, "current_value": 0.0, "required": 0, "read_only": 0}
+{"fieldname": "show_payment_popup", "label": "Show Payment Prompt in Appointment", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "enable_free_follow_ups", "label": "Enable Free Follow-ups", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "max_visits", "label": "Number of Patient Encounters in Valid Days", "type": "Int", "options": null, "default": null, "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "valid_days", "label": "Valid Number of Days", "type": "Int", "options": null, "default": null, "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "apply_free_follow_ups_on_encounters", "label": "Apply Free Follow-ups on Encounters", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "enable_medication_alerts", "label": "Enable Medication Alerts", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "contraindicated_alert_action", "label": "On Contraindicated", "type": "Select", "options": "Block\nWarn\nNotify", "default": "Block", "current_value": "Block", "required": 0, "read_only": 0}
+{"fieldname": "major_alert_action", "label": "On Major", "type": "Select", "options": "Block\nWarn\nNotify", "default": "Warn", "current_value": "Warn", "required": 0, "read_only": 0}
+{"fieldname": "moderate_alert_action", "label": "On Moderate", "type": "Select", "options": "Block\nWarn\nNotify", "default": "Notify", "current_value": "Notify", "required": 0, "read_only": 0}
+{"fieldname": "minor_alert_action", "label": "On Minor", "type": "Select", "options": "Block\nWarn\nNotify", "default": "Notify", "current_value": "Notify", "required": 0, "read_only": 0}
+{"fieldname": "record_alerts_from", "label": "Record Alerts From", "type": "Select", "options": "\nContraindicated\nMajor\nModerate\nMinor", "default": "Contraindicated", "current_value": "Contraindicated", "required": 0, "read_only": 0}
+{"fieldname": "allow_discharge_despite_unbilled_services", "label": "Allow Discharge Despite Unbilled Healthcare Services", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "allow_discharge_despite_pending_healthcare_services", "label": "Allow Discharge Despite Pending Healthcare Services", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "automatically_generate_billable", "label": "Automatically Generate Billable", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "do_not_bill_inpatient_encounters", "label": "Do Not Bill Patient Encounters for Inpatients", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "default_intent", "label": "Default Intent", "type": "Link", "options": "Code Value", "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "default_priority", "label": "Default Priority", "type": "Link", "options": "Code Value", "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "auto_schedule_medication_doses", "label": "Automatically Schedule Medication Doses", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "medication_dose_lead_time", "label": "Schedule Dose Before (Minutes)", "type": "Int", "options": null, "default": "30", "current_value": 30, "required": 0, "read_only": 0}
+{"fieldname": "manage_inpatient_medication_stock", "label": "Manage Inpatient Medication Stock at the Bed", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "create_lab_test_on_si_submit", "label": "Create Lab Test(s) on Sales Invoice Submission", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "create_observation_on_si_submit", "label": "Create Observation(s) on Sales Invoice Submission", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "create_sample_collection_for_lab_test", "label": "Create Sample Collection document for Lab Test", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "lab_test_approval_required", "label": "Do not print or email Lab Tests without Approval", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "employee_name_and_designation_in_print", "label": "Employee name and designation in print", "type": "Check", "options": null, "default": "1", "current_value": 1, "required": 0, "read_only": 0}
+{"fieldname": "custom_signature_in_print", "label": "Custom Signature in Print", "type": "Small Text", "options": null, "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "inpatient_visit_charge_item", "label": "Inpatient Visit Charge Item", "type": "Link", "options": "Item", "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "op_consulting_charge_item", "label": "Out Patient Consulting Charge Item", "type": "Link", "options": "Item", "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "clinical_procedure_consumable_item", "label": "Clinical Procedure Consumable Item", "type": "Link", "options": "Item", "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "income_account", "label": "Income Account", "type": "Table", "options": "Party Account", "default": null, "current_value": [], "required": 0, "read_only": 0}
+{"fieldname": "receivable_account", "label": "Receivable Account", "type": "Table", "options": "Party Account", "default": null, "current_value": [], "required": 0, "read_only": 0}
+{"fieldname": "naming_series_for_journal_entry", "label": "Naming Series for Insurance Coverage Journal Entry", "type": "Select", "options": null, "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "process_service_request_only_if_paid", "label": "Process Service Request If Billing Status Is Paid", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "send_registration_msg", "label": "Patient Registration", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "registration_msg", "label": "Registration Message", "type": "Small Text", "options": null, "default": "Hello {{doc.patient}}, Thank you for registering with  {{doc.company}}. Your ID is {{doc.name}} . Please note this ID for future reference. \nThank You!", "current_value": "Hello {{doc.patient}}, Thank you for registering with  {{doc.company}}. Your ID is {{doc.name}} . Please note this ID for future reference. \nThank You!", "required": 0, "read_only": 0}
+{"fieldname": "send_appointment_confirmation", "label": "Appointment Confirmation", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "appointment_confirmation_msg", "label": "Confirmation Message", "type": "Small Text", "options": null, "default": "Hello {{doc.patient}}, You have scheduled an appointment with {{doc.practitioner}} on {{doc.appointment_datetime}} at  {{doc.company}}.\nThank you, Good day!", "current_value": "Hello {{doc.patient}}, You have scheduled an appointment with {{doc.practitioner}} on {{doc.appointment_datetime}} at  {{doc.company}}.\nThank you, Good day!", "required": 0, "read_only": 0}
+{"fieldname": "avoid_confirmation", "label": "Avoid Confirmation", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "send_appointment_reminder", "label": "Appointment Reminder", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "appointment_reminder_msg", "label": "Reminder Message", "type": "Small Text", "options": null, "default": "Hello {{doc.patient}}, You have an appointment with {{doc.practitioner}} by {{doc.appointment_datetime}} at  {{doc.company}}.\nThank you, Good day!\n", "current_value": "Hello {{doc.patient}}, You have an appointment with {{doc.practitioner}} by {{doc.appointment_datetime}} at  {{doc.company}}.\nThank you, Good day!\n", "required": 0, "read_only": 0}
+{"fieldname": "remind_before", "label": "Remind Before", "type": "Time", "options": null, "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "sms_printed", "label": "Result Printed Message", "type": "Small Text", "options": null, "default": "Hello {{doc.patient}}, Your {{doc.lab_test_name}} result is ready with {{doc.company }}. \nThank You, Good day!", "current_value": "Hello {{doc.patient}}, Your {{doc.lab_test_name}} result is ready with {{doc.company }}. \nThank You, Good day!", "required": 0, "read_only": 0}
+{"fieldname": "sms_emailed", "label": "Result Emailed Message", "type": "Small Text", "options": null, "default": "Hello {{doc.patient}}, Your {{doc.lab_test_name}} result has been emailed to {{doc.email}}. \n{{doc.company }}. \nThank You, Good day!", "current_value": "Hello {{doc.patient}}, Your {{doc.lab_test_name}} result has been emailed to {{doc.email}}. \n{{doc.company }}. \nThank You, Good day!", "required": 0, "read_only": 0}
+{"fieldname": "default_appointment_type", "label": "Default Appointment Type", "type": "Link", "options": "Appointment Type", "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "show_diagnostics_tab", "label": "Show Diagnostics Tab on Portal", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+{"fieldname": "payment_gateway", "label": "Payment Gateway", "type": "Data", "options": null, "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "mode_of_payment", "label": "Mode of Payment", "type": "Link", "options": "Mode of Payment", "default": null, "current_value": null, "required": 0, "read_only": 0}
+{"fieldname": "collect_payment", "label": "Collect Payment on Portal", "type": "Check", "options": null, "default": "0", "current_value": 0, "required": 0, "read_only": 0}
+
+--- ACCOUNT LINK FIELDS ---
+No direct Account Link fields found.
+
+==========================================================================================
+
+2. DOCTYPES PROVIDED BY HEALTHCARE APP
+
+==========================================================================================
+Total Healthcare DocTypes: 0
+
+==========================================================================================
+
+3/4. DOCTYPE FIELD INSPECTION: Patient
+
+==========================================================================================
+Module: Healthcare
+Is Submittable: 0
+Is Child Table: 0
+
+--- METADATA FIELDS ---
+{"fieldname": "basic_info", "label": "Patient Demographics", "type": "Section Break", "options": "fa fa-user", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "naming_series", "label": "Series", "type": "Select", "options": "HLC-PAT-.YYYY.-\nER-.YYYY.-", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "first_name", "label": "First Name", "type": "Data", "options": null, "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "middle_name", "label": "Middle Name (optional)", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "last_name", "label": "Last Name", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "patient_name", "label": "Full Name", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 1}
+{"fieldname": "sex", "label": "Gender", "type": "Link", "options": "Gender", "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "blood_group", "label": "Blood Group", "type": "Select", "options": "\nA Positive\nA Negative\nAB Positive\nAB Negative\nB Positive\nB Negative\nO Positive\nO Negative", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "dob", "label": "Date of birth", "type": "Date", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "age_html", "label": "Age", "type": "HTML", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "image", "label": "Image", "type": "Attach Image", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "column_break_14", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "status", "label": "Status", "type": "Select", "options": "Active\nDisabled", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 1}
+{"fieldname": "uid", "label": "Identification Number (UID)", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "inpatient_record", "label": "Inpatient Record", "type": "Link", "options": "Inpatient Record", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "inpatient_status", "label": "Inpatient Status", "type": "Select", "options": "\nAdmission Scheduled\nAdmitted\nDischarge Scheduled", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "emergency_record", "label": "Emergency Record", "type": "Link", "options": "Emergency Record", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "report_preference", "label": "Report Preference", "type": "Select", "options": "\nEmail\nPrint", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "mobile", "label": "Mobile", "type": "Data", "options": "Phone", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 1}
+{"fieldname": "phone", "label": "Phone", "type": "Data", "options": "Phone", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "email", "label": "Email", "type": "Data", "options": "Email", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 1}
+{"fieldname": "invite_user", "label": "Invite as User", "type": "Check", "options": null, "default": "1", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "user_id", "label": "User ID", "type": "Read Only", "options": "User", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "customer_details_section", "label": "Customer Details", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "customer", "label": "Customer", "type": "Link", "options": "Customer", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "customer_group", "label": "Customer Group", "type": "Link", "options": "Customer Group", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "territory", "label": "Territory", "type": "Link", "options": "Territory", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "country", "label": "Country", "type": "Link", "options": "Country", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_24", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "default_currency", "label": "Billing Currency", "type": "Link", "options": "Currency", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "default_price_list", "label": "Default Price List", "type": "Link", "options": "Price List", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "language", "label": "Print Language", "type": "Link", "options": "Language", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "more_info", "label": "More Information", "type": "Section Break", "options": "fa fa-file-text", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "patient_details", "label": "Patient Details", "type": "Text", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "dashboard_tab", "label": "Dashboard", "type": "Tab Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "address_and_contact_tab", "label": "Address & Contact", "type": "Tab Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "address_contacts", "label": "Address and Contact", "type": "Section Break", "options": "fa fa-map-marker", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "address_html", "label": "Address HTML", "type": "HTML", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_22", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "contact_html", "label": "Contact HTML", "type": "HTML", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "sb_relation", "label": "Patient Relation", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "patient_relation", "label": "Patient Relation", "type": "Table", "options": "Patient Relation", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "medical_history_tab", "label": "Medical History", "type": "Tab Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "personal_and_social_history", "label": "Personal and Social History", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "occupation", "label": "Occupation", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_25", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "marital_status", "label": "Marital Status", "type": "Select", "options": "\nSingle\nMarried\nDivorced\nWidow", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "allergy_medical_and_surgical_history", "label": "Allergies, Medical and Surgical History", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "allergies", "label": "Allergies", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "medication", "label": "Medication", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_20", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "medical_history", "label": "Medical History", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "surgical_history", "label": "Surgical History", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "risk_factors", "label": "Risk Factors", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "tobacco_past_use", "label": "Tobacco Consumption (Past)", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "tobacco_current_use", "label": "Tobacco Consumption (Present)", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "alcohol_past_use", "label": "Alcohol Consumption (Past)", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "alcohol_current_use", "label": "Alcohol Consumption (Present)", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_32", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "surrounding_factors", "label": "Occupational Hazards and Environmental Factors", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "other_risk_factors", "label": "Other Risk Factors", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+
+--- CUSTOM FIELD RECORDS ---
+No Custom Field records found.
+
+==========================================================================================
+
+3/4. DOCTYPE FIELD INSPECTION: Practitioner
+
+==========================================================================================
+DOCTYPE NOT FOUND
+
+==========================================================================================
+
+3/4. DOCTYPE FIELD INSPECTION: Medical Department
+
+==========================================================================================
+Module: Healthcare
+Is Submittable: 0
+Is Child Table: 0
+
+--- METADATA FIELDS ---
+{"fieldname": "department", "label": "Department", "type": "Data", "options": null, "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 1}
+{"fieldname": "patient_care_type", "label": "Patient Care Type", "type": "Link", "options": "Patient Care Type", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 1}
+{"fieldname": "show_in_portal", "label": "Show in Portal", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "portal_image", "label": "Portal Image", "type": "Attach Image", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+
+--- CUSTOM FIELD RECORDS ---
+No Custom Field records found.
+
+==========================================================================================
+
+3/4. DOCTYPE FIELD INSPECTION: Sales Invoice
+
+==========================================================================================
+Module: Accounts
+Is Submittable: 1
+Is Child Table: 0
+
+--- METADATA FIELDS ---
+{"fieldname": "customer_section", "label": null, "type": "Section Break", "options": "fa fa-user", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "company", "label": "Company", "type": "Link", "options": "Company", "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "company_tax_id", "label": "Company Tax ID", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "naming_series", "label": "Series", "type": "Select", "options": "ACC-SINV-.YYYY.-\nACC-SINV-RET-.YYYY.-", "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "patient", "label": "Patient", "type": "Link", "options": "Patient", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "patient_name", "label": "Patient Name", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "customer", "label": "Customer", "type": "Link", "options": "Customer", "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "ref_practitioner", "label": "Referring Practitioner", "type": "Link", "options": "Healthcare Practitioner", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "customer_name", "label": "Customer Name", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "service_unit", "label": "Service Unit", "type": "Link", "options": "Healthcare Service Unit", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "tax_id", "label": "Tax Id", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break1", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "posting_date", "label": "Posting Date", "type": "Date", "options": null, "default": "Today", "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 1}
+{"fieldname": "posting_time", "label": "Posting Time", "type": "Time", "options": null, "default": "Now", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "set_posting_time", "label": "Edit Posting Date and Time", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "due_date", "label": "Payment Due Date", "type": "Date", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 1}
+{"fieldname": "column_break_14", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "is_pos", "label": "Include Payment (POS)", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "pos_profile", "label": "POS Profile", "type": "Link", "options": "POS Profile", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "is_consolidated", "label": "Is Consolidated", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "is_return", "label": "Is Return (Credit Note)", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "return_against", "label": "Return Against", "type": "Link", "options": "Sales Invoice", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "update_outstanding_for_self", "label": "Update Outstanding for Self", "type": "Check", "options": null, "default": "1", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "update_billed_amount_in_sales_order", "label": "Update Billed Amount in Sales Order", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "update_billed_amount_in_delivery_note", "label": "Update Billed Amount in Delivery Note", "type": "Check", "options": null, "default": "1", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "is_debit_note", "label": "Is Rate Adjustment Entry (Debit Note)", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "apply_tds", "label": "Consider for Tax Withholding", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "amended_from", "label": "Amended From", "type": "Link", "options": "Sales Invoice", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "is_created_using_pos", "label": "Is created using POS", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "pos_closing_entry", "label": "POS Closing Entry", "type": "Link", "options": "POS Closing Entry", "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "has_subcontracted", "label": "Has Subcontracted", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "accounting_dimensions_section", "label": "Accounting Dimensions", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "cost_center", "label": "Cost Center", "type": "Link", "options": "Cost Center", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "dimension_col_break", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "project", "label": "Project", "type": "Link", "options": "Project", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "currency_and_price_list", "label": "Currency and Price List", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "currency", "label": "Currency", "type": "Link", "options": "Currency", "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "conversion_rate", "label": "Exchange Rate", "type": "Float", "options": null, "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break2", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "selling_price_list", "label": "Price List", "type": "Link", "options": "Price List", "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "price_list_currency", "label": "Price List Currency", "type": "Link", "options": "Currency", "default": null, "required": 1, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "plc_conversion_rate", "label": "Price List Exchange Rate", "type": "Float", "options": null, "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "ignore_pricing_rule", "label": "Ignore Pricing Rule", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "items_section", "label": "Items", "type": "Section Break", "options": "fa fa-shopping-cart", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "scan_barcode", "label": "Scan Barcode", "type": "Data", "options": "Barcode", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "last_scanned_warehouse", "label": "Last Scanned Warehouse", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "update_stock", "label": "Update Stock", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_39", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "set_warehouse", "label": "Source Warehouse", "type": "Link", "options": "Warehouse", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "set_target_warehouse", "label": "Set Target Warehouse", "type": "Link", "options": "Warehouse", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_42", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "items", "label": "Items", "type": "Table", "options": "Sales Invoice Item", "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_30", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "total_qty", "label": "Total Quantity", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "total_net_weight", "label": "Total Net Weight", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_32", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_total", "label": "Total (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_net_total", "label": "Net Total (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 1, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_52", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "total", "label": "Total", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "total_insurance_coverage_amount", "label": "Total Insurance Coverage Amount", "type": "Currency", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "patient_payable_amount", "label": "Patient Payable Amount", "type": "Currency", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "net_total", "label": "Net Total", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "taxes_section", "label": "Taxes and Charges", "type": "Section Break", "options": "fa fa-money", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "tax_category", "label": "Tax Category", "type": "Link", "options": "Tax Category", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "taxes_and_charges", "label": "Sales Taxes and Charges Template", "type": "Link", "options": "Sales Taxes and Charges Template", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_38", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "shipping_rule", "label": "Shipping Rule", "type": "Link", "options": "Shipping Rule", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_55", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "incoterm", "label": "Incoterm", "type": "Link", "options": "Incoterm", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "named_place", "label": "Named Place", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_40", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "taxes", "label": "Sales Taxes and Charges", "type": "Table", "options": "Sales Taxes and Charges", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_43", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_total_taxes_and_charges", "label": "Total Taxes and Charges (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_47", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "total_taxes_and_charges", "label": "Total Taxes and Charges", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "totals_section", "label": "Totals", "type": "Section Break", "options": "fa fa-money", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "use_company_roundoff_cost_center", "label": "Use Company default Cost Center for Round off", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "grand_total", "label": "Grand Total", "type": "Currency", "options": "currency", "default": null, "required": 1, "read_only": 1, "hidden": 0, "in_list_view": 1}
+{"fieldname": "in_words", "label": "In Words", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break5", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "disable_rounded_total", "label": "Disable Rounded Total", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "rounding_adjustment", "label": "Rounding Adjustment", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "rounded_total", "label": "Rounded Total", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_totals_section", "label": "Totals (Company Currency)", "type": "Section Break", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_grand_total", "label": "Grand Total", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 1, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_in_words", "label": "In Words", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_xjag", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_rounding_adjustment", "label": "Rounding Adjustment", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_rounded_total", "label": "Rounded Total", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_pxwz", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "total_advance", "label": "Total Advance", "type": "Currency", "options": "party_account_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_iaso", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "outstanding_amount", "label": "Outstanding Amount", "type": "Currency", "options": "party_account_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_tax_withholding_entry", "label": "Tax Withholding Entry", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "tax_withholding_group", "label": "Tax Withholding Group", "type": "Link", "options": "Tax Withholding Group", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "ignore_tax_withholding_threshold", "label": "Ignore Tax Withholding Threshold", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "override_tax_withholding_entries", "label": "Edit Tax Withholding Entries", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "tax_withholding_entries", "label": "Tax Withholding Entries", "type": "Table", "options": "Tax Withholding Entry", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "additional_discount_section", "label": "Additional Discount", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "apply_discount_on", "label": "Apply Additional Discount On", "type": "Select", "options": "\nGrand Total\nNet Total", "default": "Grand Total", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_discount_amount", "label": "Additional Discount Amount (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "coupon_code", "label": "Coupon Code", "type": "Link", "options": "Coupon Code", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_51", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "additional_discount_percentage", "label": "Additional Discount Percentage", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "discount_amount", "label": "Additional Discount Amount", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "is_cash_or_non_trade_discount", "label": "Is Cash or Non Trade Discount", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "additional_discount_account", "label": "Discount Account", "type": "Link", "options": "Account", "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "sec_tax_breakup", "label": "Tax Breakup", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "other_charges_calculation", "label": "Taxes and Charges Calculation", "type": "Text Editor", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "item_wise_tax_details", "label": "Item Wise Tax Details", "type": "Table", "options": "Item Wise Tax Detail", "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "pricing_rule_details", "label": "Pricing Rules", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "pricing_rules", "label": "Pricing Rule Detail", "type": "Table", "options": "Pricing Rule Detail", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "packing_list", "label": "Packing List", "type": "Section Break", "options": "fa fa-suitcase", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "packed_items", "label": "Packed Items", "type": "Table", "options": "Packed Item", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "product_bundle_help", "label": "Product Bundle Help", "type": "HTML", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "time_sheet_list", "label": "Time Sheet List", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "timesheets", "label": "Time Sheets", "type": "Table", "options": "Sales Invoice Timesheet", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_104", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "total_billing_hours", "label": "Total Billing Hours", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_106", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "total_billing_amount", "label": "Total Billing Amount", "type": "Currency", "options": "currency", "default": "0", "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "payments_tab", "label": "Payments", "type": "Tab Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "payments_section", "label": "Payments", "type": "Section Break", "options": "fa fa-money", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "cash_bank_account", "label": "Cash/Bank Account", "type": "Link", "options": "Account", "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "payments", "label": "Sales Invoice Payment", "type": "Table", "options": "Sales Invoice Payment", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_84", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_paid_amount", "label": "Paid Amount (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_86", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "paid_amount", "label": "Paid Amount", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_88", "label": "Changes", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_change_amount", "label": "Base Change Amount (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_90", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "change_amount", "label": "Change Amount", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "account_for_change_amount", "label": "Account for Change Amount", "type": "Link", "options": "Account", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "advances_section", "label": "Advance Payments", "type": "Section Break", "options": "fa fa-money", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "allocate_advances_automatically", "label": "Allocate Advances Automatically (FIFO)", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "only_include_allocated_payments", "label": "Only Include Allocated Payments", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "get_advances", "label": "Get Advances Received", "type": "Button", "options": "set_advances", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "advances", "label": "Advances", "type": "Table", "options": "Sales Invoice Advance", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "write_off_section", "label": "Write Off", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "write_off_amount", "label": "Write Off Amount", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_write_off_amount", "label": "Write Off Amount (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "write_off_outstanding_amount_automatically", "label": "Write Off Outstanding Amount", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_74", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "write_off_account", "label": "Write Off Account", "type": "Link", "options": "Account", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "write_off_cost_center", "label": "Write Off Cost Center", "type": "Link", "options": "Cost Center", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "loyalty_points_redemption", "label": "Loyalty Points Redemption", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "redeem_loyalty_points", "label": "Redeem Loyalty Points", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "loyalty_points", "label": "Loyalty Points", "type": "Int", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "loyalty_amount", "label": "Loyalty Amount", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_77", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "loyalty_program", "label": "Loyalty Program", "type": "Link", "options": "Loyalty Program", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "dont_create_loyalty_points", "label": "Don't Create Loyalty Points", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "loyalty_redemption_account", "label": "Redemption Account", "type": "Link", "options": "Account", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "loyalty_redemption_cost_center", "label": "Redemption Cost Center", "type": "Link", "options": "Cost Center", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "contact_and_address_tab", "label": "Address & Contact", "type": "Tab Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "address_and_contact", "label": "Billing Address", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "customer_address", "label": "Customer Address", "type": "Link", "options": "Address", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "address_display", "label": "Address", "type": "Text Editor", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "col_break4", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "contact_person", "label": "Contact Person", "type": "Link", "options": "Contact", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "contact_display", "label": "Contact", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "contact_mobile", "label": "Mobile No", "type": "Small Text", "options": "Phone", "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "contact_email", "label": "Contact Email", "type": "Data", "options": "Email", "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "territory", "label": "Territory", "type": "Link", "options": "Territory", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "shipping_address_section", "label": "Shipping Address", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "shipping_address_name", "label": "Shipping Address Name", "type": "Link", "options": "Address", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "shipping_address", "label": "Shipping Address", "type": "Text Editor", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "shipping_addr_col_break", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "dispatch_address_name", "label": "Dispatch Address Name", "type": "Link", "options": "Address", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "dispatch_address", "label": "Dispatch Address", "type": "Text Editor", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "company_address_section", "label": "Company Address", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "company_address", "label": "Company Address Name", "type": "Link", "options": "Address", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "company_address_display", "label": "Company Address", "type": "Text Editor", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "company_addr_col_break", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "company_contact_person", "label": "Company Contact Person", "type": "Link", "options": "Contact", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "terms_tab", "label": "Terms", "type": "Tab Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "payment_schedule_section", "label": "Payment Terms", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "ignore_default_payment_terms_template", "label": "Ignore Default Payment Terms Template", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "payment_terms_template", "label": "Payment Terms Template", "type": "Link", "options": "Payment Terms Template", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "payment_schedule", "label": "Payment Schedule", "type": "Table", "options": "Payment Schedule", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "terms_section_break", "label": "Terms and Conditions", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "tc_name", "label": "Terms", "type": "Link", "options": "Terms and Conditions", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "terms", "label": "Terms and Conditions Details", "type": "Text Editor", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "more_info_tab", "label": "More Info", "type": "Tab Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "customer_po_details", "label": "Customer PO Details", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "po_no", "label": "Customer's Purchase Order", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_23", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "po_date", "label": "Customer's Purchase Order Date", "type": "Date", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "more_info", "label": "Accounting Details", "type": "Section Break", "options": "fa fa-file-text", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "debit_to", "label": "Debit To", "type": "Link", "options": "Account", "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "party_account_currency", "label": "Party Account Currency", "type": "Link", "options": "Currency", "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "is_opening", "label": "Is Opening Entry", "type": "Select", "options": "No\nYes", "default": "No", "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "column_break8", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "unrealized_profit_loss_account", "label": "Unrealized Profit / Loss Account", "type": "Link", "options": "Account", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "against_income_account", "label": "Against Income Account", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "commission_section", "label": "Commission", "type": "Section Break", "options": "fa fa-group", "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "column_break_rdiw", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "sales_partner", "label": "Sales Partner", "type": "Link", "options": "Sales Partner", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "amount_eligible_for_commission", "label": "Amount Eligible for Commission", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break10", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "commission_rate", "label": "Commission Rate (%)", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "total_commission", "label": "Total Commission", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "sales_team_section", "label": "Sales Team", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "sales_team", "label": "Sales Contributions and Incentives", "type": "Table", "options": "Sales Team", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "edit_printing_settings", "label": "Print Settings", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "letter_head", "label": "Letter Head", "type": "Link", "options": "Letter Head", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "group_same_items", "label": "Group same items", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_84", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "select_print_heading", "label": "Print Heading", "type": "Link", "options": "Print Heading", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "language", "label": "Print Language", "type": "Link", "options": "Language", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "subscription_section", "label": "Subscription", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "subscription", "label": "Subscription", "type": "Link", "options": "Subscription", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_140", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "from_date", "label": "From Date", "type": "Date", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "to_date", "label": "To Date", "type": "Date", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "automation_section", "label": "Automation", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "auto_repeat", "label": "Auto Repeat", "type": "Link", "options": "Auto Repeat", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "update_auto_repeat_reference", "label": "Update Auto Repeat Reference", "type": "Button", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "utm_analytics_section", "label": "UTM Analytics", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "column_break_rdke", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "utm_source", "label": "Source", "type": "Link", "options": "UTM Source", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "utm_medium", "label": "Medium", "type": "Link", "options": "UTM Medium", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_ixxw", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "utm_campaign", "label": "Campaign", "type": "Link", "options": "UTM Campaign", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "utm_content", "label": "Content", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "more_information", "label": "Additional Info", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "status", "label": "Status", "type": "Select", "options": "\nDraft\nReturn\nCredit Note Issued\nSubmitted\nPaid\nPartly Paid\nUnpaid\nUnpaid and Discounted\nPartly Paid and Discounted\nOverdue and Discounted\nOverdue\nCancelled\nInternal Transfer", "default": "Draft", "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 1}
+{"fieldname": "remarks", "label": "Remarks", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "customer_group", "label": "Customer Group", "type": "Link", "options": "Customer Group", "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "title", "label": "Title", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_imbx", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "is_internal_customer", "label": "Is Internal Customer", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "represents_company", "label": "Represents Company", "type": "Link", "options": "Company", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "inter_company_invoice_reference", "label": "Inter Company Invoice Reference", "type": "Link", "options": "Purchase Invoice", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "is_discounted", "label": "Is Discounted", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "connections_tab", "label": "Connections", "type": "Tab Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+
+--- CUSTOM FIELD RECORDS ---
+{"name": "Sales Invoice-patient", "module": null, "fieldname": "patient", "label": "Patient", "fieldtype": "Link", "options": "Patient", "insert_after": "naming_series", "default": null, "reqd": 0, "read_only": 0, "hidden": 0}
+{"name": "Sales Invoice-patient_name", "module": null, "fieldname": "patient_name", "label": "Patient Name", "fieldtype": "Data", "options": null, "insert_after": "patient", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+{"name": "Sales Invoice-ref_practitioner", "module": null, "fieldname": "ref_practitioner", "label": "Referring Practitioner", "fieldtype": "Link", "options": "Healthcare Practitioner", "insert_after": "customer", "default": null, "reqd": 0, "read_only": 0, "hidden": 0}
+{"name": "Sales Invoice-service_unit", "module": null, "fieldname": "service_unit", "label": "Service Unit", "fieldtype": "Link", "options": "Healthcare Service Unit", "insert_after": "customer_name", "default": null, "reqd": 0, "read_only": 0, "hidden": 0}
+{"name": "Sales Invoice-total_insurance_coverage_amount", "module": null, "fieldname": "total_insurance_coverage_amount", "label": "Total Insurance Coverage Amount", "fieldtype": "Currency", "options": null, "insert_after": "total", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+{"name": "Sales Invoice-patient_payable_amount", "module": null, "fieldname": "patient_payable_amount", "label": "Patient Payable Amount", "fieldtype": "Currency", "options": null, "insert_after": "total_insurance_coverage_amount", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+
+==========================================================================================
+
+3/4. DOCTYPE FIELD INSPECTION: Sales Invoice Item
+
+==========================================================================================
+Module: Accounts
+Is Submittable: 0
+Is Child Table: 1
+
+--- METADATA FIELDS ---
+{"fieldname": "barcode", "label": "Barcode", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "has_item_scanned", "label": "Has Item Scanned", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "item_code", "label": "Item", "type": "Link", "options": "Item", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 1}
+{"fieldname": "col_break1", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "item_name", "label": "Item Name", "type": "Data", "options": null, "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "customer_item_code", "label": "Customer's Item Code", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "description_section", "label": "Description", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "description", "label": "Description", "type": "Text Editor", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "item_group", "label": "Item Group", "type": "Link", "options": "Item Group", "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "brand", "label": "Brand Name", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "image_section", "label": "Image", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "image", "label": "Image", "type": "Attach", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "image_view", "label": "Image View", "type": "Image", "options": "image", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "quantity_and_rate", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "qty", "label": "Quantity", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 1}
+{"fieldname": "stock_uom", "label": "Stock UOM", "type": "Link", "options": "UOM", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "col_break2", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "uom", "label": "UOM", "type": "Link", "options": "UOM", "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "conversion_factor", "label": "UOM Conversion Factor", "type": "Float", "options": null, "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "stock_qty", "label": "Qty as per Stock UOM", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_17", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "price_list_rate", "label": "Price List Rate", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_price_list_rate", "label": "Price List Rate (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "discount_and_margin", "label": "Discount and Margin", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "margin_type", "label": "Margin Type", "type": "Select", "options": "\nPercentage\nAmount", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "margin_rate_or_amount", "label": "Margin Rate or Amount", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "rate_with_margin", "label": "Rate With Margin", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_19", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "discount_percentage", "label": "Discount (%) on Price List Rate with Margin", "type": "Percent", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "discount_amount", "label": "Discount Amount", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "distributed_discount_amount", "label": "Distributed Discount Amount", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "mapped_additional_discount_amount", "label": "Additional Discount per Stock Unit", "type": "Currency", "options": "currency", "default": "0", "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_rate_with_margin", "label": "Rate With Margin (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break1", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "rate", "label": "Rate", "type": "Currency", "options": "currency", "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 1}
+{"fieldname": "amount", "label": "Amount", "type": "Currency", "options": "currency", "default": null, "required": 1, "read_only": 1, "hidden": 0, "in_list_view": 1}
+{"fieldname": "item_tax_template", "label": "Item Tax Template", "type": "Link", "options": "Item Tax Template", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "tax_withholding_category", "label": "Tax Withholding Category", "type": "Link", "options": "Tax Withholding Category", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "col_break3", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_rate", "label": "Rate (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 1, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_amount", "label": "Amount (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 1, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "pricing_rules", "label": "Pricing Rules", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "stock_uom_rate", "label": "Rate of Stock UOM", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "is_free_item", "label": "Is Free Item", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "healthcare_insurance_section", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "coverage_rate", "label": "Insurance Coverage Approved Rate", "type": "Currency", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "coverage_qty", "label": "Insurance Coverage Approved Qty", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "coverage_percentage", "label": "Insurance Coverage %", "type": "Percent", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "insurance_coverage_amount", "label": "Insurance Coverage Amount", "type": "Currency", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "healthcare_insurance_col_break", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "patient_insurance_policy", "label": "Patient Insurance Policy Number", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "insurance_coverage", "label": "Patient Insurance Coverage", "type": "Link", "options": "Patient Insurance Coverage", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "insurance_payor", "label": "Insurance Payor", "type": "Link", "options": "Insurance Payor", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "apply_tds", "label": "Consider for Tax Withholding", "type": "Check", "options": null, "default": "1", "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "grant_commission", "label": "Grant Commission", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "allow_zero_valuation_rate", "label": "Allow Zero Valuation Rate", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_21", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "net_rate", "label": "Net Rate", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "net_amount", "label": "Net Amount", "type": "Currency", "options": "currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_24", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_net_rate", "label": "Net Rate (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "base_net_amount", "label": "Net Amount (Company Currency)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "drop_ship", "label": "Drop Ship", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "delivered_by_supplier", "label": "Delivered By Supplier", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "accounting", "label": "Accounting Details", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "income_account", "label": "Income Account", "type": "Link", "options": "Account", "default": null, "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "is_fixed_asset", "label": "Is Fixed Asset", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "asset", "label": "Asset", "type": "Link", "options": "Asset", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "finance_book", "label": "Finance Book", "type": "Link", "options": "Finance Book", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "asset_gross_value", "label": "Asset Gross Value", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "asset_value_after_depreciation", "label": "Asset Value After Depreciation", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "col_break4", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "expense_account", "label": "Expense Account", "type": "Link", "options": "Account", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "discount_account", "label": "Discount Account", "type": "Link", "options": "Account", "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "deferred_revenue", "label": "Deferred Revenue", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "deferred_revenue_account", "label": "Deferred Revenue Account", "type": "Link", "options": "Account", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "service_stop_date", "label": "Service Stop Date", "type": "Date", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "enable_deferred_revenue", "label": "Enable Deferred Revenue", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_50", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "service_start_date", "label": "Service Start Date", "type": "Date", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "service_end_date", "label": "Service End Date", "type": "Date", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_18", "label": "Item Weight Details", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "weight_per_unit", "label": "Weight Per Unit", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "total_weight", "label": "Total Weight", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_21", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "weight_uom", "label": "Weight UOM", "type": "Link", "options": "UOM", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "warehouse_and_reference", "label": "Stock Details", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "warehouse", "label": "Warehouse", "type": "Link", "options": "Warehouse", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 1}
+{"fieldname": "target_warehouse", "label": "Target Warehouse", "type": "Link", "options": "Warehouse", "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "quality_inspection", "label": "Quality Inspection", "type": "Link", "options": "Quality Inspection", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "pick_serial_and_batch", "label": "Pick Serial / Batch No", "type": "Button", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "serial_and_batch_bundle", "label": "Serial and Batch Bundle", "type": "Link", "options": "Serial and Batch Bundle", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "use_serial_batch_fields", "label": "Use Serial No / Batch Fields", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "col_break5", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "incoming_rate", "label": "Incoming Rate (Costing)", "type": "Currency", "options": "Company:company:default_currency", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "item_tax_rate", "label": "Item Tax Rate", "type": "Small Text", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "actual_batch_qty", "label": "Available Batch Qty at Warehouse", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_eoec", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "serial_no", "label": "Serial No", "type": "Text", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_ytgd", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "batch_no", "label": "Batch No", "type": "Link", "options": "Batch", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "available_quantity_section", "label": "Available Quantity", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "actual_qty", "label": "Qty (Warehouse)", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_ogff", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "company_total_stock", "label": "Qty (Company)", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "edit_references", "label": "References", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "reference_dt", "label": "Reference DocType", "type": "Link", "options": "DocType", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "reference_dn", "label": "Reference Name", "type": "Dynamic Link", "options": "reference_dt", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "practitioner", "label": "Practitioner", "type": "Link", "options": "Healthcare Practitioner", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "sales_order", "label": "Sales Order", "type": "Link", "options": "Sales Order", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "so_detail", "label": "Sales Order Item", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "sales_invoice_item", "label": "Sales Invoice Item", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "pick_list_item", "label": "Pick List Item", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "column_break_74", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "delivery_note", "label": "Delivery Note", "type": "Link", "options": "Delivery Note", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "dn_detail", "label": "Delivery Note Item", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "delivered_qty", "label": "Delivered Qty", "type": "Float", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "medical_department", "label": "Medical Department", "type": "Link", "options": "Medical Department", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "service_unit", "label": "Service Unit", "type": "Link", "options": "Healthcare Service Unit", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_vwhb", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "pos_invoice", "label": "POS Invoice", "type": "Link", "options": "POS Invoice", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "pos_invoice_item", "label": "POS Invoice Item", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "scio_detail", "label": "SCIO Detail", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "against_pick_list", "label": "Against Pick List", "type": "Link", "options": "Pick List", "default": null, "required": 0, "read_only": 1, "hidden": 1, "in_list_view": 0}
+{"fieldname": "internal_transfer_section", "label": "Internal Transfer", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "purchase_order", "label": "Purchase Order", "type": "Link", "options": "Purchase Order", "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "column_break_92", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "purchase_order_item", "label": "Purchase Order Item", "type": "Data", "options": null, "default": null, "required": 0, "read_only": 1, "hidden": 0, "in_list_view": 0}
+{"fieldname": "accounting_dimensions_section", "label": "Accounting Dimensions", "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 1, "in_list_view": 0}
+{"fieldname": "cost_center", "label": "Cost Center", "type": "Link", "options": "Cost Center", "default": ":Company", "required": 1, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "dimension_col_break", "label": null, "type": "Column Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "project", "label": "Project", "type": "Link", "options": "Project", "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "section_break_54", "label": null, "type": "Section Break", "options": null, "default": null, "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+{"fieldname": "page_break", "label": "Page Break", "type": "Check", "options": null, "default": "0", "required": 0, "read_only": 0, "hidden": 0, "in_list_view": 0}
+
+--- CUSTOM FIELD RECORDS ---
+{"name": "Sales Invoice Item-reference_dt", "module": null, "fieldname": "reference_dt", "label": "Reference DocType", "fieldtype": "Link", "options": "DocType", "insert_after": "edit_references", "default": null, "reqd": 0, "read_only": 0, "hidden": 0}
+{"name": "Sales Invoice Item-reference_dn", "module": null, "fieldname": "reference_dn", "label": "Reference Name", "fieldtype": "Dynamic Link", "options": "reference_dt", "insert_after": "reference_dt", "default": null, "reqd": 0, "read_only": 0, "hidden": 0}
+{"name": "Sales Invoice Item-practitioner", "module": null, "fieldname": "practitioner", "label": "Practitioner", "fieldtype": "Link", "options": "Healthcare Practitioner", "insert_after": "reference_dn", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+{"name": "Sales Invoice Item-medical_department", "module": null, "fieldname": "medical_department", "label": "Medical Department", "fieldtype": "Link", "options": "Medical Department", "insert_after": "delivered_qty", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+{"name": "Sales Invoice Item-service_unit", "module": null, "fieldname": "service_unit", "label": "Service Unit", "fieldtype": "Link", "options": "Healthcare Service Unit", "insert_after": "medical_department", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+{"name": "Sales Invoice Item-healthcare_insurance_section", "module": null, "fieldname": "healthcare_insurance_section", "label": null, "fieldtype": "Section Break", "options": null, "insert_after": "is_free_item", "default": null, "reqd": 0, "read_only": 0, "hidden": 0}
+{"name": "Sales Invoice Item-coverage_rate", "module": null, "fieldname": "coverage_rate", "label": "Insurance Coverage Approved Rate", "fieldtype": "Currency", "options": null, "insert_after": "healthcare_insurance_section", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+{"name": "Sales Invoice Item-coverage_qty", "module": null, "fieldname": "coverage_qty", "label": "Insurance Coverage Approved Qty", "fieldtype": "Float", "options": null, "insert_after": "coverage_rate", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+{"name": "Sales Invoice Item-coverage_percentage", "module": null, "fieldname": "coverage_percentage", "label": "Insurance Coverage %", "fieldtype": "Percent", "options": null, "insert_after": "coverage_qty", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+{"name": "Sales Invoice Item-insurance_coverage_amount", "module": null, "fieldname": "insurance_coverage_amount", "label": "Insurance Coverage Amount", "fieldtype": "Currency", "options": null, "insert_after": "coverage_percentage", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+{"name": "Sales Invoice Item-healthcare_insurance_col_break", "module": null, "fieldname": "healthcare_insurance_col_break", "label": null, "fieldtype": "Column Break", "options": null, "insert_after": "insurance_coverage_amount", "default": null, "reqd": 0, "read_only": 0, "hidden": 0}
+{"name": "Sales Invoice Item-patient_insurance_policy", "module": null, "fieldname": "patient_insurance_policy", "label": "Patient Insurance Policy Number", "fieldtype": "Data", "options": null, "insert_after": "healthcare_insurance_col_break", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+{"name": "Sales Invoice Item-insurance_coverage", "module": null, "fieldname": "insurance_coverage", "label": "Patient Insurance Coverage", "fieldtype": "Link", "options": "Patient Insurance Coverage", "insert_after": "patient_insurance_policy", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+{"name": "Sales Invoice Item-insurance_payor", "module": null, "fieldname": "insurance_payor", "label": "Insurance Payor", "fieldtype": "Link", "options": "Insurance Payor", "insert_after": "insurance_coverage", "default": null, "reqd": 0, "read_only": 1, "hidden": 0}
+
+==========================================================================================
+
+5. HEALTHCARE LINKS TO ACCOUNTS / COST CENTERS / ITEMS
+
+==========================================================================================
+
+[Healthcare Settings]
+registration_item | Registration Item | Link: Item | Default: None
+inpatient_visit_charge_item | Inpatient Visit Charge Item | Link: Item | Default: None
+op_consulting_charge_item | Out Patient Consulting Charge Item | Link: Item | Default: None
+clinical_procedure_consumable_item | Clinical Procedure Consumable Item | Link: Item | Default: None
+
+[Patient]
+
+[Medical Department]
+
+[Sales Invoice]
+company | Company | Link: Company | Default: None
+patient | Patient | Link: Patient | Default: None
+service_unit | Service Unit | Link: Healthcare Service Unit | Default: None
+cost_center | Cost Center | Link: Cost Center | Default: None
+set_warehouse | Source Warehouse | Link: Warehouse | Default: None
+set_target_warehouse | Set Target Warehouse | Link: Warehouse | Default: None
+additional_discount_account | Discount Account | Link: Account | Default: None
+cash_bank_account | Cash/Bank Account | Link: Account | Default: None
+account_for_change_amount | Account for Change Amount | Link: Account | Default: None
+write_off_account | Write Off Account | Link: Account | Default: None
+write_off_cost_center | Write Off Cost Center | Link: Cost Center | Default: None
+loyalty_redemption_account | Redemption Account | Link: Account | Default: None
+loyalty_redemption_cost_center | Redemption Cost Center | Link: Cost Center | Default: None
+debit_to | Debit To | Link: Account | Default: None
+unrealized_profit_loss_account | Unrealized Profit / Loss Account | Link: Account | Default: None
+represents_company | Represents Company | Link: Company | Default: None
+
+[Sales Invoice Item]
+item_code | Item | Link: Item | Default: None
+income_account | Income Account | Link: Account | Default: None
+expense_account | Expense Account | Link: Account | Default: None
+discount_account | Discount Account | Link: Account | Default: None
+deferred_revenue_account | Deferred Revenue Account | Link: Account | Default: None
+warehouse | Warehouse | Link: Warehouse | Default: None
+target_warehouse | Target Warehouse | Link: Warehouse | Default: None
+medical_department | Medical Department | Link: Medical Department | Default: None
+service_unit | Service Unit | Link: Healthcare Service Unit | Default: None
+cost_center | Cost Center | Link: Cost Center | Default: :Company
+
+==========================================================================================
+
+6. EXISTING MEDICAL ACCOUNTS
+
+==========================================================================================
+{"name": "1310 - Debtors - DECOD", "account_name": "Debtors", "root_type": "Asset", "account_type": "Receivable", "disabled": 0}
+{"name": "1410 - Stock In Hand - DECOD", "account_name": "Stock In Hand", "root_type": "Asset", "account_type": "Stock", "disabled": 0}
+{"name": "1420 - Pharmacy Drug Inventory - DECOD", "account_name": "Pharmacy Drug Inventory", "root_type": "Asset", "account_type": "Stock", "disabled": 0}
+{"name": "1430 - Medical Consumables Inventory - DECOD", "account_name": "Medical Consumables Inventory", "root_type": "Asset", "account_type": "Stock", "disabled": 0}
+{"name": "1440 - Orthopedic Implants and Fixation Inventory - DECOD", "account_name": "Orthopedic Implants and Fixation Inventory", "root_type": "Asset", "account_type": "Stock", "disabled": 0}
+{"name": "1450 - Laboratory and Radiology Supplies Inventory - DECOD", "account_name": "Laboratory and Radiology Supplies Inventory", "root_type": "Asset", "account_type": "Stock", "disabled": 0}
+{"name": "4110 - Sales - DECOD", "account_name": "Sales", "root_type": "Income", "account_type": "", "disabled": 0}
+{"name": "4130 - Orthopedic Consultation Revenue - DECOD", "account_name": "Orthopedic Consultation Revenue", "root_type": "Income", "account_type": "Income Account", "disabled": 0}
+{"name": "4140 - Emergency Services Revenue - DECOD", "account_name": "Emergency Services Revenue", "root_type": "Income", "account_type": "Income Account", "disabled": 0}
+{"name": "4150 - Surgical Services Revenue - DECOD", "account_name": "Surgical Services Revenue", "root_type": "Income", "account_type": "Income Account", "disabled": 0}
+{"name": "4160 - Inpatient and Ward Services Revenue - DECOD", "account_name": "Inpatient and Ward Services Revenue", "root_type": "Income", "account_type": "Income Account", "disabled": 0}
+{"name": "4170 - Pharmacy Sales Revenue - DECOD", "account_name": "Pharmacy Sales Revenue", "root_type": "Income", "account_type": "Income Account", "disabled": 0}
+{"name": "5120 - Medical Operating Expenses - DECOD", "account_name": "Medical Operating Expenses", "root_type": "Expense", "account_type": "Expense Account", "disabled": 0}
+{"name": "5130 - Visiting Doctors and Surgeons Fees - DECOD", "account_name": "Visiting Doctors and Surgeons Fees", "root_type": "Expense", "account_type": "Expense Account", "disabled": 0}
+{"name": "5140 - External Laboratory Services Costs - DECOD", "account_name": "External Laboratory Services Costs", "root_type": "Expense", "account_type": "Expense Account", "disabled": 0}
+{"name": "5150 - External Radiology Services Costs - DECOD", "account_name": "External Radiology Services Costs", "root_type": "Expense", "account_type": "Expense Account", "disabled": 0}
+{"name": "5160 - Anesthesia Services Costs - DECOD", "account_name": "Anesthesia Services Costs", "root_type": "Expense", "account_type": "Expense Account", "disabled": 0}
+
+==========================================================================================
+READ ONLY SCAN COMPLETE
+NO INSERT / UPDATE / DELETE / COMMIT OPERATIONS
+
+==========================================================================================
+
+In [2]: Do you really want to exit ([y]/n)? 
+

@@ -1,0 +1,93 @@
+Apps in this namespace:
+frappe, erpnext, healthcare
+
+In [1]: 
+========== PRACTITIONER REQUIRED FIELDS ==========
+{"fieldname": "naming_series", "label": "Series", "fieldtype": "Select", "options": "HLC-PRAC-.YYYY.-", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "first_name", "label": "First Name", "fieldtype": "Data", "options": null, "reqd": 1, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "middle_name", "label": "Middle Name (Optional)", "fieldtype": "Data", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "last_name", "label": "Last Name", "fieldtype": "Data", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "practitioner_name", "label": "Full Name", "fieldtype": "Data", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 1}
+{"fieldname": "gender", "label": "Gender", "fieldtype": "Link", "options": "Gender", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "image", "label": "Image", "fieldtype": "Attach Image", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 1, "read_only": 0}
+{"fieldname": "status", "label": "Status", "fieldtype": "Select", "options": "\nActive\nDisabled", "reqd": 1, "mandatory_depends_on": null, "default": "Active", "hidden": 0, "read_only": 0}
+{"fieldname": "mobile_phone", "label": "Mobile", "fieldtype": "Data", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "residence_phone", "label": "Phone (R)", "fieldtype": "Data", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "office_phone", "label": "Phone (Office)", "fieldtype": "Data", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "practitioner_type", "label": "Practitioner Type", "fieldtype": "Select", "options": "Internal\nExternal", "reqd": 0, "mandatory_depends_on": null, "default": "Internal", "hidden": 0, "read_only": 0}
+{"fieldname": "employee", "label": "Employee", "fieldtype": "Link", "options": "Employee", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "supplier", "label": "Supplier", "fieldtype": "Link", "options": "Supplier", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "department", "label": "Medical Department", "fieldtype": "Link", "options": "Medical Department", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "designation", "label": "Designation", "fieldtype": "Link", "options": "Designation", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 1}
+{"fieldname": "user_id", "label": "User", "fieldtype": "Link", "options": "User", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "hospital", "label": "Hospital", "fieldtype": "Data", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "practitioner_schedules", "label": "Practitioner Schedules", "fieldtype": "Table", "options": "Practitioner Service Unit Schedule", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "google_calendar", "label": "Google Calendar", "fieldtype": "Link", "options": "Google Calendar", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "show_in_portal", "label": "Show in Portal", "fieldtype": "Check", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": "0", "hidden": 0, "read_only": 0}
+{"fieldname": "op_consulting_charge_item", "label": "Out Patient Consulting Charge Item", "fieldtype": "Link", "options": "Item", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "op_consulting_charge", "label": "Out Patient Consulting Charge", "fieldtype": "Currency", "options": "Currency", "reqd": 0, "mandatory_depends_on": "op_consulting_charge_item", "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "inpatient_visit_charge_item", "label": "Inpatient Visit Charge Item", "fieldtype": "Link", "options": "Item", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "inpatient_visit_charge", "label": "Inpatient Visit Charge", "fieldtype": "Currency", "options": null, "reqd": 0, "mandatory_depends_on": "inpatient_visit_charge_item", "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "enable_free_follow_ups", "label": "Enable Free Follow-ups", "fieldtype": "Check", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": "0", "hidden": 0, "read_only": 0}
+{"fieldname": "max_visits", "label": "Number of Patient Encounters in Valid Days", "fieldtype": "Int", "options": null, "reqd": 0, "mandatory_depends_on": "eval:doc.enable_free_follow_ups == 1", "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "valid_days", "label": "Valid Number of Days", "fieldtype": "Int", "options": null, "reqd": 0, "mandatory_depends_on": "eval:doc.enable_free_follow_ups == 1", "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "default_currency", "label": "Default Currency", "fieldtype": "Link", "options": "Currency", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 1, "read_only": 0}
+{"fieldname": "accounts", "label": "Income Account", "fieldtype": "Table", "options": "Party Account", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "practitioner_primary_contact", "label": "Practitioner Primary Contact", "fieldtype": "Link", "options": "Contact", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "mobile_no", "label": "Mobile No", "fieldtype": "Read Only", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "email_id", "label": "Email Id", "fieldtype": "Read Only", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "practitioner_primary_address", "label": "Practitioner Primary Address", "fieldtype": "Link", "options": "Address", "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 0}
+{"fieldname": "primary_address", "label": "Primary Address", "fieldtype": "Text", "options": null, "reqd": 0, "mandatory_depends_on": null, "default": null, "hidden": 0, "read_only": 1}
+
+========== REQUIRED FIELDS FROM META ==========
+['first_name', 'status']
+
+========== CONTROLLER VALIDATION ==========
+	def validate(self):
+		self.set_full_name()
+		validate_party_accounts(self)
+		if self.inpatient_visit_charge_item:
+			validate_service_item(
+				self.inpatient_visit_charge_item,
+				"Configure a service Item for Inpatient Consulting Charge Item",
+			)
+			if not self.inpatient_visit_charge:
+				frappe.throw(
+					_(
+						"Inpatient Consulting Charge is mandatory if you are setting Inpatient Consulting Charge Item"
+					),
+					frappe.MandatoryError,
+				)
+
+		if self.op_consulting_charge_item:
+			validate_service_item(
+				self.op_consulting_charge_item,
+				"Configure a service Item for Outpatient Consulting Charge Item",
+			)
+			if not self.op_consulting_charge:
+				frappe.throw(
+					_(
+						"Outpatient Consulting Charge is mandatory if you are setting Outpatient Consulting Charge Item"
+					),
+					frappe.MandatoryError,
+				)
+
+		if self.user_id:
+			self.validate_user_id()
+		else:
+			existing_user_id = frappe.db.get_value("Healthcare Practitioner", self.name, "user_id")
+			if existing_user_id:
+				frappe.permissions.remove_user_permission(
+					"Healthcare Practitioner", self.name, existing_user_id
+				)
+
+		self.validate_practitioner_schedules()
+
+
+========== EXISTING PRACTITIONERS ==========
+Count: 0
+
+========== READ ONLY: NO CHANGES MADE ==========
+
+In [2]: Do you really want to exit ([y]/n)? 
+

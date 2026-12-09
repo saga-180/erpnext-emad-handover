@@ -1,0 +1,63 @@
+Apps in this namespace:
+frappe, erpnext, healthcare, emad_medical_custom
+
+In [1]: 
+========== STEP 0: PARTY TYPES (idempotent) ==========
+EXISTS PARTY TYPE: Customer
+EXISTS PARTY TYPE: Supplier
+EXISTS PARTY TYPE: Employee
+EXISTS PARTY TYPE: Shareholder
+
+========== STEP 1: PRICE LIST YER ==========
+PRICE LIST OK: Standard Selling YER
+
+========== STEP 2: GENDERS ==========
+GENDERS OK
+
+========== STEP 3: CUSTOMER GROUP & TERRITORY ==========
+CUSTOMER GROUP & TERRITORY OK
+
+========== STEP 4: CUSTOMER ==========
+REUSED CUSTOMER: DECOD Test Patient - Orthopaedics
+
+========== STEP 5: APPOINTMENT TYPE ==========
+CREATED APPOINTMENT TYPE
+
+========== STEP 6: PRACTITIONER BILLING ==========
+PRACTITIONER CHARGE: 5000
+
+========== STEP 7: PATIENT ==========
+CREATED PATIENT: DECOD Test Patient
+
+========== STEP 8: PATIENT APPOINTMENT ==========
+CREATED APPOINTMENT: HLC-APP-2026-00001
+
+========== STEP 9: SALES INVOICE ==========
+CREATED INVOICE: ACC-SINV-2026-00001
+
+========== FINAL ACCOUNTING VERIFICATION ==========
+Appointment: HLC-APP-2026-00001
+Patient: DECOD Test Patient
+Customer: DECOD Test Patient - Orthopaedics
+Invoice: ACC-SINV-2026-00001
+Invoice Status: 1 (1 = Submitted)
+Currency: YER
+Price List: Standard Selling YER
+Item: SVC-ORTHO-CONSULT
+Rate: 5000.0
+Amount: 5000.0
+Income Account: 4130 - Orthopedic Consultation Revenue - DECOD
+Cost Center: Clinics - DECOD
+Receivable Account: 1310 - Debtors - DECOD
+Grand Total: 5000.0
+Appointment Invoiced: 1
+Appointment Invoice Ref: ACC-SINV-2026-00001
+
+========== GL ENTRIES ==========
+  4130 - Orthopedic Consultation Revenue - DECOD | Debit: 0.0 | Credit: 5000.0 | CC: Clinics - DECOD | Party: None
+  1310 - Debtors - DECOD | Debit: 5000.0 | Credit: 0.0 | CC: None | Party: DECOD Test Patient - Orthopaedics
+
+========== APPLY SUCCESSFUL ==========
+
+In [2]: Do you really want to exit ([y]/n)? 
+

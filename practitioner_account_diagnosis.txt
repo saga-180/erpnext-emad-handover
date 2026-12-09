@@ -1,0 +1,100 @@
+Apps in this namespace:
+frappe, erpnext, healthcare
+
+In [1]: 
+========== PRACTITIONER ACCOUNT DIAGNOSIS ==========
+
+--- PRACTITIONER ACCOUNT-RELATED FIELDS ---
+{"fieldname": "practitioner_name", "fieldtype": "Data", "options": null, "reqd": 0}
+{"fieldname": "practitioner_type", "fieldtype": "Select", "options": "Internal\nExternal", "reqd": 0}
+{"fieldname": "supplier", "fieldtype": "Link", "options": "Supplier", "reqd": 0}
+{"fieldname": "practitioner_schedules", "fieldtype": "Table", "options": "Practitioner Service Unit Schedule", "reqd": 0}
+{"fieldname": "charges", "fieldtype": "Section Break", "options": null, "reqd": 0}
+{"fieldname": "op_consulting_charge_item", "fieldtype": "Link", "options": "Item", "reqd": 0}
+{"fieldname": "op_consulting_charge", "fieldtype": "Currency", "options": "Currency", "reqd": 0}
+{"fieldname": "inpatient_visit_charge_item", "fieldtype": "Link", "options": "Item", "reqd": 0}
+{"fieldname": "inpatient_visit_charge", "fieldtype": "Currency", "options": null, "reqd": 0}
+{"fieldname": "account_details", "fieldtype": "Section Break", "options": null, "reqd": 0}
+{"fieldname": "accounts", "fieldtype": "Table", "options": "Party Account", "reqd": 0}
+{"fieldname": "practitioner_primary_contact", "fieldtype": "Link", "options": "Contact", "reqd": 0}
+{"fieldname": "practitioner_primary_address", "fieldtype": "Link", "options": "Address", "reqd": 0}
+
+--- HEALTHCARE SETTINGS ACCOUNT FIELDS ---
+{"fieldname": "billing_accounts", "fieldtype": "Tab Break", "options": null}
+{"fieldname": "income_account", "fieldtype": "Table", "options": "Party Account"}
+{"fieldname": "receivable_account", "fieldtype": "Table", "options": "Party Account"}
+
+--- get_income_account SOURCE ---
+def get_income_account(practitioner, company):
+	# check income account in Healthcare Practitioner
+	if practitioner:
+		income_account = get_account("Healthcare Practitioner", None, practitioner, company)
+		if income_account:
+			return income_account
+
+	# else check income account in Healthcare Settings
+	income_account = get_account(None, "income_account", "Healthcare Settings", company)
+	if income_account:
+		return income_account
+
+	# else return default income account of company
+	return frappe.get_cached_value("Company", company, "default_income_account")
+
+
+--- PRACTITIONER CONTROLLER ---
+
+METHOD: validate
+	def validate(self):
+		self.set_full_name()
+		validate_party_accounts(self)
+		if self.inpatient_visit_charge_item:
+			validate_service_item(
+				self.inpatient_visit_charge_item,
+				"Configure a service Item for Inpatient Consulting Charge Item",
+			)
+			if not self.inpatient_visit_charge:
+				frappe.throw(
+					_(
+						"Inpatient Consulting Charge is mandatory if you are setting Inpatient Consulting Charge Item"
+					),
+					frappe.MandatoryError,
+				)
+
+		if self.op_consulting_charge_item:
+			validate_service_item(
+				self.op_consulting_charge_item,
+				"Configure a service Item for Outpatient Consulting Charge Item",
+			)
+			if not self.op_consulting_charge:
+				frappe.throw(
+					_(
+						"Outpatient Consulting Charge is mandatory if you are setting Outpatient Consulting Charge Item"
+					),
+					frappe.MandatoryError,
+				)
+
+		if self.user_id:
+			self.validate_user_id()
+		else:
+			existing_user_id = frappe.db.get_value("Healthcare Practitioner", self.name, "user_id")
+			if existing_user_id:
+				frappe.permissions.remove_user_permission(
+					"Healthcare Practitioner", self.name, existing_user_id
+				)
+
+		self.validate_practitioner_schedules()
+
+
+--- PARTY ACCOUNT TYPE ---
+Healthcare Practitioner: ''
+Healthcare Settings: ''
+
+--- CURRENT RECORD STATUS ---
+Practitioners: 0
+Healthcare Settings income rows: 0
+Healthcare Settings receivable rows: 0
+
+========== READ ONLY: NO CHANGES MADE ==========
+
+In [2]: Do you really want to exit ([y]/n)? 
+

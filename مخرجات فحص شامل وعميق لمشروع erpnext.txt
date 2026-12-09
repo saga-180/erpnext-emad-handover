@@ -1,0 +1,410 @@
+=== تقرير فحص شامل وعميق - Wed Dec  9 08:14:20 +03 2026 ===
+
+--- 1. صحة النظام (Bench Doctor) ---
+-----Checking scheduler status-----
+Workers online: 1
+-----medical.local Jobs-----
+
+--- 2. إصدارات النظام والتطبيقات المثبتة ---
+erpnext 16.60.0 version-16 (00f3cfc)
+frappe 16.60.2 version-16 (df6556c)
+healthcare 16.8.1 version-16 (1b85fed)
+marley_frontend 0.0.1  ()
+medical_pacs 0.0.1  ()
+
+frappe          16.60.2 version-16
+erpnext         16.60.0 version-16
+healthcare      16.8.1  version-16
+marley_frontend 0.0.1   UNVERSIONED
+medical_pacs    0.0.1   UNVERSIONED
+
+
+--- 3. التخصيصات: الحقول المخصصة (Custom Fields) ---
+[{"dt": "Address", "fieldname": "is_your_company_address", "fieldtype": "Check", "label": "Is Your Company Address", "options": null, "insert_after": "linked_with"}, {"dt": "Address", "fieldname": "tax_category", "fieldtype": "Link", "label": "Tax Category", "options": "Tax Category", "insert_after": "fax"}, {"dt": "Communication", "fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "insert_after": "email_account"}, {"dt": "Contact", "fieldname": "is_billing_contact", "fieldtype": "Check", "label": "Is Billing Contact", "options": null, "insert_after": "is_primary_contact"}, {"dt": "Custom DocPerm", "fieldname": "impersonate", "fieldtype": "Check", "label": "Impersonate", "options": null, "insert_after": "email"}, {"dt": "DocPerm", "fieldname": "impersonate", "fieldtype": "Check", "label": "Impersonate", "options": null, "insert_after": "email"}, {"dt": "DocShare", "fieldname": "impersonate", "fieldtype": "Check", "label": "Impersonate", "options": null, "insert_after": "notify_by_email"}, {"dt": "Email Account", "fieldname": "company", "fieldtype": "Link", "label": "Company", "options": "Company", "insert_after": "email_id"}, {"dt": "Healthcare Service Unit", "fieldname": "checked_in", "fieldtype": "Check", "label": "Checked In", "options": null, "insert_after": "custom_checkin_details"}, {"dt": "Healthcare Service Unit", "fieldname": "custom_checkin_details", "fieldtype": "Tab Break", "label": "Checkin Details", "options": null, "insert_after": "connections_tab"}, {"dt": "Healthcare Service Unit", "fieldname": "custom_slot_based_token", "fieldtype": "Check", "label": "Slot Based Token", "options": null, "insert_after": "checked_in"}, {"dt": "Healthcare Service Unit", "fieldname": "room_status", "fieldtype": "Select", "label": "Room Status", "options": "Vacant\nOccupied\nCleaning", "insert_after": "occupancy_status"}, {"dt": "Healthcare Settings", "fieldname": "custom_cb", "fieldtype": "Column Break", "label": "", "options": null, "insert_after": "consider_after_number_of_tokens"}, {"dt": "Healthcare Settings", "fieldname": "consider_after_number_of_tokens", "fieldtype": "Int", "label": "Consider After Number Of Tokens", "options": null, "insert_after": "custom_token_settings"}, {"dt": "Healthcare Settings", "fieldname": "custom_token_settings", "fieldtype": "Tab Break", "label": "Token Settings", "options": null, "insert_after": "sms_emailed"}, {"dt": "Healthcare Settings", "fieldname": "token_limit", "fieldtype": "Int", "label": "Token Limit", "options": null, "insert_after": "token_series"}, {"dt": "Healthcare Settings", "fieldname": "token_series", "fieldtype": "Select", "label": "Token Series", "options": "PAT-TOKEN-.YYYY.-", "insert_after": "custom_cb"}, {"dt": "Inpatient Record", "fieldname": "admission_service_unit", "fieldtype": "Link", "label": "Admission Service Unit", "options": "Healthcare Service Unit", "insert_after": "admission_service_unit_type"}, {"dt": "Journal Entry", "fieldname": "insurance_coverage", "fieldtype": "Link", "label": "For Insurance Coverage", "options": "Patient Insurance Coverage", "insert_after": "due_date"}, {"dt": "Medical Department", "fieldname": "service_unit", "fieldtype": "Link", "label": "Service Unit", "options": "Healthcare Service Unit", "insert_after": "patient_care_type"}, {"dt": "Patient Appointment", "fieldname": "custom_consultation_paid", "fieldtype": "Check", "label": "Consultation Paid", "options": null, "insert_after": "invoiced"}, {"dt": "Patient Appointment", "fieldname": "patient_token", "fieldtype": "Data", "label": "Patient Token", "options": null, "insert_after": "position_in_queue"}, {"dt": "Patient Appointment", "fieldname": "is_called", "fieldtype": "Check", "label": "Called", "options": null, "insert_after": "appointment_date"}, {"dt": "Patient", "fieldname": "custom_address", "fieldtype": "Section Break", "label": "Address", "options": null, "insert_after": "address_and_contact_tab"}, {"dt": "Patient", "fieldname": "address_line1", "fieldtype": "Data", "label": "Address Line1", "options": null, "insert_after": "custom_address"}, {"dt": "Patient", "fieldname": "address_line2", "fieldtype": "Data", "label": "Address Line2", "options": null, "insert_after": "custom_column_break_nic4m"}, {"dt": "Patient", "fieldname": "city", "fieldtype": "Data", "label": "City", "options": null, "insert_after": "address_line2"}, {"dt": "Patient", "fieldname": "custom_column_break_nic4m", "fieldtype": "Column Break", "label": "", "options": null, "insert_after": "zip_code"}, {"dt": "Patient", "fieldname": "custom_employee", "fieldtype": "Link", "label": "Employee", "options": "Employee", "insert_after": "custom_source"}, {"dt": "Patient", "fieldname": "custom_source", "fieldtype": "Select", "label": "Source", "options": "\nEmployee\nSocial Media\nFriends or Relative", "insert_after": "report_preference"}, {"dt": "Patient", "fieldname": "state", "fieldtype": "Data", "label": "State", "options": null, "insert_after": "address_line1"}, {"dt": "Patient", "fieldname": "zip_code", "fieldtype": "Data", "label": "ZIP Code", "options": null, "insert_after": "state"}, {"dt": "Patient", "fieldname": "invoiced", "fieldtype": "Check", "label": "Registration Paid", "options": null, "insert_after": "consent_for_aadhaar_use"}, {"dt": "Patient", "fieldname": "payment_entry_created", "fieldtype": "Check", "label": " Paid", "options": null, "insert_after": "invoiced"}, {"dt": "Payment Entry Reference", "fieldname": "insurance_claim", "fieldtype": "Link", "label": "Insurance Claim", "options": "Insurance Claim", "insert_after": "reference_name"}, {"dt": "Payment Entry Reference", "fieldname": "insurance_claim_coverage", "fieldtype": "Link", "label": "Insurance Claim Coverage", "options": "Insurance Claim Coverage", "insert_after": "insurance_claim"}, {"dt": "Payment Entry", "fieldname": "treatment_counselling", "fieldtype": "Link", "label": "Treatment Counselling", "options": "Treatment Counselling", "insert_after": "payment_order"}, {"dt": "Print Settings", "fieldname": "compact_item_print", "fieldtype": "Check", "label": "Compact Item Print", "options": null, "insert_after": "with_letterhead"}, {"dt": "Print Settings", "fieldname": "print_taxes_with_zero_amount", "fieldtype": "Check", "label": "Print taxes with zero amount", "options": null, "insert_after": "allow_print_for_cancelled"}, {"dt": "Print Settings", "fieldname": "print_uom_after_quantity", "fieldtype": "Check", "label": "Print UOM after Quantity", "options": null, "insert_after": "compact_item_print"}, {"dt": "Sales Invoice Item", "fieldname": "coverage_percentage", "fieldtype": "Percent", "label": "Insurance Coverage %", "options": null, "insert_after": "coverage_qty"}, {"dt": "Sales Invoice Item", "fieldname": "coverage_qty", "fieldtype": "Float", "label": "Insurance Coverage Approved Qty", "options": null, "insert_after": "coverage_rate"}, {"dt": "Sales Invoice Item", "fieldname": "coverage_rate", "fieldtype": "Currency", "label": "Insurance Coverage Approved Rate", "options": null, "insert_after": "healthcare_insurance_section"}, {"dt": "Sales Invoice Item", "fieldname": "healthcare_insurance_col_break", "fieldtype": "Column Break", "label": null, "options": null, "insert_after": "insurance_coverage_amount"}, {"dt": "Sales Invoice Item", "fieldname": "healthcare_insurance_section", "fieldtype": "Section Break", "label": null, "options": null, "insert_after": "is_free_item"}, {"dt": "Sales Invoice Item", "fieldname": "insurance_coverage", "fieldtype": "Link", "label": "Patient Insurance Coverage", "options": "Patient Insurance Coverage", "insert_after": "patient_insurance_policy"}, {"dt": "Sales Invoice Item", "fieldname": "insurance_coverage_amount", "fieldtype": "Currency", "label": "Insurance Coverage Amount", "options": null, "insert_after": "coverage_percentage"}, {"dt": "Sales Invoice Item", "fieldname": "insurance_payor", "fieldtype": "Link", "label": "Insurance Payor", "options": "Insurance Payor", "insert_after": "insurance_coverage"}, {"dt": "Sales Invoice Item", "fieldname": "medical_department", "fieldtype": "Link", "label": "Medical Department", "options": "Medical Department", "insert_after": "delivered_qty"}, {"dt": "Sales Invoice Item", "fieldname": "patient_insurance_policy", "fieldtype": "Data", "label": "Patient Insurance Policy Number", "options": null, "insert_after": "healthcare_insurance_col_break"}, {"dt": "Sales Invoice Item", "fieldname": "practitioner", "fieldtype": "Link", "label": "Practitioner", "options": "Healthcare Practitioner", "insert_after": "reference_dn"}, {"dt": "Sales Invoice Item", "fieldname": "reference_dn", "fieldtype": "Dynamic Link", "label": "Reference Name", "options": "reference_dt", "insert_after": "reference_dt"}, {"dt": "Sales Invoice Item", "fieldname": "reference_dt", "fieldtype": "Link", "label": "Reference DocType", "options": "DocType", "insert_after": "edit_references"}, {"dt": "Sales Invoice Item", "fieldname": "service_unit", "fieldtype": "Link", "label": "Service Unit", "options": "Healthcare Service Unit", "insert_after": "medical_department"}, {"dt": "Sales Invoice", "fieldname": "patient", "fieldtype": "Link", "label": "Patient", "options": "Patient", "insert_after": "naming_series"}, {"dt": "Sales Invoice", "fieldname": "patient_name", "fieldtype": "Data", "label": "Patient Name", "options": null, "insert_after": "patient"}, {"dt": "Sales Invoice", "fieldname": "patient_payable_amount", "fieldtype": "Currency", "label": "Patient Payable Amount", "options": null, "insert_after": "total_insurance_coverage_amount"}, {"dt": "Sales Invoice", "fieldname": "ref_practitioner", "fieldtype": "Link", "label": "Referring Practitioner", "options": "Healthcare Practitioner", "insert_after": "customer"}, {"dt": "Sales Invoice", "fieldname": "service_unit", "fieldtype": "Link", "label": "Service Unit", "options": "Healthcare Service Unit", "insert_after": "customer_name"}, {"dt": "Sales Invoice", "fieldname": "total_insurance_coverage_amount", "fieldtype": "Currency", "label": "Total Insurance Coverage Amount", "options": null, "insert_after": "total"}, {"dt": "Stock Entry Detail", "fieldname": "inpatient_medication_entry_child", "fieldtype": "Data", "label": "Inpatient Medication Entry Child", "options": null, "insert_after": "patient"}, {"dt": "Stock Entry Detail", "fieldname": "patient", "fieldtype": "Link", "label": "Patient", "options": "Patient", "insert_after": "po_detail"}, {"dt": "Stock Entry", "fieldname": "inpatient_medication_entry", "fieldtype": "Link", "label": "Inpatient Medication Entry", "options": "Inpatient Medication Entry", "insert_after": "credit_note"}, {"dt": "UTM Campaign", "fieldname": "crm_campaign", "fieldtype": "Link", "label": "Messaging CRM Campaign", "options": "Campaign", "insert_after": "campaign_description"}]
+
+--- 4. التخصيصات: المستندات المخصصة (Custom DocTypes) ---
+
+--- 5. شجرة الحسابات كاملة (Accounts Tree) ---
+Traceback (most recent call last):
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/commands/utils.py", line 310, in execute
+    ret = frappe.get_attr(method)(*fn_args, **fn_kwargs)
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/typing_validations.py", line 42, in wrapper
+    return func(*args, **kwargs)
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/client.py", line 64, in get_list
+    validate_args(args)
+    ~~~~~~~~~~~~~^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/desk/reportview.py", line 140, in validate_args
+    validate_fields(data)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/desk/reportview.py", line 172, in validate_fields
+    raise_invalid_field(fieldname)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/desk/reportview.py", line 232, in raise_invalid_field
+    frappe.throw(_("Field not permitted in query") + f": {fieldname}", frappe.DataError)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/messages.py", line 160, in throw
+    msgprint(
+    ~~~~~~~~^
+    	msg,
+     ^^^^
+    ...<7 lines>...
+    	allow_dangerous_html=allow_dangerous_html,
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/messages.py", line 119, in msgprint
+    _raise_exception()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/messages.py", line 59, in _raise_exception
+    raise exc
+frappe.exceptions.DataError: Field not permitted in query: currency
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/bench_helper.py", line 48, in invoke
+    return super().invoke(ctx)
+           ~~~~~~~~~~~~~~^^^^^
+  File "/home/besho/erp_manual/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+  File "/home/besho/erp_manual/frappe-bench/env/lib/python3.14/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/commands/__init__.py", line 28, in _func
+    ret = f(ctx.obj, *args, **kwargs)
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/commands/utils.py", line 318, in execute
+    ret = eval(code, globals(), locals())  # nosemgrep
+  File "<bench execute>", line 1, in <module>
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/typing_validations.py", line 42, in wrapper
+    return func(*args, **kwargs)
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/client.py", line 64, in get_list
+    validate_args(args)
+    ~~~~~~~~~~~~~^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/desk/reportview.py", line 140, in validate_args
+    validate_fields(data)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/desk/reportview.py", line 172, in validate_fields
+    raise_invalid_field(fieldname)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/desk/reportview.py", line 232, in raise_invalid_field
+    frappe.throw(_("Field not permitted in query") + f": {fieldname}", frappe.DataError)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/messages.py", line 160, in throw
+    msgprint(
+    ~~~~~~~~^
+    	msg,
+     ^^^^
+    ...<7 lines>...
+    	allow_dangerous_html=allow_dangerous_html,
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/messages.py", line 119, in msgprint
+    _raise_exception()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/messages.py", line 59, in _raise_exception
+    raise exc
+frappe.exceptions.DataError: Field not permitted in query: currency
+
+Field not permitted in query: currency
+
+--- 6. مراكز التكلفة (Cost Centers) ---
+[{"name": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "cost_center_name": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "parent_cost_center": null, "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 1}, {"name": "\u0627\u0644\u0623\u0633\u0646\u0627\u0646 - DECOD", "cost_center_name": "\u0627\u0644\u0623\u0633\u0646\u0627\u0646", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0623\u0634\u0639\u0629 \u0648\u0627\u0644\u062a\u0635\u0648\u064a\u0631 - DECOD", "cost_center_name": "\u0627\u0644\u0623\u0634\u0639\u0629 \u0648\u0627\u0644\u062a\u0635\u0648\u064a\u0631", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0623\u0637\u0641\u0627\u0644 - DECOD", "cost_center_name": "\u0627\u0644\u0623\u0637\u0641\u0627\u0644", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0625\u062f\u0627\u0631\u0629 - DECOD", "cost_center_name": "\u0627\u0644\u0625\u062f\u0627\u0631\u0629", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u062a\u0639\u0642\u064a\u0645 \u0627\u0644\u0645\u0631\u0643\u0632\u064a - DECOD", "cost_center_name": "\u0627\u0644\u062a\u0639\u0642\u064a\u0645 \u0627\u0644\u0645\u0631\u0643\u0632\u064a", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u062a\u0645\u0631\u064a\u0636 - DECOD", "cost_center_name": "\u0627\u0644\u062a\u0645\u0631\u064a\u0636", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u062a\u0646\u0648\u064a\u0645 \u0648\u0627\u0644\u0623\u062c\u0646\u062d\u0629 - DECOD", "cost_center_name": "\u0627\u0644\u062a\u0646\u0648\u064a\u0645 \u0648\u0627\u0644\u0623\u062c\u0646\u062d\u0629", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a \u0648\u0627\u0644\u0645\u0627\u0644\u064a\u0629 - DECOD", "cost_center_name": "\u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a \u0648\u0627\u0644\u0645\u0627\u0644\u064a\u0629", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0635\u064a\u0627\u0646\u0629 - DECOD", "cost_center_name": "\u0627\u0644\u0635\u064a\u0627\u0646\u0629", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629 - DECOD", "cost_center_name": "\u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0637\u0648\u0627\u0631\u0626 \u0648\u0627\u0644\u0625\u0633\u0639\u0627\u0641 - DECOD", "cost_center_name": "\u0627\u0644\u0637\u0648\u0627\u0631\u0626 \u0648\u0627\u0644\u0625\u0633\u0639\u0627\u0641", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0639\u0644\u0627\u062c \u0627\u0644\u0637\u0628\u064a\u0639\u064a \u0648\u0627\u0644\u062a\u0623\u0647\u064a\u0644 - DECOD", "cost_center_name": "\u0627\u0644\u0639\u0644\u0627\u062c \u0627\u0644\u0637\u0628\u064a\u0639\u064a \u0648\u0627\u0644\u062a\u0623\u0647\u064a\u0644", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0639\u0645\u0644\u064a\u0627\u062a \u0648\u0627\u0644\u062a\u062e\u062f\u064a\u0631 - DECOD", "cost_center_name": "\u0627\u0644\u0639\u0645\u0644\u064a\u0627\u062a \u0648\u0627\u0644\u062a\u062e\u062f\u064a\u0631", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0639\u0646\u0627\u064a\u0629 \u0627\u0644\u0645\u0631\u0643\u0632\u0629 - DECOD", "cost_center_name": "\u0627\u0644\u0639\u0646\u0627\u064a\u0629 \u0627\u0644\u0645\u0631\u0643\u0632\u0629", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0639\u064a\u0627\u062f\u0627\u062a \u0627\u0644\u062e\u0627\u0631\u062c\u064a\u0629 - DECOD", "cost_center_name": "\u0627\u0644\u0639\u064a\u0627\u062f\u0627\u062a \u0627\u0644\u062e\u0627\u0631\u062c\u064a\u0629", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0642\u0644\u0628 - DECOD", "cost_center_name": "\u0627\u0644\u0642\u0644\u0628", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "cost_center_name": "\u0627\u0644\u0645\u062e\u0627\u0632\u0646", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0645\u062e\u062a\u0628\u0631 - DECOD", "cost_center_name": "\u0627\u0644\u0645\u062e\u062a\u0628\u0631", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a - DECOD", "cost_center_name": "\u0627\u0644\u0645\u0634\u062a\u0631\u064a\u0627\u062a", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0645\u0646\u0627\u0638\u064a\u0631 - DECOD", "cost_center_name": "\u0627\u0644\u0645\u0646\u0627\u0638\u064a\u0631", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0645\u0648\u0627\u0631\u062f \u0627\u0644\u0628\u0634\u0631\u064a\u0629 - DECOD", "cost_center_name": "\u0627\u0644\u0645\u0648\u0627\u0631\u062f \u0627\u0644\u0628\u0634\u0631\u064a\u0629", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0627\u0644\u0646\u0633\u0627\u0621 \u0648\u0627\u0644\u0648\u0644\u0627\u062f\u0629 - DECOD", "cost_center_name": "\u0627\u0644\u0646\u0633\u0627\u0621 \u0648\u0627\u0644\u0648\u0644\u0627\u062f\u0629", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u062a\u0642\u0646\u064a\u0629 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a - DECOD", "cost_center_name": "\u062a\u0642\u0646\u064a\u0629 \u0627\u0644\u0645\u0639\u0644\u0648\u0645\u0627\u062a", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}, {"name": "\u0631\u0626\u064a\u0633\u064a - DECOD", "cost_center_name": "\u0631\u0626\u064a\u0633\u064a", "parent_cost_center": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "is_group": 0}]
+
+--- 7. المخازن وروابطها المحاسبية (Warehouses) ---
+[{"name": "\u0627\u0644\u0628\u0636\u0627\u0626\u0639 \u0641\u064a \u0627\u0644\u0639\u0628\u0648\u0631 - DECOD", "warehouse_name": "\u0627\u0644\u0628\u0636\u0627\u0626\u0639 \u0641\u064a \u0627\u0644\u0639\u0628\u0648\u0631", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": null}, {"name": "\u0627\u0644\u062a\u0642\u062f\u0645 \u0641\u064a \u0627\u0644\u0639\u0645\u0644 - DECOD", "warehouse_name": "\u0627\u0644\u062a\u0642\u062f\u0645 \u0641\u064a \u0627\u0644\u0639\u0645\u0644", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": null}, {"name": "\u0627\u0644\u0633\u0644\u0639 \u062a\u0627\u0645\u0629 \u0627\u0644\u0635\u0646\u0639 - DECOD", "warehouse_name": "\u0627\u0644\u0633\u0644\u0639 \u062a\u0627\u0645\u0629 \u0627\u0644\u0635\u0646\u0639", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": null}, {"name": "\u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629 - DECOD", "warehouse_name": "\u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": "1420 - \u0645\u062e\u0632\u0648\u0646 \u0627\u0644\u0623\u062f\u0648\u064a\u0629 \u0648\u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629 - DECOD"}, {"name": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "warehouse_name": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646", "parent_warehouse": null, "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": null}, {"name": "\u0645\u062e\u0627\u0632\u0646 - DECOD", "warehouse_name": "\u0645\u062e\u0627\u0632\u0646", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": null}, {"name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u0623\u062f\u0648\u064a\u0629 - DECOD", "warehouse_name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u0623\u062f\u0648\u064a\u0629", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": "1420 - \u0645\u062e\u0632\u0648\u0646 \u0627\u0644\u0623\u062f\u0648\u064a\u0629 \u0648\u0627\u0644\u0635\u064a\u062f\u0644\u064a\u0629 - DECOD"}, {"name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u0623\u0634\u0639\u0629 \u0648\u0645\u0648\u0627\u062f \u0627\u0644\u062a\u0628\u0627\u064a\u0646 - DECOD", "warehouse_name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u0623\u0634\u0639\u0629 \u0648\u0645\u0648\u0627\u062f \u0627\u0644\u062a\u0628\u0627\u064a\u0646", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": "1460 - \u0645\u062e\u0632\u0648\u0646 \u0645\u0648\u0627\u062f \u0627\u0644\u0623\u0634\u0639\u0629 \u0648\u0627\u0644\u062a\u0628\u0627\u064a\u0646 - DECOD"}, {"name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u062a\u0646\u0648\u064a\u0645 - DECOD", "warehouse_name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u062a\u0646\u0648\u064a\u0645", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": "1470 - \u0645\u062e\u0632\u0648\u0646 \u0627\u0644\u0637\u0648\u0627\u0631\u0626 \u0648\u0627\u0644\u062a\u0646\u0648\u064a\u0645 - DECOD"}, {"name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u062d\u062c\u0631 \u0648\u0627\u0644\u0645\u0646\u062a\u0647\u064a \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0629 - DECOD", "warehouse_name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u062d\u062c\u0631 \u0648\u0627\u0644\u0645\u0646\u062a\u0647\u064a \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0629", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": "1480 - \u0645\u062e\u0632\u0648\u0646 \u0637\u0628\u064a \u062a\u062d\u062a \u0627\u0644\u0641\u062d\u0635 \u0648\u0627\u0644\u062d\u062c\u0631 - DECOD"}, {"name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u0637\u0648\u0627\u0631\u0626 - DECOD", "warehouse_name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u0637\u0648\u0627\u0631\u0626", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": "1470 - \u0645\u062e\u0632\u0648\u0646 \u0627\u0644\u0637\u0648\u0627\u0631\u0626 \u0648\u0627\u0644\u062a\u0646\u0648\u064a\u0645 - DECOD"}, {"name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u0645\u062e\u062a\u0628\u0631 - DECOD", "warehouse_name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u0645\u062e\u062a\u0628\u0631", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": "1450 - \u0645\u062e\u0632\u0648\u0646 \u0645\u0648\u0627\u062f \u0627\u0644\u0645\u062e\u062a\u0628\u0631 - DECOD"}, {"name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u0645\u0633\u062a\u0647\u0644\u0643\u0627\u062a \u0627\u0644\u0637\u0628\u064a\u0629 - DECOD", "warehouse_name": "\u0645\u062e\u0632\u0646 \u0627\u0644\u0645\u0633\u062a\u0647\u0644\u0643\u0627\u062a \u0627\u0644\u0637\u0628\u064a\u0629", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": "1430 - \u0645\u062e\u0632\u0648\u0646 \u0627\u0644\u0645\u0633\u062a\u0647\u0644\u0643\u0627\u062a \u0627\u0644\u0637\u0628\u064a\u0629 - DECOD"}, {"name": "\u0645\u062e\u0632\u0646 \u0645\u0633\u062a\u0647\u0644\u0643\u0627\u062a \u0627\u0644\u0639\u0645\u0644\u064a\u0627\u062a - DECOD", "warehouse_name": "\u0645\u062e\u0632\u0646 \u0645\u0633\u062a\u0647\u0644\u0643\u0627\u062a \u0627\u0644\u0639\u0645\u0644\u064a\u0627\u062a", "parent_warehouse": "\u062c\u0645\u064a\u0639 \u0627\u0644\u0645\u062e\u0627\u0632\u0646 - DECOD", "company": "r. Emad Al-Shaeibi Consultant Orthopedic Dispensary for Orthopedic Surgery and Congenital Deformities", "account": "1440 - \u0645\u062e\u0632\u0648\u0646 \u0645\u0633\u062a\u0644\u0632\u0645\u0627\u062a \u0627\u0644\u0639\u0645\u0644\u064a\u0627\u062a - DECOD"}]
+
+--- 8. الحسابات الافتراضية للشركة (Company Defaults) ---
+Traceback (most recent call last):
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/commands/utils.py", line 310, in execute
+    ret = frappe.get_attr(method)(*fn_args, **fn_kwargs)
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/typing_validations.py", line 42, in wrapper
+    return func(*args, **kwargs)
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/client.py", line 64, in get_list
+    validate_args(args)
+    ~~~~~~~~~~~~~^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/desk/reportview.py", line 140, in validate_args
+    validate_fields(data)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/desk/reportview.py", line 172, in validate_fields
+    raise_invalid_field(fieldname)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/desk/reportview.py", line 232, in raise_invalid_field
+    frappe.throw(_("Field not permitted in query") + f": {fieldname}", frappe.DataError)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/messages.py", line 160, in throw
+    msgprint(
+    ~~~~~~~~^
+    	msg,
+     ^^^^
+    ...<7 lines>...
+    	allow_dangerous_html=allow_dangerous_html,
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/messages.py", line 119, in msgprint
+    _raise_exception()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/messages.py", line 59, in _raise_exception
+    raise exc
+frappe.exceptions.DataError: Field not permitted in query: default_cost_center
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/bench_helper.py", line 48, in invoke
+    return super().invoke(ctx)
+           ~~~~~~~~~~~~~~^^^^^
+  File "/home/besho/erp_manual/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1970, in invoke
+    return _process_result(sub_ctx.command.invoke(sub_ctx))
+                           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 1353, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/env/lib/python3.14/site-packages/click/core.py", line 907, in invoke
+    return callback(*args, **kwargs)
+  File "/home/besho/erp_manual/frappe-bench/env/lib/python3.14/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/commands/__init__.py", line 28, in _func
+    ret = f(ctx.obj, *args, **kwargs)
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/commands/utils.py", line 318, in execute
+    ret = eval(code, globals(), locals())  # nosemgrep
+  File "<bench execute>", line 1, in <module>
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/typing_validations.py", line 42, in wrapper
+    return func(*args, **kwargs)
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/client.py", line 64, in get_list
+    validate_args(args)
+    ~~~~~~~~~~~~~^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/desk/reportview.py", line 140, in validate_args
+    validate_fields(data)
+    ~~~~~~~~~~~~~~~^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/desk/reportview.py", line 172, in validate_fields
+    raise_invalid_field(fieldname)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/desk/reportview.py", line 232, in raise_invalid_field
+    frappe.throw(_("Field not permitted in query") + f": {fieldname}", frappe.DataError)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/messages.py", line 160, in throw
+    msgprint(
+    ~~~~~~~~^
+    	msg,
+     ^^^^
+    ...<7 lines>...
+    	allow_dangerous_html=allow_dangerous_html,
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/messages.py", line 119, in msgprint
+    _raise_exception()
+    ~~~~~~~~~~~~~~~~^^
+  File "/home/besho/erp_manual/frappe-bench/apps/frappe/frappe/utils/messages.py", line 59, in _raise_exception
+    raise exc
+frappe.exceptions.DataError: Field not permitted in query: default_cost_center
+
+Field not permitted in query: default_cost_center
+
+--- 9. إعدادات الموقع (منقحة أمنياً) ---
+{
+    "db_host": "127.0.0.1",
+    "db_name": "_6b7790e565d981e2",
+    "db_password": "***HIDDEN***",
+    "db_port": 3306,
+    "db_type": "mariadb",
+    "db_user": "_6b7790e565d981e2",
+    "encryption_key": "***HIDDEN***",
+    "flow_server_secret": "cb16ae7c07d5267ba15c079f7f48e3bcac6163505eaa7092",
+    "installed_apps": [
+        "frappe",
+        "erpnext",
+        "healthcare",
+        "marley_frontend",
+        "medical_pacs"
+    ]
+}
+
+--- 10. التطبيقات المخصصة وحالتها (Marley & PACS) ---
+### التطبيق: marley_frontend ###
+fatal: not a git repository (or any of the parent directories): .git
+### التطبيق: medical_pacs ###
+fatal: not a git repository (or any of the parent directories): .git
+
+--- 11. محتوى السكربتات السابقة (Scripts) ---
+total 44
+drwxrwxr-x 3 besho besho  4096 Dec  8 08:56 .
+drwxrwxr-x 9 besho besho  4096 Dec  9 08:14 ..
+drwxrwxr-x 2 besho besho  4096 Dec  8 08:59 __pycache__
+-rw-rw-r-- 1 besho besho 17710 Dec  8 08:59 medical_finance_completion.py
+-rw-rw-r-- 1 besho besho  9851 Dec  8 08:47 medical_setup.py
+d06ac2350f74aeaae35febbef55dda11d6fcfbde37a0d970aae9f3ba393acae1  scripts/medical_finance_completion.py
+0179f97bf18ff969445144ff005c2dba4179e0e1e29cdf504b029d4f47d29423  scripts/medical_setup.py
+
+--- 12. محتوى starterp ---
+#!/bin/bash
+
+BENCH="$HOME/erp_manual/frappe-bench"
+OHIF="$HOME/ohif-viewer/platform/app"
+WILDFLY="/opt/wildfly-ee-10-41.0.0.Final"
+JAVA="/opt/java/jdk-17.0.10+7"
+
+echo "=== Starting Medical ERP System ==="
+
+sudo -v || exit 1
+
+start_service() {
+    if ! systemctl is-active --quiet "$1"; then
+        echo "Starting $1..."
+        sudo systemctl start "$1"
+    else
+        echo "$1 already running"
+    fi
+}
+
+start_redis() {
+    if ! redis-cli -p "$1" ping 2>/dev/null | grep -q PONG; then
+        echo "Starting Redis on port $1..."
+        cd "$BENCH" && nohup redis-server "config/$2" > "logs/$3" 2>&1 < /dev/null &
+    else
+        echo "Redis $1 already running"
+    fi
+}
+
+start_bench() {
+    local name="$1"
+    local pattern="$2"
+    shift 2
+
+    if ! pgrep -af "$pattern" >/dev/null; then
+        echo "Starting Bench $name..."
+        cd "$BENCH" && nohup "$@" > "logs/starterp-$name.log" 2>&1 < /dev/null &
+    else
+        echo "Bench $name already running"
+    fi
+}
+
+start_service nginx
+start_service orthanc
+
+echo "Starting PostgreSQL 17..."
+sudo pg_ctlcluster 17 main start
+
+start_redis 13000 redis_cache.conf redis-cache.log
+start_redis 11000 redis_queue.conf redis-queue.log
+
+start_bench web 'frappe.utils.bench_helper frappe serve --port 8000' bench serve --port 8000
+start_bench socketio '[s]ocketio.js|bench socketio' bench socketio
+start_bench watch '[b]ench watch' bench watch
+start_bench schedule '[b]ench schedule' bench schedule
+start_bench worker '[b]ench worker' bench worker
+
+if ! pgrep -af '[s]tandalone.sh -c standalone-full.xml -b 127.0.0.1' >/dev/null; then
+    echo "Starting dcm4chee..."
+    sudo -u wildfly sh -c "JAVA_HOME='$JAVA' nohup '$WILDFLY/bin/standalone.sh' -c standalone-full.xml -b 127.0.0.1 > '$WILDFLY/standalone/log/boot.log' 2>&1 < /dev/null &"
+else
+    echo "dcm4chee already running"
+fi
+
+if ! pgrep -af '[r]sbuild dev.*--host 0.0.0.0' >/dev/null; then
+    echo "Starting OHIF..."
+    cd "$OHIF" && nohup env \
+        PROXY_TARGET=/dicomweb \
+        PROXY_DOMAIN=http://127.0.0.1:8080 \
+        PROXY_PATH_REWRITE_FROM=/dicomweb \
+        PROXY_PATH_REWRITE_TO=/dcm4chee-arc/aets/DCM4CHEE/rs \
+        APP_CONFIG=config/medical_pacs.js \
+        NODE_ENV=development \
+        NODE_OPTIONS=--max-old-space-size=8192 \
+        corepack pnpm exec rsbuild dev \
+        --config ../../rsbuild.config.ts \
+        --config-loader jiti --host 0.0.0.0 \
+        > "$HOME/ohif-viewer/ohif-starterp.log" 2>&1 < /dev/null &
+else
+    echo "OHIF already running"
+fi
+
+sleep 3
+echo
+echo "PostgreSQL 17: $(pg_isready -h 127.0.0.1 -p 5433)"
+echo "=== Startup commands completed ==="
+echo "ERPNext: http://127.0.0.1:8000"
+echo "OHIF:    http://127.0.0.1:3000"
+echo "dcm4chee: http://127.0.0.1:8080"
+echo "Check Desk from your browser."
+
+--- 13. سجل الأخطاء الأخير (Error Log) ---
+
+--- 14. حالة الخدمات (Services) ---
+● nginx.service - A high performance web server and a reverse proxy server
+     Loaded: loaded (/usr/lib/systemd/system/nginx.service; enabled; preset: disabled)
+     Active: active (running) since Wed 2026-12-09 01:16:46 +03; 6h ago
+ Invocation: 172625c847e141788fd342de6ab8e8f0
+       Docs: man:nginx(8)
+    Process: 1648 ExecStartPre=/usr/sbin/nginx -t -q -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+    Process: 1653 ExecStart=/usr/sbin/nginx -g daemon on; master_process on; (code=exited, status=0/SUCCESS)
+   Main PID: 1660 (nginx)
+      Tasks: 9 (limit: 18716)
+     Memory: 10.5M (peak: 19.3M)
+        CPU: 290ms
+     CGroup: /system.slice/nginx.service
+             ├─1660 "nginx: master process /usr/sbin/nginx -g daemon on; master_process on;"
+             ├─1661 "nginx: worker process"
+             ├─1662 "nginx: worker process"
+             ├─1663 "nginx: worker process"
+             ├─1664 "nginx: worker process"
+             ├─1665 "nginx: worker process"
+             ├─1666 "nginx: worker process"
+             ├─1667 "nginx: worker process"
+             └─1669 "nginx: worker process"
+
+Dec 09 01:16:46 kali systemd[1]: Starting nginx.service - A high performance web server and a reverse proxy server...
+Dec 09 01:16:46 kali systemd[1]: Started nginx.service - A high performance web server and a reverse proxy server.
+
+● redis-server.service - Advanced key-value store
+     Loaded: loaded (/usr/lib/systemd/system/redis-server.service; enabled; preset: disabled)
+     Active: active (running) since Wed 2026-12-09 01:16:17 +03; 6h ago
+ Invocation: a1de800c777848acb4122774c34fef73
+       Docs: http://redis.io/documentation,
+             man:redis-server(1)
+   Main PID: 830 (redis-server)
+     Status: "Ready to accept connections"
+      Tasks: 6 (limit: 18716)
+     Memory: 12.5M (peak: 14M)
+        CPU: 1min 21.673s
+     CGroup: /system.slice/redis-server.service
+             └─830 "/usr/bin/redis-server 127.0.0.1:6379"
+
+Dec 09 01:16:17 kali systemd[1]: Starting redis-server.service - Advanced key-value store...
+Dec 09 01:16:17 kali systemd[1]: Started redis-server.service - Advanced key-value store.
+
+● postgresql.service - PostgreSQL RDBMS
+     Loaded: loaded (/usr/lib/systemd/system/postgresql.service; disabled; preset: disabled)
+     Active: active (exited) since Wed 2026-12-09 01:16:19 +03; 6h ago
+ Invocation: fe15d209c87741bc9af7f70673272334
+    Process: 1051 ExecStart=/bin/true (code=exited, status=0/SUCCESS)
+   Main PID: 1051 (code=exited, status=0/SUCCESS)
+   Mem peak: 2M
+        CPU: 13ms
+
+Dec 09 01:16:19 kali systemd[1]: Starting postgresql.service - PostgreSQL RDBMS...
+Dec 09 01:16:19 kali systemd[1]: Finished postgresql.service - PostgreSQL RDBMS.
+
+● orthanc.service - Lightweight, RESTful DICOM server for healthcare and medical research
+     Loaded: loaded (/usr/lib/systemd/system/orthanc.service; enabled; preset: disabled)
+     Active: active (running) since Wed 2026-12-09 01:53:16 +03; 6h ago
+ Invocation: d9c5065081df4b2ea9e89b4c0c0f5826
+       Docs: man:orthanc(8)
+             https://orthanc.uclouvain.be/book/
+   Main PID: 23356 (Orthanc)
+      Tasks: 87 (limit: 18716)
+     Memory: 14.3M (peak: 16.3M)
+        CPU: 1min 50.561s
+     CGroup: /system.slice/orthanc.service
+             └─23356 /usr/sbin/Orthanc --logdir=/var/log/orthanc /etc/orthanc
+
+Dec 09 01:53:15 kali systemd[1]: orthanc.service: Failed with result 'exit-code'.
+Dec 09 01:53:16 kali systemd[1]: orthanc.service: Scheduled restart job, restart counter is at 42.
+Dec 09 01:53:16 kali systemd[1]: Started orthanc.service - Lightweight, RESTful DICOM server for healthcare and medical research.

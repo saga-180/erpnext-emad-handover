@@ -1,0 +1,2710 @@
+Apps in this namespace:
+frappe, erpnext, healthcare, emad_medical_custom
+
+In [1]: 
+========== Patient ==========
+[
+  {
+    "fieldname": "naming_series",
+    "label": "Series",
+    "type": "Select",
+    "reqd": 0,
+    "options": "HLC-PAT-.YYYY.-\nER-.YYYY.-",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "first_name",
+    "label": "First Name",
+    "type": "Data",
+    "reqd": 1,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "middle_name",
+    "label": "Middle Name (optional)",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "last_name",
+    "label": "Last Name",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "patient_name",
+    "label": "Full Name",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "sex",
+    "label": "Gender",
+    "type": "Link",
+    "reqd": 1,
+    "options": "Gender",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "blood_group",
+    "label": "Blood Group",
+    "type": "Select",
+    "reqd": 0,
+    "options": "\nA Positive\nA Negative\nAB Positive\nAB Negative\nB Positive\nB Negative\nO Positive\nO Negative",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "dob",
+    "label": "Date of birth",
+    "type": "Date",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "image",
+    "label": "Image",
+    "type": "Attach Image",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "status",
+    "label": "Status",
+    "type": "Select",
+    "reqd": 0,
+    "options": "Active\nDisabled",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "uid",
+    "label": "Identification Number (UID)",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "inpatient_record",
+    "label": "Inpatient Record",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Inpatient Record",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "inpatient_status",
+    "label": "Inpatient Status",
+    "type": "Select",
+    "reqd": 0,
+    "options": "\nAdmission Scheduled\nAdmitted\nDischarge Scheduled",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "emergency_record",
+    "label": "Emergency Record",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Emergency Record",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "report_preference",
+    "label": "Report Preference",
+    "type": "Select",
+    "reqd": 0,
+    "options": "\nEmail\nPrint",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "mobile",
+    "label": "Mobile",
+    "type": "Data",
+    "reqd": 0,
+    "options": "Phone",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "phone",
+    "label": "Phone",
+    "type": "Data",
+    "reqd": 0,
+    "options": "Phone",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "email",
+    "label": "Email",
+    "type": "Data",
+    "reqd": 0,
+    "options": "Email",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "invite_user",
+    "label": "Invite as User",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "1",
+    "read_only": 0
+  },
+  {
+    "fieldname": "user_id",
+    "label": "User ID",
+    "type": "Read Only",
+    "reqd": 0,
+    "options": "User",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "customer",
+    "label": "Customer",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Customer",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "customer_group",
+    "label": "Customer Group",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Customer Group",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "territory",
+    "label": "Territory",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Territory",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "country",
+    "label": "Country",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Country",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "default_currency",
+    "label": "Billing Currency",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Currency",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "default_price_list",
+    "label": "Default Price List",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Price List",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "language",
+    "label": "Print Language",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Language",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "patient_details",
+    "label": "Patient Details",
+    "type": "Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "patient_relation",
+    "label": "Patient Relation",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Patient Relation",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "occupation",
+    "label": "Occupation",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "marital_status",
+    "label": "Marital Status",
+    "type": "Select",
+    "reqd": 0,
+    "options": "\nSingle\nMarried\nDivorced\nWidow",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "allergies",
+    "label": "Allergies",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "medication",
+    "label": "Medication",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "medical_history",
+    "label": "Medical History",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "surgical_history",
+    "label": "Surgical History",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "tobacco_past_use",
+    "label": "Tobacco Consumption (Past)",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "tobacco_current_use",
+    "label": "Tobacco Consumption (Present)",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "alcohol_past_use",
+    "label": "Alcohol Consumption (Past)",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "alcohol_current_use",
+    "label": "Alcohol Consumption (Present)",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "surrounding_factors",
+    "label": "Occupational Hazards and Environmental Factors",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "other_risk_factors",
+    "label": "Other Risk Factors",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  }
+]
+
+========== Patient Appointment ==========
+[
+  {
+    "fieldname": "naming_series",
+    "label": "Series",
+    "type": "Select",
+    "reqd": 0,
+    "options": "HLC-APP-.YYYY.-",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "title",
+    "label": "Title",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "status",
+    "label": "Status",
+    "type": "Select",
+    "reqd": 0,
+    "options": "\nScheduled\nOpen\nConfirmed\nChecked In\nChecked Out\nClosed\nCancelled\nNo Show",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "appointment_type",
+    "label": "Appointment Type",
+    "type": "Link",
+    "reqd": 1,
+    "options": "Appointment Type",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "appointment_for",
+    "label": "Appointment For",
+    "type": "Select",
+    "reqd": 1,
+    "options": "\nPractitioner\nDepartment\nService Unit",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "company",
+    "label": "Company",
+    "type": "Link",
+    "reqd": 1,
+    "options": "Company",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "practitioner",
+    "label": "Healthcare Practitioner",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Healthcare Practitioner",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "practitioner_name",
+    "label": "Practitioner Name",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "department",
+    "label": "Department",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Medical Department",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "service_unit",
+    "label": "Service Unit",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Healthcare Service Unit",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "appointment_date",
+    "label": "Date",
+    "type": "Date",
+    "reqd": 1,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "patient",
+    "label": "Patient",
+    "type": "Link",
+    "reqd": 1,
+    "options": "Patient",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "patient_name",
+    "label": "Patient Name",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "inpatient_record",
+    "label": "Inpatient Record",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Inpatient Record",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "emergency_record",
+    "label": "Emergency Record",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Emergency Record",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "patient_sex",
+    "label": "Gender",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Gender",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "patient_age",
+    "label": "Patient Age",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "insurance_policy",
+    "label": "Insurance Policy",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Patient Insurance Policy",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "insurance_payor",
+    "label": "Insurance Payor",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Insurance Payor",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "insurance_coverage",
+    "label": "Insurance Coverage",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Patient Insurance Coverage",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "coverage_status",
+    "label": "Coverage Status",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "source",
+    "label": "Source",
+    "type": "Link",
+    "reqd": 0,
+    "options": "UTM Source",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "referring_practitioner",
+    "label": "Referring Practitioner",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Healthcare Practitioner",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "service_request",
+    "label": "Service Request",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Service Request",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "reference_doctype",
+    "label": "Reference Doctype",
+    "type": "Link",
+    "reqd": 0,
+    "options": "DocType",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "reference_docname",
+    "label": "Reference Docname",
+    "type": "Dynamic Link",
+    "reqd": 0,
+    "options": "reference_doctype",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "duration",
+    "label": "Duration (In Minutes)",
+    "type": "Int",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "procedure_template",
+    "label": "Clinical Procedure Template",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Clinical Procedure Template",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "get_procedure_from_encounter",
+    "label": "Get Prescribed Clinical Procedures",
+    "type": "Button",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "procedure_prescription",
+    "label": "Procedure Prescription",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Procedure Prescription",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "therapy_plan",
+    "label": "Therapy Plan",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Therapy Plan",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "therapy_type",
+    "label": "Therapy",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Therapy Type",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "get_prescribed_therapies",
+    "label": "Get Prescribed Therapies",
+    "type": "Button",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "template_dt",
+    "label": "Template DocType",
+    "type": "Link",
+    "reqd": 0,
+    "options": "DocType",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "template_dn",
+    "label": "Template DocName",
+    "type": "Dynamic Link",
+    "reqd": 0,
+    "options": "template_dt",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "get_orders",
+    "label": "Get Orders",
+    "type": "Button",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "appointment_time",
+    "label": "Time",
+    "type": "Time",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "appointment_datetime",
+    "label": "Appointment Datetime",
+    "type": "Datetime",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "appointment_end_datetime",
+    "label": "Appointment End Datetime",
+    "type": "Datetime",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "add_video_conferencing",
+    "label": "Add Video Conferencing",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "event",
+    "label": "Event",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Event",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "google_meet_link",
+    "label": "Google Meet Link",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "mode_of_payment",
+    "label": "Mode of Payment",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Mode of Payment",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "billing_item",
+    "label": "Billing Item",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Item",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "invoiced",
+    "label": "Invoiced",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 1
+  },
+  {
+    "fieldname": "paid_amount",
+    "label": "Paid Amount",
+    "type": "Currency",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "ref_sales_invoice",
+    "label": "Reference Sales Invoice",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Sales Invoice",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "appointment_based_on_check_in",
+    "label": "Appointment Based On Check In",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 1
+  },
+  {
+    "fieldname": "position_in_queue",
+    "label": "Position In Queue",
+    "type": "Int",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "reminded",
+    "label": "Reminded",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "notes",
+    "label": "Notes",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  }
+]
+
+========== Appointment Type ==========
+[
+  {
+    "fieldname": "appointment_type",
+    "label": "Appointment Type",
+    "type": "Data",
+    "reqd": 1,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "allow_booking_for",
+    "label": "Allow Booking For",
+    "type": "Select",
+    "reqd": 1,
+    "options": "Practitioner\nDepartment\nService Unit",
+    "default": "Practitioner",
+    "read_only": 0
+  },
+  {
+    "fieldname": "default_duration",
+    "label": "Default Duration (In Minutes)",
+    "type": "Int",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "color",
+    "label": "Color",
+    "type": "Color",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "price_list",
+    "label": "Price List",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Price List",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "items",
+    "label": "Appointment Type Service Items",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Appointment Type Service Item",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "codification_table",
+    "label": "Codification Table",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Codification Table",
+    "default": null,
+    "read_only": 0
+  }
+]
+
+========== Healthcare Practitioner ==========
+[
+  {
+    "fieldname": "naming_series",
+    "label": "Series",
+    "type": "Select",
+    "reqd": 0,
+    "options": "HLC-PRAC-.YYYY.-",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "first_name",
+    "label": "First Name",
+    "type": "Data",
+    "reqd": 1,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "middle_name",
+    "label": "Middle Name (Optional)",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "last_name",
+    "label": "Last Name",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "practitioner_name",
+    "label": "Full Name",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "gender",
+    "label": "Gender",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Gender",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "image",
+    "label": "Image",
+    "type": "Attach Image",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "status",
+    "label": "Status",
+    "type": "Select",
+    "reqd": 1,
+    "options": "\nActive\nDisabled",
+    "default": "Active",
+    "read_only": 0
+  },
+  {
+    "fieldname": "mobile_phone",
+    "label": "Mobile",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "residence_phone",
+    "label": "Phone (R)",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "office_phone",
+    "label": "Phone (Office)",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "practitioner_type",
+    "label": "Practitioner Type",
+    "type": "Select",
+    "reqd": 0,
+    "options": "Internal\nExternal",
+    "default": "Internal",
+    "read_only": 0
+  },
+  {
+    "fieldname": "employee",
+    "label": "Employee",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Employee",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "supplier",
+    "label": "Supplier",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Supplier",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "department",
+    "label": "Medical Department",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Medical Department",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "designation",
+    "label": "Designation",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Designation",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "user_id",
+    "label": "User",
+    "type": "Link",
+    "reqd": 0,
+    "options": "User",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "hospital",
+    "label": "Hospital",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "practitioner_schedules",
+    "label": "Practitioner Schedules",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Practitioner Service Unit Schedule",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "google_calendar",
+    "label": "Google Calendar",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Google Calendar",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "show_in_portal",
+    "label": "Show in Portal",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "op_consulting_charge_item",
+    "label": "Out Patient Consulting Charge Item",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Item",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "op_consulting_charge",
+    "label": "Out Patient Consulting Charge",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "Currency",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "inpatient_visit_charge_item",
+    "label": "Inpatient Visit Charge Item",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Item",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "inpatient_visit_charge",
+    "label": "Inpatient Visit Charge",
+    "type": "Currency",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "enable_free_follow_ups",
+    "label": "Enable Free Follow-ups",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "max_visits",
+    "label": "Number of Patient Encounters in Valid Days",
+    "type": "Int",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "valid_days",
+    "label": "Valid Number of Days",
+    "type": "Int",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "default_currency",
+    "label": "Default Currency",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Currency",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "accounts",
+    "label": "Income Account",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Party Account",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "practitioner_primary_contact",
+    "label": "Practitioner Primary Contact",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Contact",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "mobile_no",
+    "label": "Mobile No",
+    "type": "Read Only",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "email_id",
+    "label": "Email Id",
+    "type": "Read Only",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "practitioner_primary_address",
+    "label": "Practitioner Primary Address",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Address",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "primary_address",
+    "label": "Primary Address",
+    "type": "Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  }
+]
+
+========== Sales Invoice ==========
+[
+  {
+    "fieldname": "company",
+    "label": "Company",
+    "type": "Link",
+    "reqd": 1,
+    "options": "Company",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "company_tax_id",
+    "label": "Company Tax ID",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "naming_series",
+    "label": "Series",
+    "type": "Select",
+    "reqd": 1,
+    "options": "ACC-SINV-.YYYY.-\nACC-SINV-RET-.YYYY.-",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "patient",
+    "label": "Patient",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Patient",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "patient_name",
+    "label": "Patient Name",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "customer",
+    "label": "Customer",
+    "type": "Link",
+    "reqd": 1,
+    "options": "Customer",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "ref_practitioner",
+    "label": "Referring Practitioner",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Healthcare Practitioner",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "customer_name",
+    "label": "Customer Name",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "service_unit",
+    "label": "Service Unit",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Healthcare Service Unit",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "tax_id",
+    "label": "Tax Id",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "posting_date",
+    "label": "Posting Date",
+    "type": "Date",
+    "reqd": 1,
+    "options": null,
+    "default": "Today",
+    "read_only": 0
+  },
+  {
+    "fieldname": "posting_time",
+    "label": "Posting Time",
+    "type": "Time",
+    "reqd": 0,
+    "options": null,
+    "default": "Now",
+    "read_only": 0
+  },
+  {
+    "fieldname": "set_posting_time",
+    "label": "Edit Posting Date and Time",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "due_date",
+    "label": "Payment Due Date",
+    "type": "Date",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "is_pos",
+    "label": "Include Payment (POS)",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "pos_profile",
+    "label": "POS Profile",
+    "type": "Link",
+    "reqd": 0,
+    "options": "POS Profile",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "is_consolidated",
+    "label": "Is Consolidated",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 1
+  },
+  {
+    "fieldname": "is_return",
+    "label": "Is Return (Credit Note)",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "return_against",
+    "label": "Return Against",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Sales Invoice",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "update_outstanding_for_self",
+    "label": "Update Outstanding for Self",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "1",
+    "read_only": 0
+  },
+  {
+    "fieldname": "update_billed_amount_in_sales_order",
+    "label": "Update Billed Amount in Sales Order",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "update_billed_amount_in_delivery_note",
+    "label": "Update Billed Amount in Delivery Note",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "1",
+    "read_only": 0
+  },
+  {
+    "fieldname": "is_debit_note",
+    "label": "Is Rate Adjustment Entry (Debit Note)",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "apply_tds",
+    "label": "Consider for Tax Withholding",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "amended_from",
+    "label": "Amended From",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Sales Invoice",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "is_created_using_pos",
+    "label": "Is created using POS",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "pos_closing_entry",
+    "label": "POS Closing Entry",
+    "type": "Link",
+    "reqd": 0,
+    "options": "POS Closing Entry",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "has_subcontracted",
+    "label": "Has Subcontracted",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 1
+  },
+  {
+    "fieldname": "cost_center",
+    "label": "Cost Center",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Cost Center",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "project",
+    "label": "Project",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Project",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "currency",
+    "label": "Currency",
+    "type": "Link",
+    "reqd": 1,
+    "options": "Currency",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "conversion_rate",
+    "label": "Exchange Rate",
+    "type": "Float",
+    "reqd": 1,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "selling_price_list",
+    "label": "Price List",
+    "type": "Link",
+    "reqd": 1,
+    "options": "Price List",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "price_list_currency",
+    "label": "Price List Currency",
+    "type": "Link",
+    "reqd": 1,
+    "options": "Currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "plc_conversion_rate",
+    "label": "Price List Exchange Rate",
+    "type": "Float",
+    "reqd": 1,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "ignore_pricing_rule",
+    "label": "Ignore Pricing Rule",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "scan_barcode",
+    "label": "Scan Barcode",
+    "type": "Data",
+    "reqd": 0,
+    "options": "Barcode",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "last_scanned_warehouse",
+    "label": "Last Scanned Warehouse",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "update_stock",
+    "label": "Update Stock",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "set_warehouse",
+    "label": "Source Warehouse",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Warehouse",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "set_target_warehouse",
+    "label": "Set Target Warehouse",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Warehouse",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "items",
+    "label": "Items",
+    "type": "Table",
+    "reqd": 1,
+    "options": "Sales Invoice Item",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "total_qty",
+    "label": "Total Quantity",
+    "type": "Float",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "total_net_weight",
+    "label": "Total Net Weight",
+    "type": "Float",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "base_total",
+    "label": "Total (Company Currency)",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "base_net_total",
+    "label": "Net Total (Company Currency)",
+    "type": "Currency",
+    "reqd": 1,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "total",
+    "label": "Total",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "total_insurance_coverage_amount",
+    "label": "Total Insurance Coverage Amount",
+    "type": "Currency",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "patient_payable_amount",
+    "label": "Patient Payable Amount",
+    "type": "Currency",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "net_total",
+    "label": "Net Total",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "tax_category",
+    "label": "Tax Category",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Tax Category",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "taxes_and_charges",
+    "label": "Sales Taxes and Charges Template",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Sales Taxes and Charges Template",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "shipping_rule",
+    "label": "Shipping Rule",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Shipping Rule",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "incoterm",
+    "label": "Incoterm",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Incoterm",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "named_place",
+    "label": "Named Place",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "taxes",
+    "label": "Sales Taxes and Charges",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Sales Taxes and Charges",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "base_total_taxes_and_charges",
+    "label": "Total Taxes and Charges (Company Currency)",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "total_taxes_and_charges",
+    "label": "Total Taxes and Charges",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "use_company_roundoff_cost_center",
+    "label": "Use Company default Cost Center for Round off",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "grand_total",
+    "label": "Grand Total",
+    "type": "Currency",
+    "reqd": 1,
+    "options": "currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "in_words",
+    "label": "In Words",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "disable_rounded_total",
+    "label": "Disable Rounded Total",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "rounding_adjustment",
+    "label": "Rounding Adjustment",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "rounded_total",
+    "label": "Rounded Total",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "base_grand_total",
+    "label": "Grand Total",
+    "type": "Currency",
+    "reqd": 1,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "base_in_words",
+    "label": "In Words",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "base_rounding_adjustment",
+    "label": "Rounding Adjustment",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "base_rounded_total",
+    "label": "Rounded Total",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "total_advance",
+    "label": "Total Advance",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "party_account_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "outstanding_amount",
+    "label": "Outstanding Amount",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "party_account_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "tax_withholding_group",
+    "label": "Tax Withholding Group",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Tax Withholding Group",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "ignore_tax_withholding_threshold",
+    "label": "Ignore Tax Withholding Threshold",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "override_tax_withholding_entries",
+    "label": "Edit Tax Withholding Entries",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "tax_withholding_entries",
+    "label": "Tax Withholding Entries",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Tax Withholding Entry",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "apply_discount_on",
+    "label": "Apply Additional Discount On",
+    "type": "Select",
+    "reqd": 0,
+    "options": "\nGrand Total\nNet Total",
+    "default": "Grand Total",
+    "read_only": 0
+  },
+  {
+    "fieldname": "base_discount_amount",
+    "label": "Additional Discount Amount (Company Currency)",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "coupon_code",
+    "label": "Coupon Code",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Coupon Code",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "additional_discount_percentage",
+    "label": "Additional Discount Percentage",
+    "type": "Float",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "discount_amount",
+    "label": "Additional Discount Amount",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "currency",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "is_cash_or_non_trade_discount",
+    "label": "Is Cash or Non Trade Discount",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "additional_discount_account",
+    "label": "Discount Account",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Account",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "other_charges_calculation",
+    "label": "Taxes and Charges Calculation",
+    "type": "Text Editor",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "item_wise_tax_details",
+    "label": "Item Wise Tax Details",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Item Wise Tax Detail",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "pricing_rules",
+    "label": "Pricing Rule Detail",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Pricing Rule Detail",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "packed_items",
+    "label": "Packed Items",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Packed Item",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "timesheets",
+    "label": "Time Sheets",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Sales Invoice Timesheet",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "total_billing_hours",
+    "label": "Total Billing Hours",
+    "type": "Float",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "total_billing_amount",
+    "label": "Total Billing Amount",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "currency",
+    "default": "0",
+    "read_only": 1
+  },
+  {
+    "fieldname": "cash_bank_account",
+    "label": "Cash/Bank Account",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Account",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "payments",
+    "label": "Sales Invoice Payment",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Sales Invoice Payment",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "base_paid_amount",
+    "label": "Paid Amount (Company Currency)",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "paid_amount",
+    "label": "Paid Amount",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "base_change_amount",
+    "label": "Base Change Amount (Company Currency)",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "change_amount",
+    "label": "Change Amount",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "currency",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "account_for_change_amount",
+    "label": "Account for Change Amount",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Account",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "allocate_advances_automatically",
+    "label": "Allocate Advances Automatically (FIFO)",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "only_include_allocated_payments",
+    "label": "Only Include Allocated Payments",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "get_advances",
+    "label": "Get Advances Received",
+    "type": "Button",
+    "reqd": 0,
+    "options": "set_advances",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "advances",
+    "label": "Advances",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Sales Invoice Advance",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "write_off_amount",
+    "label": "Write Off Amount",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "currency",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "base_write_off_amount",
+    "label": "Write Off Amount (Company Currency)",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "write_off_outstanding_amount_automatically",
+    "label": "Write Off Outstanding Amount",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "write_off_account",
+    "label": "Write Off Account",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Account",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "write_off_cost_center",
+    "label": "Write Off Cost Center",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Cost Center",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "redeem_loyalty_points",
+    "label": "Redeem Loyalty Points",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "loyalty_points",
+    "label": "Loyalty Points",
+    "type": "Int",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "loyalty_amount",
+    "label": "Loyalty Amount",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "loyalty_program",
+    "label": "Loyalty Program",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Loyalty Program",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "dont_create_loyalty_points",
+    "label": "Don't Create Loyalty Points",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "loyalty_redemption_account",
+    "label": "Redemption Account",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Account",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "loyalty_redemption_cost_center",
+    "label": "Redemption Cost Center",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Cost Center",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "customer_address",
+    "label": "Customer Address",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Address",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "address_display",
+    "label": "Address",
+    "type": "Text Editor",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "contact_person",
+    "label": "Contact Person",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Contact",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "contact_display",
+    "label": "Contact",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "contact_mobile",
+    "label": "Mobile No",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": "Phone",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "contact_email",
+    "label": "Contact Email",
+    "type": "Data",
+    "reqd": 0,
+    "options": "Email",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "territory",
+    "label": "Territory",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Territory",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "shipping_address_name",
+    "label": "Shipping Address Name",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Address",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "shipping_address",
+    "label": "Shipping Address",
+    "type": "Text Editor",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "dispatch_address_name",
+    "label": "Dispatch Address Name",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Address",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "dispatch_address",
+    "label": "Dispatch Address",
+    "type": "Text Editor",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "company_address",
+    "label": "Company Address Name",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Address",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "company_address_display",
+    "label": "Company Address",
+    "type": "Text Editor",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "company_contact_person",
+    "label": "Company Contact Person",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Contact",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "ignore_default_payment_terms_template",
+    "label": "Ignore Default Payment Terms Template",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 1
+  },
+  {
+    "fieldname": "payment_terms_template",
+    "label": "Payment Terms Template",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Payment Terms Template",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "payment_schedule",
+    "label": "Payment Schedule",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Payment Schedule",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "tc_name",
+    "label": "Terms",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Terms and Conditions",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "terms",
+    "label": "Terms and Conditions Details",
+    "type": "Text Editor",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "po_no",
+    "label": "Customer's Purchase Order",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "po_date",
+    "label": "Customer's Purchase Order Date",
+    "type": "Date",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "debit_to",
+    "label": "Debit To",
+    "type": "Link",
+    "reqd": 1,
+    "options": "Account",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "party_account_currency",
+    "label": "Party Account Currency",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "is_opening",
+    "label": "Is Opening Entry",
+    "type": "Select",
+    "reqd": 0,
+    "options": "No\nYes",
+    "default": "No",
+    "read_only": 0
+  },
+  {
+    "fieldname": "unrealized_profit_loss_account",
+    "label": "Unrealized Profit / Loss Account",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Account",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "against_income_account",
+    "label": "Against Income Account",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "sales_partner",
+    "label": "Sales Partner",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Sales Partner",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "amount_eligible_for_commission",
+    "label": "Amount Eligible for Commission",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "commission_rate",
+    "label": "Commission Rate (%)",
+    "type": "Float",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "total_commission",
+    "label": "Total Commission",
+    "type": "Currency",
+    "reqd": 0,
+    "options": "Company:company:default_currency",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "sales_team",
+    "label": "Sales Contributions and Incentives",
+    "type": "Table",
+    "reqd": 0,
+    "options": "Sales Team",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "letter_head",
+    "label": "Letter Head",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Letter Head",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "group_same_items",
+    "label": "Group same items",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 0
+  },
+  {
+    "fieldname": "select_print_heading",
+    "label": "Print Heading",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Print Heading",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "language",
+    "label": "Print Language",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Language",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "subscription",
+    "label": "Subscription",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Subscription",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "from_date",
+    "label": "From Date",
+    "type": "Date",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "to_date",
+    "label": "To Date",
+    "type": "Date",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "auto_repeat",
+    "label": "Auto Repeat",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Auto Repeat",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "update_auto_repeat_reference",
+    "label": "Update Auto Repeat Reference",
+    "type": "Button",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "utm_source",
+    "label": "Source",
+    "type": "Link",
+    "reqd": 0,
+    "options": "UTM Source",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "utm_medium",
+    "label": "Medium",
+    "type": "Link",
+    "reqd": 0,
+    "options": "UTM Medium",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "utm_campaign",
+    "label": "Campaign",
+    "type": "Link",
+    "reqd": 0,
+    "options": "UTM Campaign",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "utm_content",
+    "label": "Content",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "status",
+    "label": "Status",
+    "type": "Select",
+    "reqd": 0,
+    "options": "\nDraft\nReturn\nCredit Note Issued\nSubmitted\nPaid\nPartly Paid\nUnpaid\nUnpaid and Discounted\nPartly Paid and Discounted\nOverdue and Discounted\nOverdue\nCancelled\nInternal Transfer",
+    "default": "Draft",
+    "read_only": 1
+  },
+  {
+    "fieldname": "remarks",
+    "label": "Remarks",
+    "type": "Small Text",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "customer_group",
+    "label": "Customer Group",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Customer Group",
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "title",
+    "label": "Title",
+    "type": "Data",
+    "reqd": 0,
+    "options": null,
+    "default": null,
+    "read_only": 0
+  },
+  {
+    "fieldname": "is_internal_customer",
+    "label": "Is Internal Customer",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 1
+  },
+  {
+    "fieldname": "represents_company",
+    "label": "Represents Company",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Company",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "inter_company_invoice_reference",
+    "label": "Inter Company Invoice Reference",
+    "type": "Link",
+    "reqd": 0,
+    "options": "Purchase Invoice",
+    "default": null,
+    "read_only": 1
+  },
+  {
+    "fieldname": "is_discounted",
+    "label": "Is Discounted",
+    "type": "Check",
+    "reqd": 0,
+    "options": null,
+    "default": "0",
+    "read_only": 1
+  }
+]
+
+========== APPOINTMENT TYPES ==========
+[]
+
+========== SERVICE UNITS ==========
+[{"name": "All Healthcare Service Units - DECOD"}]
+
+========== PRACTITIONER CURRENT BILLING ==========
+{"op_consulting_charge_item": null, "op_consulting_charge": 0.0, "inpatient_visit_charge_item": null, "inpatient_visit_charge": 0.0}
+
+========== READ ONLY: NO CHANGES MADE ==========
+
+In [2]: Do you really want to exit ([y]/n)? 
+

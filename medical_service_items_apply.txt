@@ -1,0 +1,36 @@
+Apps in this namespace:
+frappe, erpnext, healthcare
+
+In [1]: 
+========== PRE-APPLY VALIDATION ==========
+Company, root, groups, accounts and cost centers: VALID
+
+========== 1. CREATE UOM ==========
+CREATED UOM: Nos
+
+========== 2. CREATE ITEM GROUPS ==========
+CREATED GROUP: Medical Services | PARENT: All Item Groups
+CREATED GROUP: Clinic Services | PARENT: Medical Services
+CREATED GROUP: Emergency Services | PARENT: Medical Services
+CREATED GROUP: Surgical Services | PARENT: Medical Services
+CREATED GROUP: Inpatient Services | PARENT: Medical Services
+CREATED GROUP: Pharmacy Services | PARENT: All Item Groups
+
+========== 3. CREATE SERVICE ITEMS ==========
+CREATED ITEM: SVC-ORTHO-CONSULT
+CREATED ITEM: SVC-EMERGENCY
+CREATED ITEM: SVC-SURGERY
+CREATED ITEM: SVC-INPATIENT-DAY
+
+========== 4. FINAL VERIFICATION ==========
+
+========== SUCCESS ==========
+UOM CREATED: True
+GROUPS CREATED: 6
+ITEMS CREATED: 4
+RESULT: APPLY SUCCESSFUL
+
+========== APPLY SCRIPT FINISHED ==========
+
+In [2]: Do you really want to exit ([y]/n)? 
+

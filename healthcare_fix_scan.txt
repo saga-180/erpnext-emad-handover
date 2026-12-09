@@ -1,0 +1,81 @@
+Apps in this namespace:
+frappe, erpnext, healthcare
+
+In [1]: 
+=====================================================================================
+1. ITEM DEFAULT ROWS (FIXED)
+=====================================================================================
+
+=====================================================================================
+2. ITEM GROUPS
+=====================================================================================
+{"name": "All Item Groups", "parent_item_group": "", "is_group": 1}
+{"name": "Drug", "parent_item_group": "All Item Groups", "is_group": 0}
+{"name": "Laboratory", "parent_item_group": "All Item Groups", "is_group": 0}
+
+=====================================================================================
+3. ITEMS
+=====================================================================================
+ITEM COUNT: 0
+
+=====================================================================================
+4. HEALTHCARE SERVICE UNITS
+=====================================================================================
+{"name": "All Healthcare Service Units - DECOD", "parent_healthcare_service_unit": null, "is_group": 1, "company": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary"}
+
+=====================================================================================
+5. MEDICAL DEPARTMENTS
+=====================================================================================
+{"name": "Accident And Emergency Care", "department": "Accident And Emergency Care", "patient_care_type": null}
+{"name": "Anaesthetics", "department": "Anaesthetics", "patient_care_type": null}
+{"name": "Biochemistry", "department": "Biochemistry", "patient_care_type": null}
+{"name": "Cardiology", "department": "Cardiology", "patient_care_type": null}
+{"name": "Dermatology", "department": "Dermatology", "patient_care_type": null}
+{"name": "Diabetology", "department": "Diabetology", "patient_care_type": null}
+{"name": "Diagnostic Imaging", "department": "Diagnostic Imaging", "patient_care_type": null}
+{"name": "ENT", "department": "ENT", "patient_care_type": null}
+{"name": "Gastroenterology", "department": "Gastroenterology", "patient_care_type": null}
+{"name": "General Surgery", "department": "General Surgery", "patient_care_type": null}
+{"name": "Gynaecology", "department": "Gynaecology", "patient_care_type": null}
+{"name": "Haematology", "department": "Haematology", "patient_care_type": null}
+{"name": "Maternity", "department": "Maternity", "patient_care_type": null}
+{"name": "Microbiology", "department": "Microbiology", "patient_care_type": null}
+{"name": "Nephrology", "department": "Nephrology", "patient_care_type": null}
+{"name": "Neurology", "department": "Neurology", "patient_care_type": null}
+{"name": "Oncology", "department": "Oncology", "patient_care_type": null}
+{"name": "Orthopaedics", "department": "Orthopaedics", "patient_care_type": null}
+{"name": "Pathology", "department": "Pathology", "patient_care_type": null}
+{"name": "Physiotherapy", "department": "Physiotherapy", "patient_care_type": null}
+{"name": "Rheumatology", "department": "Rheumatology", "patient_care_type": null}
+{"name": "Serology", "department": "Serology", "patient_care_type": null}
+{"name": "Urology", "department": "Urology", "patient_care_type": null}
+
+=====================================================================================
+6. COMPANY DEFAULTS
+=====================================================================================
+default_income_account = 4110 - Sales - DECOD
+default_receivable_account = 1310 - Debtors - DECOD
+cost_center = Main - DECOD
+default_warehouse = Stores - DECOD
+
+=====================================================================================
+7. COST CENTER TREE
+=====================================================================================
+{"name": "Administration - DECOD", "cost_center_name": "Administration", "parent_cost_center": "Medical Operations - DECOD", "is_group": 0}
+{"name": "Clinics - DECOD", "cost_center_name": "Clinics", "parent_cost_center": "Medical Operations - DECOD", "is_group": 0}
+{"name": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary - DECOD", "cost_center_name": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary", "parent_cost_center": null, "is_group": 1}
+{"name": "Emergency - DECOD", "cost_center_name": "Emergency", "parent_cost_center": "Medical Operations - DECOD", "is_group": 0}
+{"name": "Inpatient and Ward - DECOD", "cost_center_name": "Inpatient and Ward", "parent_cost_center": "Medical Operations - DECOD", "is_group": 0}
+{"name": "Laboratory - DECOD", "cost_center_name": "Laboratory", "parent_cost_center": "Medical Operations - DECOD", "is_group": 0}
+{"name": "Main - DECOD", "cost_center_name": "Main", "parent_cost_center": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary - DECOD", "is_group": 0}
+{"name": "Medical Operations - DECOD", "cost_center_name": "Medical Operations", "parent_cost_center": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary - DECOD", "is_group": 1}
+{"name": "Operations and Anesthesia - DECOD", "cost_center_name": "Operations and Anesthesia", "parent_cost_center": "Medical Operations - DECOD", "is_group": 0}
+{"name": "Pharmacy - DECOD", "cost_center_name": "Pharmacy", "parent_cost_center": "Medical Operations - DECOD", "is_group": 0}
+{"name": "Radiology - DECOD", "cost_center_name": "Radiology", "parent_cost_center": "Medical Operations - DECOD", "is_group": 0}
+
+=====================================================================================
+SCAN COMPLETE - READ ONLY
+=====================================================================================
+
+In [2]: Do you really want to exit ([y]/n)? 
+

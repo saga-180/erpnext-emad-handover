@@ -1,0 +1,60 @@
+Apps in this namespace:
+frappe, erpnext, healthcare
+
+In [1]: 
+========== PRICING FUNCTION SOURCE ==========
+@frappe.whitelist()
+def get_appointment_billing_item_and_rate(doc):
+	if isinstance(doc, str):
+		doc = json.loads(doc)
+		doc = frappe.get_doc(doc)
+
+	service_item = None
+	practitioner_charge = None
+	department = doc.medical_department if doc.doctype == "Patient Encounter" else doc.department
+	service_unit = doc.service_unit if doc.doctype == "Patient Appointment" else None
+
+	is_inpatient = doc.inpatient_record
+
+	if doc.get("practitioner"):
+		service_item, practitioner_charge = get_practitioner_billing_details(doc.practitioner, is_inpatient)
+
+	if not service_item and doc.get("appointment_type"):
+		service_item, appointment_charge = get_appointment_type_billing_details(
+			doc.appointment_type, department if department else service_unit, is_inpatient
+		)
+		if not practitioner_charge:
+			practitioner_charge = appointment_charge
+
+	if not service_item:
+		service_item = get_healthcare_service_item(is_inpatient)
+
+	if not service_item:
+		throw_config_service_item(is_inpatient)
+
+	if not practitioner_charge and doc.get("practitioner"):
+		throw_config_practitioner_charge(is_inpatient, doc.practitioner)
+
+	if not practitioner_charge and not doc.get("practitioner"):
+		throw_config_appointment_type_charge(is_inpatient, doc.appointment_type)
+
+	return {"service_item": service_item, "practitioner_charge": practitioner_charge}
+
+
+========== PRACTITIONER CHARGE FIELDS ==========
+{"fieldname": "charges", "fieldtype": "Section Break", "options": null, "default": null, "reqd": 0}
+{"fieldname": "op_consulting_charge_item", "fieldtype": "Link", "options": "Item", "default": null, "reqd": 0}
+{"fieldname": "op_consulting_charge", "fieldtype": "Currency", "options": "Currency", "default": null, "reqd": 0}
+{"fieldname": "inpatient_visit_charge_item", "fieldtype": "Link", "options": "Item", "default": null, "reqd": 0}
+{"fieldname": "inpatient_visit_charge", "fieldtype": "Currency", "options": null, "default": null, "reqd": 0}
+
+========== CURRENT PRACTITIONER VALUES ==========
+{"name": "HLC-PRAC-2026-00001", "owner": "Administrator", "creation": "2026-12-09 13:39:00.486806", "modified": "2026-12-09 13:39:00.486806", "modified_by": "Administrator", "docstatus": 0, "idx": 0, "naming_series": "HLC-PRAC-.YYYY.-", "first_name": "Emad", "middle_name": null, "last_name": "Al-Shaibi", "practitioner_name": "Emad Al-Shaibi", "gender": null, "image": null, "status": "Active", "mobile_phone": null, "residence_phone": null, "office_phone": null, "practitioner_type": "Internal", "employee": null, "supplier": null, "department": "Orthopaedics", "designation": null, "user_id": null, "hospital": null, "google_calendar": null, "show_in_portal": 0, "op_consulting_charge_item": null, "op_consulting_charge": 0.0, "inpatient_visit_charge_item": null, "inpatient_visit_charge": 0.0, "enable_free_follow_ups": 0, "max_visits": 0, "valid_days": 0, "default_currency": null, "practitioner_primary_contact": null, "mobile_no": null, "email_id": null, "practitioner_primary_address": null, "primary_address": null, "doctype": "Healthcare Practitioner", "practitioner_schedules": [], "accounts": []}
+
+========== ITEM PRICE RECORDS ==========
+[]
+
+========== READ ONLY: NO CHANGES MADE ==========
+
+In [2]: Do you really want to exit ([y]/n)? 
+

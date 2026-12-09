@@ -1,0 +1,69 @@
+Apps in this namespace:
+frappe, erpnext, healthcare, emad_medical_custom
+
+In [1]: 
+========== STEP 0: INSPECT PARTY TYPE DOCTYPE ==========
+Party Type fields:
+  party_type | Link | reqd=1 | options=DocType
+  account_type | Select | reqd=1 | options=Payable
+Receivable
+
+========== STEP 0b: CREATE PARTY TYPES WITH account_type ==========
+CREATED PARTY TYPE: Customer | account_type=Receivable
+CREATED PARTY TYPE: Supplier | account_type=Payable
+CREATED PARTY TYPE: Employee | account_type=Payable
+CREATED PARTY TYPE: Shareholder | account_type=Payable
+
+--- ALL PARTY TYPES NOW ---
+{'party_type': 'Shareholder', 'account_type': 'Payable'}
+{'party_type': 'Employee', 'account_type': 'Payable'}
+{'party_type': 'Supplier', 'account_type': 'Payable'}
+{'party_type': 'Customer', 'account_type': 'Receivable'}
+
+========== STEP 1: VERIFY PRICE LIST YER ==========
+PRICE LIST OK: Standard Selling YER
+
+========== STEP 2: GENDERS ==========
+EXISTS GENDER: Male
+EXISTS GENDER: Female
+
+========== STEP 3: CUSTOMER GROUP & TERRITORY ==========
+CUSTOMER GROUP OK: Individual
+TERRITORY OK: Yemen
+
+========== STEP 4: CUSTOMER ==========
+REUSED CUSTOMER: DECOD Test Patient - Orthopaedics
+CUSTOMER: DECOD Test Patient - Orthopaedics | Currency: YER | Price List: Standard Selling YER
+
+========== STEP 5: APPOINTMENT TYPE ==========
+CREATED APPOINTMENT TYPE: Orthopedic Consultation
+APPOINTMENT TYPE OK
+
+========== STEP 6: PRACTITIONER BILLING ==========
+PRACTITIONER CHARGE: 5000
+
+========== STEP 7: PATIENT ==========
+CREATED PATIENT: DECOD Test Patient
+PATIENT: DECOD Test Patient | Customer: DECOD Test Patient - Orthopaedics
+
+========== STEP 8: PATIENT APPOINTMENT ==========
+CREATED APPOINTMENT: HLC-APP-2026-00001
+APPOINTMENT: HLC-APP-2026-00001 | Status: Open
+
+========== STEP 9: SALES INVOICE ==========
+CREATED INVOICE: ACC-SINV-2026-00001
+
+========== APPLY FAILED - ROLLED BACK ==========
+[0;31m---------------------------------------------------------------------------[0m
+[0;31mAttributeError[0m                            Traceback (most recent call last)
+File [0;32m/tmp/apply_ortho_appointment.py:220[0m
+[1;32m    218[0m verify(invoice[38;5;241m.[39mcompany [38;5;241m==[39m COMPANY, [38;5;124m"[39m[38;5;124mInvoice company mismatch[39m[38;5;124m"[39m)
+[1;32m    219[0m verify(invoice[38;5;241m.[39mpatient [38;5;241m==[39m patient[38;5;241m.[39mname, [38;5;124m"[39m[38;5;124mInvoice patient mismatch[39m[38;5;124m"[39m)
+[0;32m--> 220[0m verify([43minvoice[49m[38;5;241;43m.[39;49m[43mappointment[49m [38;5;241m==[39m appointment[38;5;241m.[39mname, [38;5;124m"[39m[38;5;124mInvoice appointment mismatch[39m[38;5;124m"[39m)
+[1;32m    221[0m verify(invoice[38;5;241m.[39mdebit_to [38;5;241m==[39m [38;5;124m"[39m[38;5;124m1310 - Debtors - DECOD[39m[38;5;124m"[39m, [38;5;124m"[39m[38;5;124mInvoice receivable not 1310[39m[38;5;124m"[39m)
+[1;32m    222[0m verify(invoice[38;5;241m.[39mcurrency [38;5;241m==[39m CURRENCY, [38;5;124m"[39m[38;5;124mInvoice currency is not YER: [39m[38;5;124m"[39m [38;5;241m+[39m [38;5;28mstr[39m(invoice[38;5;241m.[39mcurrency))
+
+[0;31mAttributeError[0m: 'ExtendedSalesInvoice' object has no attribute 'appointment'
+
+In [2]: Do you really want to exit ([y]/n)? 
+

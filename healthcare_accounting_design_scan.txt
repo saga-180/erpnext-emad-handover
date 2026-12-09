@@ -1,0 +1,393 @@
+Apps in this namespace:
+frappe, erpnext, healthcare
+
+In [1]: 
+=====================================================================================
+1. HEALTHCARE DOCTYPES
+=====================================================================================
+COUNT: 135
+ABDM Request
+ABDM Settings
+Allergy
+Antibiotic
+Appointment Type
+Appointment Type Service Item
+Body Part
+Body Part Link
+Care Goal
+Clinical Note
+Clinical Note Type
+Clinical Procedure
+Clinical Procedure Item
+Clinical Procedure Template
+Code System
+Code Value
+Code Value Set
+Codification Table
+Complaint
+Descriptive Test Result
+Descriptive Test Template
+Diagnosis
+Diagnostic Report
+Discharge Summary
+Dosage Form
+Dosage Strength
+Drug Prescription
+Emergency Occupancy
+Emergency Record
+Exercise
+Exercise Difficulty Level
+Exercise Type
+Exercise Type Step
+Fee Validity
+Fee Validity Reference
+Healthcare Activity
+Healthcare Payment Record
+Healthcare Practitioner
+Healthcare Schedule Time Slot
+Healthcare Service Unit
+Healthcare Service Unit Type
+Healthcare Settings
+Inpatient Medication Entry
+Inpatient Medication Entry Detail
+Inpatient Medication Order
+Inpatient Medication Order Entry
+Inpatient Occupancy
+Inpatient Record
+Inpatient Record Item
+Insurance Claim
+Insurance Claim Coverage
+Insurance Payor
+Insurance Payor Contract
+Insurance Payor Eligibility Plan
+Intake Output Entry
+Intake Output Type
+Item Insurance Eligibility
+Lab Prescription
+Lab Test
+Lab Test Group Template
+Lab Test Sample
+Lab Test Template
+Lab Test UOM
+Medical Department
+Medication
+Medication Administration
+Medication Alert Log
+Medication Class
+Medication Ingredient
+Medication Interaction
+Medication Linked Item
+Medication Request
+Normal Test Result
+Normal Test Template
+Nursing Care Plan
+Nursing Checklist Template
+Nursing Checklist Template Task
+Nursing Task
+Observation
+Observation Component
+Observation Consumable
+Observation Reference Range
+Observation Sample Collection
+Observation Template
+Observation Template Consumable
+Organism
+Organism Test Item
+Organism Test Result
+Patient
+Patient Allergy
+Patient Appointment
+Patient Assessment
+Patient Assessment Detail
+Patient Assessment Parameter
+Patient Assessment Sheet
+Patient Assessment Template
+Patient Care Type
+Patient Encounter
+Patient Encounter Diagnosis
+Patient Encounter Symptom
+Patient History Custom Document Type
+Patient History Settings
+Patient History Standard Document Type
+Patient Insurance Coverage
+Patient Insurance Policy
+Patient Medical Record
+Patient Relation
+Practitioner Availability
+Practitioner Schedule
+Practitioner Service Unit Schedule
+Prescription Dosage
+Prescription Duration
+Procedure Prescription
+Sample Collection
+Sample Type
+Sensitivity
+Sensitivity Test Result
+Service Request
+Service Request Category
+Service Request Reason
+Service Unit Type Item
+Shift Handover
+Specimen
+Therapy Plan
+Therapy Plan Detail
+Therapy Plan Template
+Therapy Plan Template Detail
+Therapy Session
+Therapy Type
+Treatment Counselling
+Treatment Plan Template
+Treatment Plan Template Item
+Treatment Plan Template Practitioner
+Triage Level
+Vital Signs
+
+=====================================================================================
+2. PARTY ACCOUNT STRUCTURE
+=====================================================================================
+
+DOCTYPE: Party Account | MODULE: Accounts
+{"fieldname": "company", "type": "Link", "options": "Company", "default": null, "required": 1}
+{"fieldname": "account", "type": "Link", "options": "Account", "default": null, "required": 0}
+{"fieldname": "advance_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+
+--- HEALTHCARE SETTINGS ACCOUNT ROWS ---
+income_account : []
+receivable_account : []
+
+--- PRACTITIONER ACCOUNT ROWS ---
+
+=====================================================================================
+3. HEALTHCARE PRACTITIONER
+=====================================================================================
+
+DOCTYPE: Healthcare Practitioner | MODULE: Healthcare
+{"fieldname": "naming_series", "type": "Select", "options": "HLC-PRAC-.YYYY.-", "default": null, "required": 0}
+{"fieldname": "first_name", "type": "Data", "options": null, "default": null, "required": 1}
+{"fieldname": "middle_name", "type": "Data", "options": null, "default": null, "required": 0}
+{"fieldname": "last_name", "type": "Data", "options": null, "default": null, "required": 0}
+{"fieldname": "practitioner_name", "type": "Data", "options": null, "default": null, "required": 0}
+{"fieldname": "gender", "type": "Link", "options": "Gender", "default": null, "required": 0}
+{"fieldname": "image", "type": "Attach Image", "options": null, "default": null, "required": 0}
+{"fieldname": "status", "type": "Select", "options": "\nActive\nDisabled", "default": "Active", "required": 1}
+{"fieldname": "mobile_phone", "type": "Data", "options": null, "default": null, "required": 0}
+{"fieldname": "residence_phone", "type": "Data", "options": null, "default": null, "required": 0}
+{"fieldname": "office_phone", "type": "Data", "options": null, "default": null, "required": 0}
+{"fieldname": "practitioner_type", "type": "Select", "options": "Internal\nExternal", "default": "Internal", "required": 0}
+{"fieldname": "employee", "type": "Link", "options": "Employee", "default": null, "required": 0}
+{"fieldname": "supplier", "type": "Link", "options": "Supplier", "default": null, "required": 0}
+{"fieldname": "department", "type": "Link", "options": "Medical Department", "default": null, "required": 0}
+{"fieldname": "designation", "type": "Link", "options": "Designation", "default": null, "required": 0}
+{"fieldname": "user_id", "type": "Link", "options": "User", "default": null, "required": 0}
+{"fieldname": "hospital", "type": "Data", "options": null, "default": null, "required": 0}
+{"fieldname": "practitioner_schedules", "type": "Table", "options": "Practitioner Service Unit Schedule", "default": null, "required": 0}
+{"fieldname": "google_calendar", "type": "Link", "options": "Google Calendar", "default": null, "required": 0}
+{"fieldname": "show_in_portal", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "op_consulting_charge_item", "type": "Link", "options": "Item", "default": null, "required": 0}
+{"fieldname": "op_consulting_charge", "type": "Currency", "options": "Currency", "default": null, "required": 0}
+{"fieldname": "inpatient_visit_charge_item", "type": "Link", "options": "Item", "default": null, "required": 0}
+{"fieldname": "inpatient_visit_charge", "type": "Currency", "options": null, "default": null, "required": 0}
+{"fieldname": "enable_free_follow_ups", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "max_visits", "type": "Int", "options": null, "default": null, "required": 0}
+{"fieldname": "valid_days", "type": "Int", "options": null, "default": null, "required": 0}
+{"fieldname": "default_currency", "type": "Link", "options": "Currency", "default": null, "required": 0}
+{"fieldname": "accounts", "type": "Table", "options": "Party Account", "default": null, "required": 0}
+{"fieldname": "practitioner_primary_contact", "type": "Link", "options": "Contact", "default": null, "required": 0}
+{"fieldname": "mobile_no", "type": "Read Only", "options": null, "default": null, "required": 0}
+{"fieldname": "email_id", "type": "Read Only", "options": null, "default": null, "required": 0}
+{"fieldname": "practitioner_primary_address", "type": "Link", "options": "Address", "default": null, "required": 0}
+{"fieldname": "primary_address", "type": "Text", "options": null, "default": null, "required": 0}
+
+--- EXISTING PRACTITIONERS ---
+
+=====================================================================================
+4. ITEM ACCOUNTING STRUCTURE
+=====================================================================================
+
+DOCTYPE: Item | MODULE: Stock
+{"fieldname": "naming_series", "type": "Select", "options": "STO-ITEM-.YYYY.-", "default": null, "required": 0}
+{"fieldname": "item_code", "type": "Data", "options": null, "default": null, "required": 1}
+{"fieldname": "item_name", "type": "Data", "options": null, "default": null, "required": 0}
+{"fieldname": "item_group", "type": "Link", "options": "Item Group", "default": null, "required": 1}
+{"fieldname": "stock_uom", "type": "Link", "options": "UOM", "default": null, "required": 1}
+{"fieldname": "image", "type": "Attach Image", "options": "image", "default": null, "required": 0}
+{"fieldname": "disabled", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "is_stock_item", "type": "Check", "options": null, "default": "1", "required": 0}
+{"fieldname": "is_fixed_asset", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "auto_create_assets", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "is_grouped_asset", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "asset_category", "type": "Link", "options": "Asset Category", "default": null, "required": 0}
+{"fieldname": "asset_naming_series", "type": "Select", "options": null, "default": null, "required": 0}
+{"fieldname": "is_sales_item", "type": "Check", "options": null, "default": "1", "required": 0}
+{"fieldname": "allow_alternative_item", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "has_variants", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "is_purchase_item", "type": "Check", "options": null, "default": "1", "required": 0}
+{"fieldname": "is_customer_provided_item", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "standard_rate", "type": "Currency", "options": null, "default": null, "required": 0}
+{"fieldname": "opening_stock", "type": "Float", "options": null, "default": null, "required": 0}
+{"fieldname": "over_delivery_receipt_allowance", "type": "Float", "options": null, "default": null, "required": 0}
+{"fieldname": "over_billing_allowance", "type": "Float", "options": null, "default": null, "required": 0}
+{"fieldname": "restrict_to_companies", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "allowed_companies", "type": "Table MultiSelect", "options": "Company Restriction", "default": null, "required": 0}
+{"fieldname": "brand", "type": "Link", "options": "Brand", "default": null, "required": 0}
+{"fieldname": "description", "type": "Text Editor", "options": null, "default": null, "required": 0}
+{"fieldname": "item_defaults", "type": "Table", "options": "Item Default", "default": null, "required": 0}
+{"fieldname": "enable_deferred_expense", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "no_of_months_exp", "type": "Int", "options": null, "default": null, "required": 0}
+{"fieldname": "enable_deferred_revenue", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "no_of_months", "type": "Int", "options": null, "default": null, "required": 0}
+{"fieldname": "uoms", "type": "Table", "options": "UOM Conversion Detail", "default": null, "required": 0}
+{"fieldname": "taxes", "type": "Table", "options": "Item Tax", "default": null, "required": 0}
+{"fieldname": "purchase_tax_withholding_category", "type": "Link", "options": "Tax Withholding Category", "default": null, "required": 0}
+{"fieldname": "sales_tax_withholding_category", "type": "Link", "options": "Tax Withholding Category", "default": null, "required": 0}
+{"fieldname": "valuation_method", "type": "Select", "options": "\nFIFO\nMoving Average\nLIFO", "default": null, "required": 0}
+{"fieldname": "valuation_rate", "type": "Currency", "options": null, "default": null, "required": 0}
+{"fieldname": "end_of_life", "type": "Date", "options": null, "default": "2099-12-31", "required": 0}
+{"fieldname": "default_material_request_type", "type": "Select", "options": "Purchase\nMaterial Transfer\nMaterial Issue\nManufacture\nCustomer Provided", "default": "Purchase", "required": 0}
+{"fieldname": "warranty_period", "type": "Data", "options": null, "default": null, "required": 0}
+{"fieldname": "weight_per_unit", "type": "Float", "options": null, "default": null, "required": 0}
+{"fieldname": "weight_uom", "type": "Link", "options": "UOM", "default": null, "required": 0}
+{"fieldname": "allow_negative_stock", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "barcodes", "type": "Table", "options": "Item Barcode", "default": null, "required": 0}
+{"fieldname": "reorder_levels", "type": "Table", "options": "Item Reorder", "default": null, "required": 0}
+{"fieldname": "has_batch_no", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "create_new_batch", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "batch_number_series", "type": "Data", "options": null, "default": null, "required": 0}
+{"fieldname": "has_expiry_date", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "shelf_life_in_days", "type": "Int", "options": null, "default": null, "required": 0}
+{"fieldname": "retain_sample", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "sample_quantity", "type": "Int", "options": null, "default": null, "required": 0}
+{"fieldname": "has_serial_no", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "serial_no_series", "type": "Data", "options": null, "default": null, "required": 0}
+{"fieldname": "use_serial_no_wise_valuation", "type": "Check", "options": null, "default": "1", "required": 0}
+{"fieldname": "variant_of", "type": "Link", "options": "Item", "default": null, "required": 0}
+{"fieldname": "variant_based_on", "type": "Select", "options": "Item Attribute\nManufacturer", "default": "Item Attribute", "required": 0}
+{"fieldname": "attributes", "type": "Table", "options": "Item Variant Attribute", "default": null, "required": 0}
+{"fieldname": "purchase_uom", "type": "Link", "options": "UOM", "default": null, "required": 0}
+{"fieldname": "min_order_qty", "type": "Float", "options": null, "default": "0.00", "required": 0}
+{"fieldname": "safety_stock", "type": "Float", "options": null, "default": null, "required": 0}
+{"fieldname": "lead_time_days", "type": "Int", "options": null, "default": null, "required": 0}
+{"fieldname": "last_purchase_rate", "type": "Float", "options": null, "default": null, "required": 0}
+{"fieldname": "delivered_by_supplier", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "supplier_items", "type": "Table", "options": "Item Supplier", "default": null, "required": 0}
+{"fieldname": "country_of_origin", "type": "Link", "options": "Country", "default": null, "required": 0}
+{"fieldname": "customs_tariff_number", "type": "Link", "options": "Customs Tariff Number", "default": null, "required": 0}
+{"fieldname": "sales_uom", "type": "Link", "options": "UOM", "default": null, "required": 0}
+{"fieldname": "grant_commission", "type": "Check", "options": null, "default": "1", "required": 0}
+{"fieldname": "max_discount", "type": "Float", "options": null, "default": null, "required": 0}
+{"fieldname": "customer_items", "type": "Table", "options": "Item Customer Detail", "default": null, "required": 0}
+{"fieldname": "include_item_in_manufacturing", "type": "Check", "options": null, "default": "1", "required": 0}
+{"fieldname": "is_sub_contracted_item", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "default_bom", "type": "Link", "options": "BOM", "default": null, "required": 0}
+{"fieldname": "total_projected_qty", "type": "Float", "options": null, "default": null, "required": 0}
+{"fieldname": "default_manufacturer_part_no", "type": "Data", "options": null, "default": null, "required": 0}
+{"fieldname": "default_item_manufacturer", "type": "Link", "options": "Manufacturer", "default": null, "required": 0}
+{"fieldname": "customer_code", "type": "Small Text", "options": null, "default": null, "required": 0}
+{"fieldname": "inspection_required_before_purchase", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "inspection_required_before_delivery", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "quality_inspection_template", "type": "Link", "options": "Quality Inspection Template", "default": null, "required": 0}
+
+DOCTYPE: Item Default | MODULE: Stock
+{"fieldname": "company", "type": "Link", "options": "Company", "default": null, "required": 1}
+{"fieldname": "default_warehouse", "type": "Link", "options": "Warehouse", "default": null, "required": 0}
+{"fieldname": "default_price_list", "type": "Link", "options": "Price List", "default": null, "required": 0}
+{"fieldname": "default_discount_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+{"fieldname": "default_inventory_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+{"fieldname": "inventory_account_currency", "type": "Link", "options": "Currency", "default": null, "required": 0}
+{"fieldname": "buying_cost_center", "type": "Link", "options": "Cost Center", "default": null, "required": 0}
+{"fieldname": "default_supplier", "type": "Link", "options": "Supplier", "default": null, "required": 0}
+{"fieldname": "expense_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+{"fieldname": "default_provisional_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+{"fieldname": "purchase_expense_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+{"fieldname": "purchase_expense_contra_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+{"fieldname": "expenses_added_to_stock_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+{"fieldname": "expenses_added_to_stock_contra_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+{"fieldname": "selling_cost_center", "type": "Link", "options": "Cost Center", "default": null, "required": 0}
+{"fieldname": "income_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+{"fieldname": "default_cogs_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+{"fieldname": "deferred_expense_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+{"fieldname": "deferred_revenue_account", "type": "Link", "options": "Account", "default": null, "required": 0}
+
+DOCTYPE: Item Group | MODULE: Setup
+{"fieldname": "item_group_name", "type": "Data", "options": null, "default": null, "required": 1}
+{"fieldname": "parent_item_group", "type": "Link", "options": "Item Group", "default": null, "required": 0}
+{"fieldname": "is_group", "type": "Check", "options": null, "default": "0", "required": 0}
+{"fieldname": "image", "type": "Attach Image", "options": null, "default": null, "required": 0}
+{"fieldname": "item_group_defaults", "type": "Table", "options": "Item Default", "default": null, "required": 0}
+{"fieldname": "taxes", "type": "Table", "options": "Item Tax", "default": null, "required": 0}
+{"fieldname": "lft", "type": "Int", "options": null, "default": null, "required": 0}
+{"fieldname": "old_parent", "type": "Link", "options": "Item Group", "default": null, "required": 0}
+{"fieldname": "rgt", "type": "Int", "options": null, "default": null, "required": 0}
+
+--- ITEM DEFAULT ROWS ---
+[0;31m---------------------------------------------------------------------------[0m
+[0;31mOperationalError[0m                          Traceback (most recent call last)
+File [0;32m/tmp/healthcare_accounting_design_scan.py:51[0m
+[1;32m     49[0m [38;5;28mprint[39m([38;5;124m"[39m[38;5;130;01m\n[39;00m[38;5;124m--- ITEM DEFAULT ROWS ---[39m[38;5;124m"[39m)
+[1;32m     50[0m [38;5;28;01mif[39;00m frappe[38;5;241m.[39mdb[38;5;241m.[39mexists([38;5;124m"[39m[38;5;124mDocType[39m[38;5;124m"[39m, [38;5;124m"[39m[38;5;124mItem Default[39m[38;5;124m"[39m):
+[0;32m---> 51[0m     rows [38;5;241m=[39m [43mfrappe[49m[38;5;241;43m.[39;49m[43mget_all[49m[43m([49m[38;5;124;43m"[39;49m[38;5;124;43mItem Default[39;49m[38;5;124;43m"[39;49m[43m,[49m[43m [49m[43mfilters[49m[38;5;241;43m=[39;49m[43m{[49m[38;5;124;43m"[39;49m[38;5;124;43mcompany[39;49m[38;5;124;43m"[39;49m[43m:[49m[43m [49m[43mCOMPANY[49m[43m}[49m[43m,[49m[43m [49m[43mfields[49m[38;5;241;43m=[39;49m[43m[[49m[38;5;124;43m"[39;49m[38;5;124;43mparent[39;49m[38;5;124;43m"[39;49m[43m,[49m[43m [49m[38;5;124;43m"[39;49m[38;5;124;43mcompany[39;49m[38;5;124;43m"[39;49m[43m,[49m[43m [49m[38;5;124;43m"[39;49m[38;5;124;43mdefault_warehouse[39;49m[38;5;124;43m"[39;49m[43m,[49m[43m [49m[38;5;124;43m"[39;49m[38;5;124;43mincome_account[39;49m[38;5;124;43m"[39;49m[43m,[49m[43m [49m[38;5;124;43m"[39;49m[38;5;124;43mexpense_account[39;49m[38;5;124;43m"[39;49m[43m,[49m[43m [49m[38;5;124;43m"[39;49m[38;5;124;43mcost_center[39;49m[38;5;124;43m"[39;49m[43m][49m[43m,[49m[43m [49m[43morder_by[49m[38;5;241;43m=[39;49m[38;5;124;43m"[39;49m[38;5;124;43mparent[39;49m[38;5;124;43m"[39;49m[43m)[49m
+[1;32m     52[0m     [38;5;28;01mfor[39;00m row [38;5;129;01min[39;00m rows:
+[1;32m     53[0m         [38;5;28mprint[39m(json[38;5;241m.[39mdumps(row, ensure_ascii[38;5;241m=[39m[38;5;28;01mFalse[39;00m, default[38;5;241m=[39m[38;5;28mstr[39m))
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/__init__.py:1407[0m, in [0;36mget_all[0;34m(doctype, *args, **kwargs)[0m
+[1;32m   1405[0m [38;5;28;01mif[39;00m [38;5;124m"[39m[38;5;124mlimit_page_length[39m[38;5;124m"[39m [38;5;129;01mnot[39;00m [38;5;129;01min[39;00m kwargs:
+[1;32m   1406[0m 	kwargs[[38;5;124m"[39m[38;5;124mlimit_page_length[39m[38;5;124m"[39m] [38;5;241m=[39m [38;5;241m0[39m
+[0;32m-> 1407[0m [38;5;28;01mreturn[39;00m [43mget_list[49m[43m([49m[43mdoctype[49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[43margs[49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[38;5;241;43m*[39;49m[43mkwargs[49m[43m)[49m
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/__init__.py:1382[0m, in [0;36mget_list[0;34m(doctype, *args, **kwargs)[0m
+[1;32m   1363[0m [38;5;250m[39m[38;5;124;03m"""List database query via `frappe.model.db_query`. Will also check for permissions.[39;00m
+[1;32m   1364[0m 
+[1;32m   1365[0m [38;5;124;03m:param doctype: DocType on which query is to be made.[39;00m
+[0;32m   (...)[0m
+[1;32m   1378[0m [38;5;124;03m        frappe.get_list("ToDo", fields="*", filters = [["modified", ">", "2014-01-01"]])[39;00m
+[1;32m   1379[0m [38;5;124;03m"""[39;00m
+[1;32m   1380[0m [38;5;28;01mimport[39;00m[38;5;250m [39m[38;5;21;01mfrappe[39;00m[38;5;21;01m.[39;00m[38;5;21;01mmodel[39;00m[38;5;21;01m.[39;00m[38;5;21;01mqb_query[39;00m
+[0;32m-> 1382[0m [38;5;28;01mreturn[39;00m [43mfrappe[49m[38;5;241;43m.[39;49m[43mmodel[49m[38;5;241;43m.[39;49m[43mqb_query[49m[38;5;241;43m.[39;49m[43mDatabaseQuery[49m[43m([49m[43mdoctype[49m[43m)[49m[38;5;241;43m.[39;49m[43mexecute[49m[43m([49m[38;5;241;43m*[39;49m[43margs[49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[38;5;241;43m*[39;49m[43mkwargs[49m[43m)[49m
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/qb_query.py:233[0m, in [0;36mDatabaseQuery.execute[0;34m(self, fields, filters, or_filters, group_by, order_by, limit, offset, limit_start, limit_page_length, as_list, with_childnames, debug, ignore_permissions, user, with_comment_count, join, distinct, start, page_length, ignore_ifnull, save_user_settings, save_user_settings_fields, update, user_settings, reference_doctype, run, strict, pluck, ignore_ddl, parent_doctype, ignore_user_permissions)[0m
+[1;32m    231[0m 	result [38;5;241m=[39m query[38;5;241m.[39mrun(debug[38;5;241m=[39mdebug, as_dict[38;5;241m=[39m[38;5;28;01mTrue[39;00m, pluck[38;5;241m=[39mpluck)
+[1;32m    232[0m [38;5;28;01melse[39;00m:
+[0;32m--> 233[0m 	result [38;5;241m=[39m [43mquery[49m[38;5;241;43m.[39;49m[43mrun[49m[43m([49m[43mdebug[49m[38;5;241;43m=[39;49m[43mdebug[49m[43m,[49m[43m [49m[43mas_dict[49m[38;5;241;43m=[39;49m[38;5;129;43;01mnot[39;49;00m[43m [49m[43mas_list[49m[43m,[49m[43m [49m[43mupdate[49m[38;5;241;43m=[39;49m[43mupdate[49m[43m)[49m
+[1;32m    235[0m [38;5;28;01mif[39;00m with_comment_count:
+[1;32m    236[0m 	[38;5;28mself[39m[38;5;241m.[39m_add_comment_count(result)
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/query_builder/utils.py:144[0m, in [0;36mexecute_query[0;34m(query, *args, **kwargs)[0m
+[1;32m    142[0m name_field_injected [38;5;241m=[39m query[38;5;241m.[39m[38;5;18m__dict__[39m[38;5;241m.[39mget([38;5;124m"[39m[38;5;124m_name_field_injected[39m[38;5;124m"[39m, [38;5;28;01mFalse[39;00m)
+[1;32m    143[0m query, params [38;5;241m=[39m prepare_query(query)
+[0;32m--> 144[0m result [38;5;241m=[39m [43mfrappe[49m[38;5;241;43m.[39;49m[43mlocal[49m[38;5;241;43m.[39;49m[43mdb[49m[38;5;241;43m.[39;49m[43msql[49m[43m([49m[43mquery[49m[43m,[49m[43m [49m[43mparams[49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[43margs[49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[38;5;241;43m*[39;49m[43mkwargs[49m[43m)[49m  [38;5;66;03m# nosemgrep[39;00m
+[1;32m    146[0m [38;5;28;01mif[39;00m child_queries [38;5;129;01mand[39;00m [38;5;28misinstance[39m(child_queries, [38;5;28mlist[39m) [38;5;129;01mand[39;00m result:
+[1;32m    147[0m 	execute_child_queries(child_queries, result)
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/database/database.py:289[0m, in [0;36mDatabase.sql[0;34m(self, query, values, as_dict, as_list, debug, ignore_ddl, auto_commit, update, explain, run, pluck, as_iterator)[0m
+[1;32m    286[0m 	query [38;5;241m+[39m[38;5;241m=[39m [38;5;124mf[39m[38;5;124m"[39m[38;5;124m /* FRAPPE_TRACE_ID: [39m[38;5;132;01m{[39;00mtrace_id[38;5;132;01m}[39;00m[38;5;124m */[39m[38;5;124m"[39m
+[1;32m    288[0m [38;5;28;01mtry[39;00m:
+[0;32m--> 289[0m 	[38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43mexecute_query[49m[43m([49m[43mquery[49m[43m,[49m[43m [49m[43mvalues[49m[43m)[49m
+[1;32m    290[0m [38;5;28;01mexcept[39;00m [38;5;167;01mException[39;00m [38;5;28;01mas[39;00m e:
+[1;32m    291[0m 	[38;5;28;01mif[39;00m [38;5;28mself[39m[38;5;241m.[39mis_syntax_error(e):
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/database/database.py:391[0m, in [0;36mDatabase.execute_query[0;34m(self, query, values)[0m
+[1;32m    390[0m [38;5;28;01mdef[39;00m[38;5;250m [39m[38;5;21mexecute_query[39m([38;5;28mself[39m, query, values[38;5;241m=[39m[38;5;28;01mNone[39;00m):
+[0;32m--> 391[0m 	[38;5;28;01mreturn[39;00m [38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43m_cursor[49m[38;5;241;43m.[39;49m[43mexecute[49m[43m([49m[43mquery[49m[43m,[49m[43m [49m[43mvalues[49m[43m)[49m
+
+File [0;32m~/erp_manual/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/cursors.py:179[0m, in [0;36mBaseCursor.execute[0;34m(self, query, args)[0m
+[1;32m    176[0m mogrified_query [38;5;241m=[39m [38;5;28mself[39m[38;5;241m.[39m_mogrify(query, args)
+[1;32m    178[0m [38;5;28;01massert[39;00m [38;5;28misinstance[39m(mogrified_query, ([38;5;28mbytes[39m, [38;5;28mbytearray[39m))
+[0;32m--> 179[0m res [38;5;241m=[39m [38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43m_query[49m[43m([49m[43mmogrified_query[49m[43m)[49m
+[1;32m    180[0m [38;5;28;01mreturn[39;00m res
+
+File [0;32m~/erp_manual/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/cursors.py:330[0m, in [0;36mBaseCursor._query[0;34m(self, q)[0m
+[1;32m    328[0m [38;5;28mself[39m[38;5;241m.[39mrowcount [38;5;241m=[39m [38;5;28;01mNone[39;00m
+[1;32m    329[0m [38;5;28mself[39m[38;5;241m.[39mlastrowid [38;5;241m=[39m [38;5;28;01mNone[39;00m
+[0;32m--> 330[0m [43mdb[49m[38;5;241;43m.[39;49m[43mquery[49m[43m([49m[43mq[49m[43m)[49m
+[1;32m    331[0m [38;5;28mself[39m[38;5;241m.[39m_do_get_result(db)
+[1;32m    332[0m [38;5;28mself[39m[38;5;241m.[39m_post_get_result()
+
+File [0;32m~/erp_manual/frappe-bench/env/lib/python3.14/site-packages/MySQLdb/connections.py:280[0m, in [0;36mConnection.query[0;34m(self, query)[0m
+[1;32m    278[0m [38;5;28;01mif[39;00m [38;5;28misinstance[39m(query, [38;5;28mbytearray[39m):
+[1;32m    279[0m     query [38;5;241m=[39m [38;5;28mbytes[39m(query)
+[0;32m--> 280[0m [43m_mysql[49m[38;5;241;43m.[39;49m[43mconnection[49m[38;5;241;43m.[39;49m[43mquery[49m[43m([49m[38;5;28;43mself[39;49m[43m,[49m[43m [49m[43mquery[49m[43m)[49m
+
+[0;31mOperationalError[0m: (1054, "Unknown column 'cost_center' in 'SELECT'")
+
+In [2]: Do you really want to exit ([y]/n)? 
+

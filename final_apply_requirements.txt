@@ -1,0 +1,615 @@
+Apps in this namespace:
+frappe, erpnext, healthcare, emad_medical_custom
+
+In [1]: 
+========== GET BILLING DETAILS ==========
+def get_billing_details(appointment_type, docname=None):
+	def get_details(filters=None):
+		if not filters:
+			# fetch generic ones without department / service_unit
+			filters = {
+				"parent": appointment_type,
+				"dt": ["is", "not set"],
+				"dn": ["is", "not set"],
+			}
+		return frappe.db.get_value(
+			"Appointment Type Service Item",
+			filters=filters,
+			fieldname=[
+				"op_consulting_charge_item",
+				"inpatient_visit_charge_item",
+				"op_consulting_charge",
+				"inpatient_visit_charge",
+			],
+			as_dict=1,
+		)
+
+	filters = {
+		"parent": appointment_type,
+		"dn": docname,
+	}
+	details = get_details(filters)
+
+	# if department wise items are not set up
+	# use the generic items
+	if not details:
+		details = get_details()
+	return details
+
+
+========== VALIDATE CUSTOMER CREATED ==========
+	def validate_customer_created(self):
+		if frappe.db.get_single_value("Healthcare Settings", "show_payment_popup"):
+			if not frappe.db.get_value("Patient", self.patient, "customer"):
+				msg = _("Please set a Customer linked to the Patient")
+				msg += f" <b><a href='/app/Form/Patient/{self.patient}'>{self.patient}</a></b>"
+				frappe.throw(msg, title=_("Customer Not Found"))
+
+
+========== Customer FIELDS ==========
+[
+  {
+    "fieldname": "naming_series",
+    "type": "Select",
+    "options": "CUST-.YYYY.-",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "customer_name",
+    "type": "Data",
+    "options": null,
+    "reqd": 1,
+    "default": null
+  },
+  {
+    "fieldname": "customer_type",
+    "type": "Select",
+    "options": "Company\nIndividual\nPartnership",
+    "reqd": 1,
+    "default": "Company"
+  },
+  {
+    "fieldname": "alias",
+    "type": "Data",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "gender",
+    "type": "Link",
+    "options": "Gender",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "customer_group",
+    "type": "Link",
+    "options": "Customer Group",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "territory",
+    "type": "Link",
+    "options": "Territory",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "image",
+    "type": "Attach Image",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "default_currency",
+    "type": "Link",
+    "options": "Currency",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "default_bank_account",
+    "type": "Link",
+    "options": "Bank Account",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "default_price_list",
+    "type": "Link",
+    "options": "Price List",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "payment_terms",
+    "type": "Link",
+    "options": "Payment Terms Template",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "loyalty_program",
+    "type": "Link",
+    "options": "Loyalty Program",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "loyalty_program_tier",
+    "type": "Data",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "customer_primary_address",
+    "type": "Link",
+    "options": "Address",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "primary_address",
+    "type": "Text Editor",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "customer_primary_contact",
+    "type": "Link",
+    "options": "Contact",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "mobile_no",
+    "type": "Read Only",
+    "options": "Mobile",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "email_id",
+    "type": "Read Only",
+    "options": "Email",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "first_name",
+    "type": "Read Only",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "last_name",
+    "type": "Read Only",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "accounts",
+    "type": "Table",
+    "options": "Party Account",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "credit_limits",
+    "type": "Table",
+    "options": "Customer Credit Limit",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "is_internal_customer",
+    "type": "Check",
+    "options": null,
+    "reqd": 0,
+    "default": "0"
+  },
+  {
+    "fieldname": "represents_company",
+    "type": "Link",
+    "options": "Company",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "companies",
+    "type": "Table",
+    "options": "Allowed To Transact With",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "tax_id",
+    "type": "Data",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "tax_category",
+    "type": "Link",
+    "options": "Tax Category",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "tax_withholding_group",
+    "type": "Link",
+    "options": "Tax Withholding Group",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "tax_withholding_category",
+    "type": "Link",
+    "options": "Tax Withholding Category",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "restrict_to_companies",
+    "type": "Check",
+    "options": null,
+    "reqd": 0,
+    "default": "0"
+  },
+  {
+    "fieldname": "allowed_companies",
+    "type": "Table MultiSelect",
+    "options": "Company Restriction",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "so_required",
+    "type": "Check",
+    "options": null,
+    "reqd": 0,
+    "default": "0"
+  },
+  {
+    "fieldname": "dn_required",
+    "type": "Check",
+    "options": null,
+    "reqd": 0,
+    "default": "0"
+  },
+  {
+    "fieldname": "disabled",
+    "type": "Check",
+    "options": null,
+    "reqd": 0,
+    "default": "0"
+  },
+  {
+    "fieldname": "is_frozen",
+    "type": "Check",
+    "options": null,
+    "reqd": 0,
+    "default": "0"
+  },
+  {
+    "fieldname": "on_hold",
+    "type": "Check",
+    "options": null,
+    "reqd": 0,
+    "default": "0"
+  },
+  {
+    "fieldname": "release_date",
+    "type": "Date",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "account_manager",
+    "type": "Link",
+    "options": "User",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "sales_team",
+    "type": "Table",
+    "options": "Sales Team",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "default_sales_partner",
+    "type": "Link",
+    "options": "Sales Partner",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "default_commission_rate",
+    "type": "Float",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "portal_users",
+    "type": "Table",
+    "options": "Portal User",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "lead_name",
+    "type": "Link",
+    "options": "Lead",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "opportunity_name",
+    "type": "Link",
+    "options": "Opportunity",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "prospect_name",
+    "type": "Link",
+    "options": "Prospect",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "market_segment",
+    "type": "Link",
+    "options": "Market Segment",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "industry",
+    "type": "Link",
+    "options": "Industry Type",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "website",
+    "type": "Data",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "language",
+    "type": "Link",
+    "options": "Language",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "customer_pos_id",
+    "type": "Data",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "customer_details",
+    "type": "Text",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "supplier_numbers",
+    "type": "Table",
+    "options": "Supplier Number At Customer",
+    "reqd": 0,
+    "default": null
+  }
+]
+
+========== Customer Group FIELDS ==========
+[
+  {
+    "fieldname": "customer_group_name",
+    "type": "Data",
+    "options": null,
+    "reqd": 1,
+    "default": null
+  },
+  {
+    "fieldname": "parent_customer_group",
+    "type": "Link",
+    "options": "Customer Group",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "is_group",
+    "type": "Check",
+    "options": null,
+    "reqd": 0,
+    "default": "0"
+  },
+  {
+    "fieldname": "default_price_list",
+    "type": "Link",
+    "options": "Price List",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "payment_terms",
+    "type": "Link",
+    "options": "Payment Terms Template",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "lft",
+    "type": "Int",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "rgt",
+    "type": "Int",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "old_parent",
+    "type": "Link",
+    "options": "Customer Group",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "accounts",
+    "type": "Table",
+    "options": "Party Account",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "credit_limits",
+    "type": "Table",
+    "options": "Customer Credit Limit",
+    "reqd": 0,
+    "default": null
+  }
+]
+
+========== Territory FIELDS ==========
+[
+  {
+    "fieldname": "territory_name",
+    "type": "Data",
+    "options": null,
+    "reqd": 1,
+    "default": null
+  },
+  {
+    "fieldname": "parent_territory",
+    "type": "Link",
+    "options": "Territory",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "is_group",
+    "type": "Check",
+    "options": null,
+    "reqd": 0,
+    "default": "0"
+  },
+  {
+    "fieldname": "territory_manager",
+    "type": "Link",
+    "options": "Sales Person",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "lft",
+    "type": "Int",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "rgt",
+    "type": "Int",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "old_parent",
+    "type": "Link",
+    "options": "Territory",
+    "reqd": 0,
+    "default": null
+  },
+  {
+    "fieldname": "targets",
+    "type": "Table",
+    "options": "Target Detail",
+    "reqd": 0,
+    "default": null
+  }
+]
+
+========== Gender FIELDS ==========
+[
+  {
+    "fieldname": "gender",
+    "type": "Data",
+    "options": null,
+    "reqd": 0,
+    "default": null
+  }
+]
+
+========== CUSTOMER VALIDATION SOURCE ==========
+
+========== CUSTOMER VALIDATE ==========
+	def validate(self):
+		self.flags.is_new_doc = self.is_new()
+		self.flags.old_lead = self.lead_name
+		self.validate_customer_group()
+		self.validate_lead_not_converted()
+		validate_party_accounts(self)
+		self.validate_duplicate_credit_limit_company()
+		self.validate_credit_limit_on_change()
+		self.set_loyalty_program()
+		self.check_customer_group_change()
+		self.validate_default_bank_account()
+		self.validate_internal_customer()
+		self.validate_primary_contact_and_address()
+		self.validate_prospect_not_converted()
+		self.add_role_for_user()
+		self.validate_currency_for_receivable_payable_and_advance_account()
+		validate_default_price_list_side(self.default_price_list, "selling")
+
+		# set loyalty program tier
+		if not self.is_new() and (customer := self.get_doc_before_save()):
+			if self.loyalty_program == customer.loyalty_program and not self.loyalty_program_tier:
+				self.loyalty_program_tier = customer.loyalty_program_tier
+
+		if self.sales_team:
+			total = sum(flt(member.allocated_percentage) for member in self.sales_team)
+			if flt(total, self.precision("allocated_percentage", "sales_team")) != 100:
+				frappe.throw(_("Total contribution percentage should be equal to 100"))
+
+
+========== EXISTING ROOT / DEFAULT RECORDS ==========
+Customer Group []
+Territory []
+Gender []
+
+========== ORTHOPAEDICS ==========
+EXISTS: Orthopaedics
+
+========== ITEM DEFAULT ==========
+[{"company": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary", "income_account": "4130 - Orthopedic Consultation Revenue - DECOD", "selling_cost_center": "Clinics - DECOD"}]
+
+========== READ ONLY: NO CHANGES MADE ==========
+
+In [2]: Do you really want to exit ([y]/n)? 
+

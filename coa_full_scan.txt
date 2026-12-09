@@ -1,0 +1,252 @@
+Apps in this namespace:
+frappe, erpnext, healthcare, emad_medical_custom
+
+In [1]: 
+=====================================================================================
+COMPREHENSIVE CHART OF ACCOUNTS SCAN - medical_new.local
+=====================================================================================
+
+--- 1. COMPANY INFO ---
+Company: Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary
+Abbr: DECOD
+Currency: YER
+Country: Yemen
+
+--- 2. TOTAL ACCOUNTS ---
+Total Accounts: 120
+
+--- 3. ACCOUNTS BY ROOT TYPE ---
+  Expense: 44
+  Asset: 34
+  Liability: 24
+  Income: 12
+  Equity: 6
+
+--- 4. ALL ACCOUNTS (ordered by number) ---
+
+  === Asset (34 accounts) ===
+  [G] 1000     | Application of Funds (Assets)                      | Parent: - | Type: -
+  [G] 1100     | Cash In Hand                                       | Parent: 1100-1600 - Current Assets - DECOD | Type: Cash
+  [G] 1100-1600 | Current Assets                                     | Parent: 1000 - Application of Funds (Assets) - DECOD | Type: -
+  [L] 1110     | Cash                                               | Parent: 1100 - Cash In Hand - DECOD | Type: Cash
+  [G] 1200     | Bank Accounts                                      | Parent: 1100-1600 - Current Assets - DECOD | Type: Bank
+  [G] 1300     | Accounts Receivable                                | Parent: 1100-1600 - Current Assets - DECOD | Type: -
+  [L] 1310     | Debtors                                            | Parent: 1300 - Accounts Receivable - DECOD | Type: Receivable
+  [L] 1320     | Insurance and Corporate Receivables                | Parent: 1300 - Accounts Receivable - DECOD | Type: Receivable
+  [G] 1400     | Stock Assets                                       | Parent: 1100-1600 - Current Assets - DECOD | Type: Stock
+  [L] 1410     | Stock In Hand                                      | Parent: 1400 - Stock Assets - DECOD | Type: Stock
+  [L] 1420     | Pharmacy Drug Inventory                            | Parent: 1400 - Stock Assets - DECOD | Type: Stock
+  [L] 1430     | Medical Consumables Inventory                      | Parent: 1400 - Stock Assets - DECOD | Type: Stock
+  [L] 1440     | Orthopedic Implants and Fixation Inventory         | Parent: 1400 - Stock Assets - DECOD | Type: Stock
+  [L] 1450     | Laboratory and Radiology Supplies Inventory        | Parent: 1400 - Stock Assets - DECOD | Type: Stock
+  [G] 1500     | Tax Assets                                         | Parent: 1100-1600 - Current Assets - DECOD | Type: -
+  [G] 1600     | Loans and Advances (Assets)                        | Parent: 1100-1600 - Current Assets - DECOD | Type: -
+  [L] 1610     | Employee Advances                                  | Parent: 1600 - Loans and Advances (Assets) - DECOD | Type: Payable
+  [G] 1650     | Securities and Deposits                            | Parent: 1100-1600 - Current Assets - DECOD | Type: -
+  [L] 1651     | Earnest Money                                      | Parent: 1650 - Securities and Deposits - DECOD | Type: -
+  [L] 1660     | Prepaid Expenses                                   | Parent: 1100-1600 - Current Assets - DECOD | Type: -
+  [L] 1670     | Short-term Investments                             | Parent: 1100-1600 - Current Assets - DECOD | Type: -
+  [G] 1700     | Fixed Assets                                       | Parent: 1000 - Application of Funds (Assets) - DECOD | Type: -
+  [L] 1710     | Capital Equipment                                  | Parent: 1700 - Fixed Assets - DECOD | Type: Fixed Asset
+  [L] 1720     | Electronic Equipment                               | Parent: 1700 - Fixed Assets - DECOD | Type: Fixed Asset
+  [L] 1730     | Furniture and Fixtures                             | Parent: 1700 - Fixed Assets - DECOD | Type: Fixed Asset
+  [L] 1740     | Office Equipment                                   | Parent: 1700 - Fixed Assets - DECOD | Type: Fixed Asset
+  [L] 1750     | Plants and Machineries                             | Parent: 1700 - Fixed Assets - DECOD | Type: Fixed Asset
+  [L] 1760     | Buildings                                          | Parent: 1700 - Fixed Assets - DECOD | Type: Fixed Asset
+  [L] 1770     | Software                                           | Parent: 1700 - Fixed Assets - DECOD | Type: Fixed Asset
+  [L] 1780     | Accumulated Depreciation                           | Parent: 1700 - Fixed Assets - DECOD | Type: Accumulated Depreciation
+  [L] 1790     | CWIP Account                                       | Parent: 1700 - Fixed Assets - DECOD | Type: Capital Work in Progress
+  [G] 1800     | Investments                                        | Parent: 1000 - Application of Funds (Assets) - DECOD | Type: -
+  [G] 1900     | Temporary Accounts                                 | Parent: 1000 - Application of Funds (Assets) - DECOD | Type: -
+  [L] 1910     | Temporary Opening                                  | Parent: 1900 - Temporary Accounts - DECOD | Type: Temporary
+
+  === Liability (24 accounts) ===
+  [L] ----     | VAT                                                | Parent: 2300 - Duties and Taxes - DECOD | Type: Tax
+  [G] 2000     | Source of Funds (Liabilities)                      | Parent: - | Type: -
+  [G] 2100     | Accounts Payable                                   | Parent: 2100-2400 - Current Liabilities - DECOD | Type: -
+  [G] 2100-2400 | Current Liabilities                                | Parent: 2000 - Source of Funds (Liabilities) - DECOD | Type: -
+  [L] 2110     | Creditors                                          | Parent: 2100 - Accounts Payable - DECOD | Type: Payable
+  [L] 2120     | Payroll Payable                                    | Parent: 2100 - Accounts Payable - DECOD | Type: -
+  [L] 2130     | Visiting Doctors and Surgeons Payable              | Parent: 2100 - Accounts Payable - DECOD | Type: Payable
+  [L] 2140     | External Laboratory Payable                        | Parent: 2100 - Accounts Payable - DECOD | Type: Payable
+  [L] 2150     | Accrued Expenses                                   | Parent: 2100-2400 - Current Liabilities - DECOD | Type: -
+  [L] 2160     | Customer Advances                                  | Parent: 2100-2400 - Current Liabilities - DECOD | Type: -
+  [L] 2170     | External Radiology Payable                         | Parent: 2100 - Accounts Payable - DECOD | Type: Payable
+  [G] 2200     | Stock Liabilities                                  | Parent: 2100-2400 - Current Liabilities - DECOD | Type: -
+  [L] 2210     | Stock Received But Not Billed                      | Parent: 2200 - Stock Liabilities - DECOD | Type: Stock Received But Not Billed
+  [L] 2211     | Asset Received But Not Billed                      | Parent: 2200 - Stock Liabilities - DECOD | Type: Asset Received But Not Billed
+  [G] 2300     | Duties and Taxes                                   | Parent: 2100-2400 - Current Liabilities - DECOD | Type: Tax
+  [L] 2310     | TDS Payable                                        | Parent: 2300 - Duties and Taxes - DECOD | Type: -
+  [L] 2350     | Short-term Provisions                              | Parent: 2100-2400 - Current Liabilities - DECOD | Type: -
+  [G] 2400     | Loans (Liabilities)                                | Parent: 2100-2400 - Current Liabilities - DECOD | Type: -
+  [L] 2410     | Secured Loans                                      | Parent: 2400 - Loans (Liabilities) - DECOD | Type: -
+  [L] 2420     | Unsecured Loans                                    | Parent: 2400 - Loans (Liabilities) - DECOD | Type: -
+  [L] 2430     | Bank Overdraft Account                             | Parent: 2400 - Loans (Liabilities) - DECOD | Type: -
+  [G] 2500     | Non-Current Liabilities                            | Parent: 2000 - Source of Funds (Liabilities) - DECOD | Type: -
+  [L] 2510     | Long-term Provisions                               | Parent: 2500 - Non-Current Liabilities - DECOD | Type: -
+  [L] 2520     | Employee Benefits Obligation                       | Parent: 2500 - Non-Current Liabilities - DECOD | Type: -
+
+  === Equity (6 accounts) ===
+  [G] 3000     | Equity                                             | Parent: - | Type: -
+  [L] 3100     | Capital Stock                                      | Parent: 3000 - Equity - DECOD | Type: Equity
+  [L] 3200     | Dividends Paid                                     | Parent: 3000 - Equity - DECOD | Type: Equity
+  [L] 3300     | Opening Balance Equity                             | Parent: 3000 - Equity - DECOD | Type: Equity
+  [L] 3400     | Retained Earnings                                  | Parent: 3000 - Equity - DECOD | Type: Equity
+  [L] 3500     | Revaluation Surplus                                | Parent: 3000 - Equity - DECOD | Type: Equity
+
+  === Income (12 accounts) ===
+  [G] 4000     | Income                                             | Parent: - | Type: -
+  [G] 4100     | Direct Income                                      | Parent: 4000 - Income - DECOD | Type: -
+  [L] 4110     | Sales                                              | Parent: 4100 - Direct Income - DECOD | Type: -
+  [L] 4120     | Service                                            | Parent: 4100 - Direct Income - DECOD | Type: -
+  [L] 4130     | Orthopedic Consultation Revenue                    | Parent: 4100 - Direct Income - DECOD | Type: Income Account
+  [L] 4140     | Emergency Services Revenue                         | Parent: 4100 - Direct Income - DECOD | Type: Income Account
+  [L] 4150     | Surgical Services Revenue                          | Parent: 4100 - Direct Income - DECOD | Type: Income Account
+  [L] 4160     | Inpatient and Ward Services Revenue                | Parent: 4100 - Direct Income - DECOD | Type: Income Account
+  [L] 4170     | Pharmacy Sales Revenue                             | Parent: 4100 - Direct Income - DECOD | Type: Income Account
+  [G] 4200     | Indirect Income                                    | Parent: 4000 - Income - DECOD | Type: -
+  [L] 4210     | Interest Income                                    | Parent: 4200 - Indirect Income - DECOD | Type: -
+  [L] 4220     | Interest on Fixed Deposits                         | Parent: 4200 - Indirect Income - DECOD | Type: -
+
+  === Expense (44 accounts) ===
+  [G] 5000     | Expenses                                           | Parent: - | Type: -
+  [G] 5100     | Direct Expenses                                    | Parent: 5000 - Expenses - DECOD | Type: -
+  [G] 5110     | Stock Expenses                                     | Parent: 5100 - Direct Expenses - DECOD | Type: -
+  [L] 5111     | Cost of Goods Sold                                 | Parent: 5110 - Stock Expenses - DECOD | Type: Cost of Goods Sold
+  [L] 5112     | Expenses Included In Asset Valuation               | Parent: 5110 - Stock Expenses - DECOD | Type: Expenses Included In Asset Valuation
+  [L] 5118     | Expenses Included In Valuation                     | Parent: 5110 - Stock Expenses - DECOD | Type: Expenses Included In Valuation
+  [L] 5119     | Stock Adjustment                                   | Parent: 5110 - Stock Expenses - DECOD | Type: Stock Adjustment
+  [L] 5120     | Medical Operating Expenses                         | Parent: 5100 - Direct Expenses - DECOD | Type: Expense Account
+  [L] 5130     | Visiting Doctors and Surgeons Fees                 | Parent: 5100 - Direct Expenses - DECOD | Type: Expense Account
+  [L] 5140     | External Laboratory Services Costs                 | Parent: 5100 - Direct Expenses - DECOD | Type: Expense Account
+  [L] 5150     | External Radiology Services Costs                  | Parent: 5100 - Direct Expenses - DECOD | Type: Expense Account
+  [L] 5160     | Anesthesia Services Costs                          | Parent: 5100 - Direct Expenses - DECOD | Type: Expense Account
+  [G] 5200     | Indirect Expenses                                  | Parent: 5000 - Expenses - DECOD | Type: -
+  [L] 5201     | Administrative Expenses                            | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5202     | Commission on Sales                                | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5203     | Depreciation                                       | Parent: 5200 - Indirect Expenses - DECOD | Type: Depreciation
+  [L] 5204     | Entertainment Expenses                             | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5205     | Freight and Forwarding Charges                     | Parent: 5200 - Indirect Expenses - DECOD | Type: Chargeable
+  [L] 5206     | Legal Expenses                                     | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5207     | Marketing Expenses                                 | Parent: 5200 - Indirect Expenses - DECOD | Type: Chargeable
+  [L] 5208     | Office Maintenance Expenses                        | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5209     | Office Rent                                        | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5210     | Postal Expenses                                    | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5211     | Print and Stationery                               | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5212     | Round Off                                          | Parent: 5200 - Indirect Expenses - DECOD | Type: Round Off
+  [L] 5213     | Salary                                             | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5214     | Sales Expenses                                     | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5215     | Telephone Expenses                                 | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5216     | Travel Expenses                                    | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5217     | Utility Expenses                                   | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5218     | Write Off                                          | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5219     | Exchange Gain/Loss                                 | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5220     | Interest Expense                                   | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5221     | Bank Charges                                       | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5222     | Gain/Loss on Asset Disposal                        | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5223     | Miscellaneous Expenses                             | Parent: 5200 - Indirect Expenses - DECOD | Type: Chargeable
+  [L] 5224     | Impairment                                         | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5225     | Tax Expense                                        | Parent: 5200 - Indirect Expenses - DECOD | Type: -
+  [L] 5230     | Medical Staff Salaries and Benefits                | Parent: 5200 - Indirect Expenses - DECOD | Type: Expense Account
+  [L] 5231     | Utilities and Electricity                          | Parent: 5200 - Indirect Expenses - DECOD | Type: Expense Account
+  [L] 5232     | Facility Rent                                      | Parent: 5200 - Indirect Expenses - DECOD | Type: Expense Account
+  [L] 5233     | Medical Equipment Maintenance                      | Parent: 5200 - Indirect Expenses - DECOD | Type: Expense Account
+  [L] 5234     | Cleaning, Sterilization and Medical Waste          | Parent: 5200 - Indirect Expenses - DECOD | Type: Expense Account
+  [L] 5235     | IT and Communications Expenses                     | Parent: 5200 - Indirect Expenses - DECOD | Type: Expense Account
+
+--- 5. ACCOUNTS WITH GL ENTRIES (used accounts) ---
+Accounts with GL Entries: 2
+  1310 - Debtors - DECOD | Entries: 1 | Debit: 5000.0 | Credit: 0
+  4130 - Orthopedic Consultation Revenue - DECOD | Entries: 1 | Debit: 0 | Credit: 5000.0
+
+--- 6. COMPANY DEFAULTS ---
+  default_currency = YER
+  default_receivable_account = 1310 - Debtors - DECOD
+  default_payable_account = 2110 - Creditors - DECOD
+  default_cash_account = 1110 - Cash - DECOD
+  default_bank_account = (EMPTY)
+  default_income_account = 4110 - Sales - DECOD
+  default_expense_account = 5120 - Medical Operating Expenses - DECOD
+  default_inventory_account = 1410 - Stock In Hand - DECOD
+  stock_adjustment_account = 5119 - Stock Adjustment - DECOD
+  purchase_expense_account = (EMPTY)
+  service_expense_account = (EMPTY)
+  round_off_account = 5212 - Round Off - DECOD
+  default_advance_received_account = (EMPTY)
+  default_advance_paid_account = (EMPTY)
+  cost_center = Main - DECOD
+  default_warehouse = Stores - DECOD
+
+--- 7. ITEM DEFAULTS ---
+Total Item Defaults: 4
+  Item: SVC-INPATIENT-DAY
+    Income: 4160 - Inpatient and Ward Services Revenue - DECOD
+    Expense: -
+    Selling CC: Inpatient and Ward - DECOD
+  Item: SVC-SURGERY
+    Income: 4150 - Surgical Services Revenue - DECOD
+    Expense: -
+    Selling CC: Operations and Anesthesia - DECOD
+  Item: SVC-EMERGENCY
+    Income: 4140 - Emergency Services Revenue - DECOD
+    Expense: -
+    Selling CC: Emergency - DECOD
+  Item: SVC-ORTHO-CONSULT
+    Income: 4130 - Orthopedic Consultation Revenue - DECOD
+    Expense: -
+    Selling CC: Clinics - DECOD
+
+--- 8. COST CENTERS ---
+Total Cost Centers: 11
+  [L] Administration - DECOD | Parent: Medical Operations - DECOD
+  [L] Clinics - DECOD | Parent: Medical Operations - DECOD
+  [G] Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary - DECOD | Parent: -
+  [L] Emergency - DECOD | Parent: Medical Operations - DECOD
+  [L] Inpatient and Ward - DECOD | Parent: Medical Operations - DECOD
+  [L] Laboratory - DECOD | Parent: Medical Operations - DECOD
+  [L] Main - DECOD | Parent: Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary - DECOD
+  [G] Medical Operations - DECOD | Parent: Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary - DECOD
+  [L] Operations and Anesthesia - DECOD | Parent: Medical Operations - DECOD
+  [L] Pharmacy - DECOD | Parent: Medical Operations - DECOD
+  [L] Radiology - DECOD | Parent: Medical Operations - DECOD
+
+--- 9. WAREHOUSES ---
+Total Warehouses: 9
+  [G] All Warehouses - DECOD | Account: - | Parent: -
+  [L] Finished Goods - DECOD | Account: - | Parent: All Warehouses - DECOD
+  [L] Goods In Transit - DECOD | Account: - | Parent: All Warehouses - DECOD
+  [L] Main Medical Store - DECOD | Account: 1410 - Stock In Hand - DECOD | Parent: All Warehouses - DECOD
+  [L] Medical Consumables Store - DECOD | Account: 1430 - Medical Consumables Inventory - DECOD | Parent: All Warehouses - DECOD
+  [L] Pharmacy Store - DECOD | Account: 1420 - Pharmacy Drug Inventory - DECOD | Parent: All Warehouses - DECOD
+  [L] Stores - DECOD | Account: - | Parent: All Warehouses - DECOD
+  [L] Surgical Supplies Store - DECOD | Account: 1440 - Orthopedic Implants and Fixation Inventory - DECOD | Parent: All Warehouses - DECOD
+  [L] Work In Progress - DECOD | Account: - | Parent: All Warehouses - DECOD
+
+--- 10. ITEM GROUPS ---
+Total Item Groups: 9
+  [G] All Item Groups | Parent: -
+  [L] Laboratory | Parent: All Item Groups
+  [L] Drug | Parent: All Item Groups
+  [G] Medical Services | Parent: All Item Groups
+  [G] Clinic Services | Parent: Medical Services
+  [G] Emergency Services | Parent: Medical Services
+  [G] Surgical Services | Parent: Medical Services
+  [G] Inpatient Services | Parent: Medical Services
+  [G] Pharmacy Services | Parent: All Item Groups
+
+--- 11. ITEMS ---
+Total Items: 4
+  SVC-ORTHO-CONSULT | Orthopedic Consultation | Group: Clinic Services | SERVICE
+  SVC-EMERGENCY | Emergency Medical Service | Group: Emergency Services | SERVICE
+  SVC-INPATIENT-DAY | Inpatient Stay Per Day | Group: Inpatient Services | SERVICE
+  SVC-SURGERY | Surgical Procedure Service | Group: Surgical Services | SERVICE
+
+--- 12. FISCAL YEAR ---
+  2026 | 2026-01-01 → 2026-12-31
+
+=====================================================================================
+SCAN COMPLETE - READ ONLY
+=====================================================================================
+
+In [2]: Do you really want to exit ([y]/n)? 
+

@@ -1,0 +1,28 @@
+Apps in this namespace:
+frappe, erpnext, healthcare
+
+In [1]: 
+========== FINAL PRACTITIONER APPLY ==========
+PRACTITIONER CREATED: HLC-PRAC-2026-00001
+FULL NAME: Emad Al-Shaibi
+MAPPING ADDED: income_account 4110 - Sales - DECOD
+MAPPING ADDED: receivable_account 1310 - Debtors - DECOD
+
+========== APPLY SUCCESS ==========
+PRACTITIONER: HLC-PRAC-2026-00001
+FIRST NAME: Emad
+LAST NAME: Al-Shaibi
+STATUS: Active
+TYPE: Internal
+DEPARTMENT: Orthopaedics
+GENDER: NOT SET
+PRACTITIONER ACCOUNTS: EMPTY
+HEALTHCARE INCOME FALLBACK: 4110 - Sales - DECOD
+HEALTHCARE RECEIVABLE: 1310 - Debtors - DECOD
+SUPPLIER: NOT CREATED
+EMPLOYEE: NOT CREATED
+USER: NOT CREATED
+RESULT: SUCCESS
+
+In [2]: Do you really want to exit ([y]/n)? 
+

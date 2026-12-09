@@ -1,0 +1,241 @@
+Apps in this namespace:
+frappe, erpnext, healthcare, emad_medical_custom
+
+In [1]: 
+========== PRECHECKS ==========
+PRECHECKS PASSED
+
+========== BASE RECORDS ==========
+CREATED GENDER: Male
+CREATED GENDER: Female
+CREATED ROOT: Customer Group All Customer Groups
+CREATED: Customer Group Individual
+CREATED ROOT: Territory All Territories
+CREATED: Territory Yemen
+
+========== CUSTOMER ==========
+CREATED CUSTOMER: DECOD Test Patient - Orthopaedics
+
+========== APPOINTMENT TYPE ==========
+CREATED APPOINTMENT TYPE: Orthopedic Consultation
+APPOINTMENT TYPE DEPARTMENT ROW: Orthopaedics SVC-ORTHO-CONSULT 5000
+
+========== PRACTITIONER BILLING ==========
+PRACTITIONER: HLC-PRAC-2026-00001
+BILLING ITEM: SVC-ORTHO-CONSULT
+CONSULTATION CHARGE: 5000
+
+========== PATIENT ==========
+CREATED PATIENT: DECOD Test Patient
+PATIENT: DECOD Test Patient
+PATIENT CUSTOMER: DECOD Test Patient - Orthopaedics
+PATIENT GENDER: Male
+
+========== PATIENT APPOINTMENT ==========
+CREATED APPOINTMENT: HLC-APP-2026-00001
+APPOINTMENT FOR: Practitioner
+APPOINTMENT DATE: 2026-12-09
+APPOINTMENT STATUS: Open
+
+========== SALES INVOICE ==========
+
+========== APPLY FAILED - TRANSACTION ROLLED BACK ==========
+[0;31m---------------------------------------------------------------------------[0m
+[0;31mUnboundLocalError[0m                         Traceback (most recent call last)
+File [0;32m/tmp/apply_ortho_appointment.py:195[0m
+[1;32m    193[0m     [38;5;28mprint[39m([38;5;124m"[39m[38;5;124mREUSED EXISTING INVOICE:[39m[38;5;124m"[39m, invoice_id)
+[1;32m    194[0m [38;5;28;01melse[39;00m:
+[0;32m--> 195[0m     invoice_id [38;5;241m=[39m [43mcreate_sales_invoice[49m[43m([49m[43mappointment[49m[43m)[49m
+[1;32m    196[0m     appointment[38;5;241m.[39mreload()
+[1;32m    197[0m     [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m invoice_id:
+
+File [0;32m~/erp_manual/frappe-bench/apps/healthcare/healthcare/healthcare/doctype/patient_appointment/patient_appointment.py:588[0m, in [0;36mcreate_sales_invoice[0;34m(appointment_doc, discount_percentage, discount_amount)[0m
+[1;32m    586[0m sales_invoice[38;5;241m.[39mset_missing_values(for_validate[38;5;241m=[39m[38;5;28;01mTrue[39;00m)
+[1;32m    587[0m sales_invoice[38;5;241m.[39mflags[38;5;241m.[39mignore_mandatory [38;5;241m=[39m [38;5;28;01mTrue[39;00m
+[0;32m--> 588[0m [43msales_invoice[49m[38;5;241;43m.[39;49m[43msave[49m[43m([49m[43mignore_permissions[49m[38;5;241;43m=[39;49m[38;5;28;43;01mTrue[39;49;00m[43m)[49m
+[1;32m    589[0m sales_invoice[38;5;241m.[39msubmit()
+[1;32m    590[0m frappe[38;5;241m.[39mmsgprint(_([38;5;124m"[39m[38;5;124mSales Invoice [39m[38;5;132;01m{0}[39;00m[38;5;124m created[39m[38;5;124m"[39m)[38;5;241m.[39mformat(sales_invoice[38;5;241m.[39mname), alert[38;5;241m=[39m[38;5;28;01mTrue[39;00m)
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:795[0m, in [0;36mDocument.save[0;34m(self, *args, **kwargs)[0m
+[1;32m    793[0m [38;5;28;01mdef[39;00m[38;5;250m [39m[38;5;21msave[39m([38;5;28mself[39m, [38;5;241m*[39margs, [38;5;241m*[39m[38;5;241m*[39mkwargs) [38;5;241m-[39m[38;5;241m>[39m [38;5;124m"[39m[38;5;124mSelf[39m[38;5;124m"[39m:
+[1;32m    794[0m [38;5;250m	[39m[38;5;124;03m"""Wrapper for _save"""[39;00m
+[0;32m--> 795[0m 	[38;5;28;01mreturn[39;00m [38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43m_save[49m[43m([49m[38;5;241;43m*[39;49m[43margs[49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[38;5;241;43m*[39;49m[43mkwargs[49m[43m)[49m
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:817[0m, in [0;36mDocument._save[0;34m(self, ignore_permissions, ignore_version)[0m
+[1;32m    814[0m [38;5;28mself[39m[38;5;241m.[39mflags[38;5;241m.[39mignore_version [38;5;241m=[39m frappe[38;5;241m.[39min_test [38;5;28;01mif[39;00m ignore_version [38;5;129;01mis[39;00m [38;5;28;01mNone[39;00m [38;5;28;01melse[39;00m ignore_version
+[1;32m    816[0m [38;5;28;01mif[39;00m [38;5;28mself[39m[38;5;241m.[39mget([38;5;124m"[39m[38;5;124m__islocal[39m[38;5;124m"[39m) [38;5;129;01mor[39;00m [38;5;129;01mnot[39;00m [38;5;28mself[39m[38;5;241m.[39mget([38;5;124m"[39m[38;5;124mname[39m[38;5;124m"[39m):
+[0;32m--> 817[0m 	[38;5;28;01mreturn[39;00m [38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43minsert[49m[43m([49m[43m)[49m
+[1;32m    819[0m [38;5;28mself[39m[38;5;241m.[39mcheck_if_locked()
+[1;32m    820[0m [38;5;28mself[39m[38;5;241m.[39m_set_defaults()
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:724[0m, in [0;36mDocument.insert[0;34m(self, ignore_permissions, ignore_links, ignore_if_duplicate, ignore_mandatory, set_name, set_child_names)[0m
+[1;32m    721[0m [38;5;28mself[39m[38;5;241m.[39mvalidate_higher_perm_levels()
+[1;32m    723[0m [38;5;28mself[39m[38;5;241m.[39mflags[38;5;241m.[39min_insert [38;5;241m=[39m [38;5;28;01mTrue[39;00m
+[0;32m--> 724[0m [38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43mrun_before_save_methods[49m[43m([49m[43m)[49m
+[1;32m    725[0m [38;5;28mself[39m[38;5;241m.[39m_validate()
+[1;32m    726[0m [38;5;28mself[39m[38;5;241m.[39mset_docstatus()
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:1681[0m, in [0;36mDocument.run_before_save_methods[0;34m(self)[0m
+[1;32m   1678[0m 	[38;5;28;01mreturn[39;00m
+[1;32m   1680[0m [38;5;28;01mif[39;00m [38;5;28mself[39m[38;5;241m.[39m_action [38;5;241m==[39m [38;5;124m"[39m[38;5;124msave[39m[38;5;124m"[39m:
+[0;32m-> 1681[0m 	[38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43mrun_method[49m[43m([49m[38;5;124;43m"[39;49m[38;5;124;43mvalidate[39;49m[38;5;124;43m"[39;49m[43m)[49m
+[1;32m   1682[0m 	[38;5;28mself[39m[38;5;241m.[39mrun_method([38;5;124m"[39m[38;5;124mbefore_save[39m[38;5;124m"[39m)
+[1;32m   1683[0m [38;5;28;01melif[39;00m [38;5;28mself[39m[38;5;241m.[39m_action [38;5;241m==[39m [38;5;124m"[39m[38;5;124msubmit[39m[38;5;124m"[39m:
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:1529[0m, in [0;36mDocument.run_method[0;34m(self, method, *args, **kwargs)[0m
+[1;32m   1526[0m 		[38;5;28;01mreturn[39;00m method_object([38;5;241m*[39margs, [38;5;241m*[39m[38;5;241m*[39mkwargs)
+[1;32m   1528[0m fn[38;5;241m.[39m[38;5;18m__name__[39m [38;5;241m=[39m [38;5;28mstr[39m(method)
+[0;32m-> 1529[0m out [38;5;241m=[39m [43mDocument[49m[38;5;241;43m.[39;49m[43mhook[49m[43m([49m[43mfn[49m[43m)[49m[43m([49m[38;5;28;43mself[39;49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[43margs[49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[38;5;241;43m*[39;49m[43mkwargs[49m[43m)[49m
+[1;32m   1531[0m [38;5;28mself[39m[38;5;241m.[39mrun_notifications(method)
+[1;32m   1532[0m run_webhooks([38;5;28mself[39m, method)
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:1933[0m, in [0;36mDocument.hook.<locals>.composer[0;34m(self, *args, **kwargs)[0m
+[1;32m   1930[0m 	hooks[38;5;241m.[39mappend(frappe[38;5;241m.[39mget_attr(handler))
+[1;32m   1932[0m composed [38;5;241m=[39m compose(f, [38;5;241m*[39mhooks)
+[0;32m-> 1933[0m [38;5;28;01mreturn[39;00m [43mcomposed[49m[43m([49m[38;5;28;43mself[39;49m[43m,[49m[43m [49m[43mmethod[49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[43margs[49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[38;5;241;43m*[39;49m[43mkwargs[49m[43m)[49m
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:1907[0m, in [0;36mDocument.hook.<locals>.compose.<locals>.runner[0;34m(self, method, *args, **kwargs)[0m
+[1;32m   1906[0m [38;5;28;01mdef[39;00m[38;5;250m [39m[38;5;21mrunner[39m([38;5;28mself[39m, method, [38;5;241m*[39margs, [38;5;241m*[39m[38;5;241m*[39mkwargs):
+[0;32m-> 1907[0m 	add_to_return_value([38;5;28mself[39m, [43mfn[49m[43m([49m[38;5;28;43mself[39;49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[43margs[49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[38;5;241;43m*[39;49m[43mkwargs[49m[43m)[49m)
+[1;32m   1908[0m 	[38;5;28;01mfor[39;00m f [38;5;129;01min[39;00m hooks:
+[1;32m   1909[0m 		[38;5;28;01mtry[39;00m:
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:1526[0m, in [0;36mDocument.run_method.<locals>.fn[0;34m(self, *args, **kwargs)[0m
+[1;32m   1523[0m [38;5;66;03m# Cannot have a field with same name as method[39;00m
+[1;32m   1524[0m [38;5;66;03m# If method found in __dict__, expect it to be callable[39;00m
+[1;32m   1525[0m [38;5;28;01mif[39;00m method [38;5;129;01min[39;00m [38;5;28mself[39m[38;5;241m.[39m[38;5;18m__dict__[39m [38;5;129;01mor[39;00m [38;5;28mcallable[39m(method_object):
+[0;32m-> 1526[0m 	[38;5;28;01mreturn[39;00m [43mmethod_object[49m[43m([49m[38;5;241;43m*[39;49m[43margs[49m[43m,[49m[43m [49m[38;5;241;43m*[39;49m[38;5;241;43m*[39;49m[43mkwargs[49m[43m)[49m
+
+File [0;32m~/erp_manual/frappe-bench/apps/healthcare/healthcare/healthcare/custom_doctype/sales_invoice.py:10[0m, in [0;36mSalesInvoiceMixin.validate[0;34m(self)[0m
+[1;32m      9[0m [38;5;28;01mdef[39;00m[38;5;250m [39m[38;5;21mvalidate[39m([38;5;28mself[39m):
+[0;32m---> 10[0m 	[38;5;28;43msuper[39;49m[43m([49m[43m)[49m[38;5;241;43m.[39;49m[43mvalidate[49m[43m([49m[43m)[49m
+[1;32m     11[0m 	[38;5;28mself[39m[38;5;241m.[39mcalculate_patient_insurance_coverage()
+
+File [0;32m~/erp_manual/frappe-bench/apps/erpnext/erpnext/accounts/doctype/sales_invoice/sales_invoice.py:339[0m, in [0;36mSalesInvoice.validate[0;34m(self)[0m
+[1;32m    337[0m [38;5;28;01mdef[39;00m[38;5;250m [39m[38;5;21mvalidate[39m([38;5;28mself[39m):
+[1;32m    338[0m 	[38;5;28mself[39m[38;5;241m.[39mvalidate_auto_set_posting_time()
+[0;32m--> 339[0m 	[38;5;28;43msuper[39;49m[43m([49m[43m)[49m[38;5;241;43m.[39;49m[43mvalidate[49m[43m([49m[43m)[49m
+[1;32m    341[0m 	[38;5;28mself[39m[38;5;241m.[39mis_subcontracted()
+[1;32m    343[0m 	[38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m ([38;5;28mself[39m[38;5;241m.[39mis_pos [38;5;129;01mor[39;00m [38;5;28mself[39m[38;5;241m.[39mis_debit_note):
+
+File [0;32m~/erp_manual/frappe-bench/apps/erpnext/erpnext/controllers/selling_controller.py:60[0m, in [0;36mSellingController.validate[0;34m(self)[0m
+[1;32m     58[0m [38;5;28;01mdef[39;00m[38;5;250m [39m[38;5;21mvalidate[39m([38;5;28mself[39m):
+[1;32m     59[0m 	validate_terms_and_conditions([38;5;28mself[39m[38;5;241m.[39mget([38;5;124m"[39m[38;5;124mtc_name[39m[38;5;124m"[39m), [38;5;124m"[39m[38;5;124mselling[39m[38;5;124m"[39m)
+[0;32m---> 60[0m 	[38;5;28;43msuper[39;49m[43m([49m[43m)[49m[38;5;241;43m.[39;49m[43mvalidate[49m[43m([49m[43m)[49m
+[1;32m     61[0m 	[38;5;28mself[39m[38;5;241m.[39mensure_customer_is_not_blocked()
+[1;32m     62[0m 	[38;5;28mself[39m[38;5;241m.[39mvalidate_items()
+
+File [0;32m~/erp_manual/frappe-bench/apps/erpnext/erpnext/controllers/stock_controller.py:111[0m, in [0;36mStockController.validate[0;34m(self)[0m
+[1;32m    110[0m [38;5;28;01mdef[39;00m[38;5;250m [39m[38;5;21mvalidate[39m([38;5;28mself[39m):
+[0;32m--> 111[0m 	[38;5;28;43msuper[39;49m[43m([49m[43m)[49m[38;5;241;43m.[39;49m[43mvalidate[49m[43m([49m[43m)[49m
+[1;32m    113[0m 	[38;5;28;01mif[39;00m [38;5;28mself[39m[38;5;241m.[39mdocstatus [38;5;241m==[39m [38;5;241m0[39m:
+[1;32m    114[0m 		[38;5;28;01mfor[39;00m table_name [38;5;129;01min[39;00m [[38;5;124m"[39m[38;5;124mitems[39m[38;5;124m"[39m, [38;5;124m"[39m[38;5;124mpacked_items[39m[38;5;124m"[39m, [38;5;124m"[39m[38;5;124msupplied_items[39m[38;5;124m"[39m]:
+
+File [0;32m~/erp_manual/frappe-bench/apps/erpnext/erpnext/controllers/accounts_controller.py:353[0m, in [0;36mAccountsController.validate[0;34m(self)[0m
+[1;32m    350[0m [38;5;28mself[39m[38;5;241m.[39mset_taxes_and_charges()
+[1;32m    352[0m [38;5;28;01mif[39;00m [38;5;28mself[39m[38;5;241m.[39mmeta[38;5;241m.[39mget_field([38;5;124m"[39m[38;5;124mcurrency[39m[38;5;124m"[39m):
+[0;32m--> 353[0m 	[38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43mcalculate_taxes_and_totals[49m[43m([49m[43m)[49m
+[1;32m    355[0m 	[38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m [38;5;28mself[39m[38;5;241m.[39mmeta[38;5;241m.[39mget_field([38;5;124m"[39m[38;5;124mis_return[39m[38;5;124m"[39m) [38;5;129;01mor[39;00m [38;5;129;01mnot[39;00m [38;5;28mself[39m[38;5;241m.[39mis_return:
+[1;32m    356[0m 		[38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m [38;5;28mself[39m[38;5;241m.[39mis_negative_grand_total_allowed():
+
+File [0;32m~/erp_manual/frappe-bench/apps/erpnext/erpnext/controllers/accounts_controller.py:985[0m, in [0;36mAccountsController.calculate_taxes_and_totals[0;34m(self)[0m
+[1;32m    982[0m [38;5;28;01mdef[39;00m[38;5;250m [39m[38;5;21mcalculate_taxes_and_totals[39m([38;5;28mself[39m):
+[1;32m    983[0m 	[38;5;28;01mfrom[39;00m[38;5;250m [39m[38;5;21;01merpnext[39;00m[38;5;21;01m.[39;00m[38;5;21;01mcontrollers[39;00m[38;5;21;01m.[39;00m[38;5;21;01mtaxes_and_totals[39;00m[38;5;250m [39m[38;5;28;01mimport[39;00m calculate_taxes_and_totals
+[0;32m--> 985[0m 	[43mcalculate_taxes_and_totals[49m[43m([49m[38;5;28;43mself[39;49m[43m)[49m
+[1;32m    987[0m 	[38;5;28;01mif[39;00m [38;5;28mself[39m[38;5;241m.[39mdoctype [38;5;129;01min[39;00m (
+[1;32m    988[0m 		[38;5;124m"[39m[38;5;124mSales Order[39m[38;5;124m"[39m,
+[1;32m    989[0m 		[38;5;124m"[39m[38;5;124mDelivery Note[39m[38;5;124m"[39m,
+[1;32m    990[0m 		[38;5;124m"[39m[38;5;124mSales Invoice[39m[38;5;124m"[39m,
+[1;32m    991[0m 		[38;5;124m"[39m[38;5;124mPOS Invoice[39m[38;5;124m"[39m,
+[1;32m    992[0m 	):
+[1;32m    993[0m 		[38;5;28mself[39m[38;5;241m.[39mcalculate_commission()
+
+File [0;32m~/erp_manual/frappe-bench/apps/erpnext/erpnext/controllers/taxes_and_totals.py:45[0m, in [0;36mcalculate_taxes_and_totals.__init__[0;34m(self, doc)[0m
+[1;32m     42[0m frappe[38;5;241m.[39mflags[38;5;241m.[39mround_row_wise_tax [38;5;241m=[39m frappe[38;5;241m.[39mget_single_value([38;5;124m"[39m[38;5;124mAccounts Settings[39m[38;5;124m"[39m, [38;5;124m"[39m[38;5;124mround_row_wise_tax[39m[38;5;124m"[39m)
+[1;32m     44[0m [38;5;28mself[39m[38;5;241m.[39m_items [38;5;241m=[39m [38;5;28mself[39m[38;5;241m.[39mfilter_rows() [38;5;28;01mif[39;00m [38;5;28mself[39m[38;5;241m.[39mdoc[38;5;241m.[39mdoctype [38;5;241m==[39m [38;5;124m"[39m[38;5;124mQuotation[39m[38;5;124m"[39m [38;5;28;01melse[39;00m [38;5;28mself[39m[38;5;241m.[39mdoc[38;5;241m.[39mget([38;5;124m"[39m[38;5;124mitems[39m[38;5;124m"[39m)
+[0;32m---> 45[0m [38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43mcalculate[49m[43m([49m[43m)[49m
+
+File [0;32m~/erp_manual/frappe-bench/apps/erpnext/erpnext/controllers/taxes_and_totals.py:59[0m, in [0;36mcalculate_taxes_and_totals.calculate[0;34m(self, ignore_tax_template_validation)[0m
+[1;32m     56[0m [38;5;28mself[39m[38;5;241m.[39mneed_recomputation [38;5;241m=[39m [38;5;28;01mFalse[39;00m
+[1;32m     57[0m [38;5;28mself[39m[38;5;241m.[39mignore_tax_template_validation [38;5;241m=[39m ignore_tax_template_validation
+[0;32m---> 59[0m [38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43mcalculate_discounted_totals[49m[43m([49m[43m)[49m
+[1;32m     61[0m [38;5;28;01mif[39;00m [38;5;129;01mnot[39;00m ignore_tax_template_validation [38;5;129;01mand[39;00m [38;5;28mself[39m[38;5;241m.[39mneed_recomputation:
+[1;32m     62[0m 	[38;5;28;01mreturn[39;00m [38;5;28mself[39m[38;5;241m.[39mcalculate(ignore_tax_template_validation[38;5;241m=[39m[38;5;28;01mTrue[39;00m)
+
+File [0;32m~/erp_manual/frappe-bench/apps/erpnext/erpnext/controllers/taxes_and_totals.py:74[0m, in [0;36mcalculate_taxes_and_totals.calculate_discounted_totals[0;34m(self)[0m
+[1;32m     72[0m [38;5;28;01mdef[39;00m[38;5;250m [39m[38;5;21mcalculate_discounted_totals[39m([38;5;28mself[39m):
+[1;32m     73[0m 	[38;5;28mself[39m[38;5;241m.[39mdiscount_amount_applied [38;5;241m=[39m [38;5;28;01mFalse[39;00m
+[0;32m---> 74[0m 	[38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43m_calculate[49m[43m([49m[43m)[49m
+[1;32m     76[0m 	[38;5;28;01mif[39;00m [38;5;28mself[39m[38;5;241m.[39mdoc[38;5;241m.[39mmeta[38;5;241m.[39mget_field([38;5;124m"[39m[38;5;124mdiscount_amount[39m[38;5;124m"[39m) [38;5;129;01mand[39;00m [38;5;129;01mnot[39;00m [38;5;28mself[39m[38;5;241m.[39mhas_mapped_discount:
+[1;32m     77[0m 		[38;5;28mself[39m[38;5;241m.[39mset_discount_amount()
+
+File [0;32m~/erp_manual/frappe-bench/apps/erpnext/erpnext/controllers/taxes_and_totals.py:89[0m, in [0;36mcalculate_taxes_and_totals._calculate[0;34m(self)[0m
+[1;32m     87[0m [38;5;28;01mdef[39;00m[38;5;250m [39m[38;5;21m_calculate[39m([38;5;28mself[39m):
+[1;32m     88[0m 	[38;5;28mself[39m[38;5;241m.[39mvalidate_conversion_rate()
+[0;32m---> 89[0m 	[38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43mcalculate_item_values[49m[43m([49m[43m)[49m
+[1;32m     90[0m 	[38;5;28mself[39m[38;5;241m.[39mvalidate_item_tax_template()
+[1;32m     91[0m 	[38;5;28mself[39m[38;5;241m.[39mupdate_item_tax_map()
+
+File [0;32m~/erp_manual/frappe-bench/apps/erpnext/erpnext/controllers/taxes_and_totals.py:271[0m, in [0;36mcalculate_taxes_and_totals.calculate_item_values[0;34m(self)[0m
+[1;32m    264[0m do_not_round_fields [38;5;241m=[39m [
+[1;32m    265[0m 	[38;5;124m"[39m[38;5;124mvaluation_rate[39m[38;5;124m"[39m,
+[1;32m    266[0m 	[38;5;124m"[39m[38;5;124mincoming_rate[39m[38;5;124m"[39m,
+[1;32m    267[0m 	[38;5;124m"[39m[38;5;124msales_incoming_rate[39m[38;5;124m"[39m,
+[1;32m    268[0m 	[38;5;124m"[39m[38;5;124mconversion_factor[39m[38;5;124m"[39m,
+[1;32m    269[0m ]
+[1;32m    270[0m [38;5;28;01mfor[39;00m item [38;5;129;01min[39;00m [38;5;28mself[39m[38;5;241m.[39mdoc[38;5;241m.[39mitems:
+[0;32m--> 271[0m 	[38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43mdoc[49m[38;5;241;43m.[39;49m[43mround_floats_in[49m[43m([49m[43mitem[49m[43m,[49m[43m [49m[43mdo_not_round_fields[49m[38;5;241;43m=[39;49m[43mdo_not_round_fields[49m[43m)[49m
+[1;32m    272[0m 	item[38;5;241m.[39m_mapped_discount_inclusive_amount [38;5;241m=[39m [38;5;241m0[39m
+[1;32m    273[0m 	[38;5;28mself[39m[38;5;241m.[39mcalculate_item_rate(item)
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:2005[0m, in [0;36mDocument.round_floats_in[0;34m(self, doc, fieldnames, do_not_round_fields)[0m
+[1;32m   1998[0m [38;5;28;01mif[39;00m do_not_round_fields [38;5;129;01mand[39;00m fieldname [38;5;129;01min[39;00m do_not_round_fields:
+[1;32m   1999[0m 	[38;5;28;01mcontinue[39;00m
+[1;32m   2001[0m doc[38;5;241m.[39mset(
+[1;32m   2002[0m 	fieldname,
+[1;32m   2003[0m 	flt(
+[1;32m   2004[0m 		doc[38;5;241m.[39mget(fieldname),
+[0;32m-> 2005[0m 		[38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43mprecision[49m[43m([49m[43mfieldname[49m[43m,[49m[43m [49m[43mdoc[49m[38;5;241;43m.[39;49m[43mget[49m[43m([49m[38;5;124;43m"[39;49m[38;5;124;43mparentfield[39;49m[38;5;124;43m"[39;49m[43m)[49m[43m)[49m,
+[1;32m   2006[0m 		rounding_method[38;5;241m=[39mrounding_method,
+[1;32m   2007[0m 	),
+[1;32m   2008[0m )
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:3445[0m, in [0;36mDocument.precision[0;34m(self, fieldname, parentfield)[0m
+[1;32m   3442[0m 	df [38;5;241m=[39m frappe[38;5;241m.[39mget_meta(doctype)[38;5;241m.[39mget_field(fieldname)
+[1;32m   3444[0m 	[38;5;28;01mif[39;00m df [38;5;129;01mand[39;00m df[38;5;241m.[39mfieldtype [38;5;129;01min[39;00m ([38;5;124m"[39m[38;5;124mCurrency[39m[38;5;124m"[39m, [38;5;124m"[39m[38;5;124mFloat[39m[38;5;124m"[39m, [38;5;124m"[39m[38;5;124mPercent[39m[38;5;124m"[39m):
+[0;32m-> 3445[0m 		[38;5;28mself[39m[38;5;241m.[39m_precision[cache_key][fieldname] [38;5;241m=[39m [43mget_field_precision[49m[43m([49m[43mdf[49m[43m,[49m[43m [49m[38;5;28;43mself[39;49m[43m)[49m
+[1;32m   3447[0m [38;5;28;01mreturn[39;00m [38;5;28mself[39m[38;5;241m.[39m_precision[cache_key][fieldname]
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/meta.py:949[0m, in [0;36mget_field_precision[0;34m(df, doc, currency)[0m
+[1;32m    947[0m 		precision [38;5;241m=[39m currency_precision
+[1;32m    948[0m 	[38;5;28;01melse[39;00m:
+[0;32m--> 949[0m 		precision [38;5;241m=[39m [43mget_precision_from_currency_format[49m[43m([49m[43mcurrency[49m[43m [49m[38;5;129;43;01mor[39;49;00m[43m [49m[43mget_field_currency[49m[43m([49m[43mdf[49m[43m,[49m[43m [49m[43mdoc[49m[43m)[49m[43m)[49m
+[1;32m    950[0m [38;5;28;01melse[39;00m:
+[1;32m    951[0m 	precision [38;5;241m=[39m cint(frappe[38;5;241m.[39mdb[38;5;241m.[39mget_default([38;5;124m"[39m[38;5;124mfloat_precision[39m[38;5;124m"[39m)) [38;5;129;01mor[39;00m [38;5;241m3[39m
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/meta.py:962[0m, in [0;36mget_precision_from_currency_format[0;34m(currency)[0m
+[1;32m    959[0m [38;5;28;01mfrom[39;00m[38;5;250m [39m[38;5;21;01mfrappe[39;00m[38;5;21;01m.[39;00m[38;5;21;01mutils[39;00m[38;5;21;01m.[39;00m[38;5;21;01mnumber_format[39;00m[38;5;250m [39m[38;5;28;01mimport[39;00m NumberFormat
+[1;32m    961[0m use_format_from_currency [38;5;241m=[39m frappe[38;5;241m.[39mget_system_settings([38;5;124m"[39m[38;5;124muse_number_format_from_currency[39m[38;5;124m"[39m)
+[0;32m--> 962[0m number_format [38;5;241m=[39m [43mget_number_format[49m[43m([49m[43m)[49m
+[1;32m    963[0m [38;5;28;01mif[39;00m use_format_from_currency:
+[1;32m    964[0m 	currency_format [38;5;241m=[39m frappe[38;5;241m.[39mdb[38;5;241m.[39mget_value([38;5;124m"[39m[38;5;124mCurrency[39m[38;5;124m"[39m, currency, [38;5;124m"[39m[38;5;124mnumber_format[39m[38;5;124m"[39m, cache[38;5;241m=[39m[38;5;28;01mTrue[39;00m)
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/locale.py:11[0m, in [0;36mget_number_format[0;34m(language)[0m
+[1;32m      5[0m [38;5;28;01mdef[39;00m[38;5;250m [39m[38;5;21mget_number_format[39m(language: [38;5;28mstr[39m [38;5;241m|[39m [38;5;28;01mNone[39;00m [38;5;241m=[39m [38;5;28;01mNone[39;00m) [38;5;241m-[39m[38;5;241m>[39m NumberFormat:
+[1;32m      6[0m [38;5;250m	[39m[38;5;124;03m"""Return the number format for the given language.[39;00m
+[1;32m      7[0m 
+[1;32m      8[0m [38;5;124;03m	:param language: The language code to get the value for. Defaults to the current user's language.[39;00m
+[1;32m      9[0m [38;5;124;03m	:return: The number format. Defaults to "#,###.##" if not found.[39;00m
+[1;32m     10[0m [38;5;124;03m	"""[39;00m
+[0;32m---> 11[0m 	number_format [38;5;241m=[39m [43mget_locale_value[49m[43m([49m[38;5;124;43m"[39;49m[38;5;124;43mnumber_format[39;49m[38;5;124;43m"[39;49m[43m,[49m[43m [49m[43mlanguage[49m[43m)[49m [38;5;129;01mor[39;00m [38;5;124m"[39m[38;5;124m#,###.##[39m[38;5;124m"[39m
+[1;32m     12[0m 	[38;5;28;01mreturn[39;00m NumberFormat[38;5;241m.[39mfrom_string(number_format)
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/locale.py:52[0m, in [0;36mget_locale_value[0;34m(key, language)[0m
+[1;32m     49[0m [38;5;28;01mif[39;00m lang:
+[1;32m     50[0m 	value [38;5;241m=[39m frappe[38;5;241m.[39mclient_cache[38;5;241m.[39mget_doc([38;5;124m"[39m[38;5;124mLanguage[39m[38;5;124m"[39m, lang)[38;5;241m.[39mget(key)
+[0;32m---> 52[0m [38;5;28;01mreturn[39;00m [43mvalue[49m [38;5;129;01mor[39;00m frappe[38;5;241m.[39mdb[38;5;241m.[39mget_default(key)
+
+[0;31mUnboundLocalError[0m: cannot access local variable 'value' where it is not associated with a value
+
+In [2]: Do you really want to exit ([y]/n)? 
+

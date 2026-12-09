@@ -1,0 +1,149 @@
+Apps in this namespace:
+frappe, erpnext, healthcare
+
+In [1]: 
+=====================================================================================
+1. COMPANY AND ROOT VALIDATION
+=====================================================================================
+{"default_income_account": "4110 - Sales - DECOD", "default_receivable_account": "1310 - Debtors - DECOD", "cost_center": "Main - DECOD", "default_warehouse": "Stores - DECOD"}
+ROOT GROUP VALID: All Item Groups
+
+=====================================================================================
+2. PROPOSED ITEM GROUPS
+=====================================================================================
+{"action": "WOULD CREATE", "name": "Medical Services", "parent": "All Item Groups", "is_group": 1, "parent_available": true}
+{"action": "WOULD CREATE", "name": "Clinic Services", "parent": "Medical Services", "is_group": 1, "parent_available": true}
+{"action": "WOULD CREATE", "name": "Emergency Services", "parent": "Medical Services", "is_group": 1, "parent_available": true}
+{"action": "WOULD CREATE", "name": "Surgical Services", "parent": "Medical Services", "is_group": 1, "parent_available": true}
+{"action": "WOULD CREATE", "name": "Inpatient Services", "parent": "Medical Services", "is_group": 1, "parent_available": true}
+{"action": "WOULD CREATE", "name": "Pharmacy Services", "parent": "All Item Groups", "is_group": 1, "parent_available": true}
+
+=====================================================================================
+3. UOM VALIDATION
+=====================================================================================
+
+=====================================================================================
+4. ACCOUNTS AND COST CENTERS
+=====================================================================================
+
+ITEM: SVC-ORTHO-CONSULT
+INCOME ACCOUNT: {'name': '4130 - Orthopedic Consultation Revenue - DECOD', 'is_group': 0, 'account_type': 'Income Account'}
+SELLING COST CENTER: {'name': 'Clinics - DECOD', 'is_group': 0}
+
+ITEM: SVC-EMERGENCY
+INCOME ACCOUNT: {'name': '4140 - Emergency Services Revenue - DECOD', 'is_group': 0, 'account_type': 'Income Account'}
+SELLING COST CENTER: {'name': 'Emergency - DECOD', 'is_group': 0}
+
+ITEM: SVC-SURGERY
+INCOME ACCOUNT: {'name': '4150 - Surgical Services Revenue - DECOD', 'is_group': 0, 'account_type': 'Income Account'}
+SELLING COST CENTER: {'name': 'Operations and Anesthesia - DECOD', 'is_group': 0}
+
+ITEM: SVC-INPATIENT-DAY
+INCOME ACCOUNT: {'name': '4160 - Inpatient and Ward Services Revenue - DECOD', 'is_group': 0, 'account_type': 'Income Account'}
+SELLING COST CENTER: {'name': 'Inpatient and Ward - DECOD', 'is_group': 0}
+
+=====================================================================================
+5. ITEM DUPLICATE CHECK
+=====================================================================================
+{"item_code": "SVC-ORTHO-CONSULT", "item_name": "Orthopedic Consultation", "code_exists": false, "name_exists": false}
+{"item_code": "SVC-EMERGENCY", "item_name": "Emergency Medical Service", "code_exists": false, "name_exists": false}
+{"item_code": "SVC-SURGERY", "item_name": "Surgical Procedure Service", "code_exists": false, "name_exists": false}
+{"item_code": "SVC-INPATIENT-DAY", "item_name": "Inpatient Stay Per Day", "code_exists": false, "name_exists": false}
+
+=====================================================================================
+6. PROPOSED SERVICE ITEMS
+=====================================================================================
+{
+  "item_code": "SVC-ORTHO-CONSULT",
+  "item_name": "Orthopedic Consultation",
+  "item_group": "Clinic Services",
+  "income_account": "4130 - Orthopedic Consultation Revenue - DECOD",
+  "selling_cost_center": "Clinics - DECOD",
+  "description": "Orthopedic outpatient consultation",
+  "company": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary",
+  "stock_uom": "Nos",
+  "is_stock_item": 0,
+  "is_sales_item": 1,
+  "is_purchase_item": 0,
+  "item_default": {
+    "company": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary",
+    "income_account": "4130 - Orthopedic Consultation Revenue - DECOD",
+    "selling_cost_center": "Clinics - DECOD"
+  },
+  "default_warehouse": null
+}
+{
+  "item_code": "SVC-EMERGENCY",
+  "item_name": "Emergency Medical Service",
+  "item_group": "Emergency Services",
+  "income_account": "4140 - Emergency Services Revenue - DECOD",
+  "selling_cost_center": "Emergency - DECOD",
+  "description": "Emergency medical examination and service",
+  "company": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary",
+  "stock_uom": "Nos",
+  "is_stock_item": 0,
+  "is_sales_item": 1,
+  "is_purchase_item": 0,
+  "item_default": {
+    "company": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary",
+    "income_account": "4140 - Emergency Services Revenue - DECOD",
+    "selling_cost_center": "Emergency - DECOD"
+  },
+  "default_warehouse": null
+}
+{
+  "item_code": "SVC-SURGERY",
+  "item_name": "Surgical Procedure Service",
+  "item_group": "Surgical Services",
+  "income_account": "4150 - Surgical Services Revenue - DECOD",
+  "selling_cost_center": "Operations and Anesthesia - DECOD",
+  "description": "Surgical procedure service; visiting surgeon fees handled separately",
+  "company": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary",
+  "stock_uom": "Nos",
+  "is_stock_item": 0,
+  "is_sales_item": 1,
+  "is_purchase_item": 0,
+  "item_default": {
+    "company": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary",
+    "income_account": "4150 - Surgical Services Revenue - DECOD",
+    "selling_cost_center": "Operations and Anesthesia - DECOD"
+  },
+  "default_warehouse": null
+}
+{
+  "item_code": "SVC-INPATIENT-DAY",
+  "item_name": "Inpatient Stay Per Day",
+  "item_group": "Inpatient Services",
+  "income_account": "4160 - Inpatient and Ward Services Revenue - DECOD",
+  "selling_cost_center": "Inpatient and Ward - DECOD",
+  "description": "Inpatient accommodation and ward charge per day",
+  "company": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary",
+  "stock_uom": "Nos",
+  "is_stock_item": 0,
+  "is_sales_item": 1,
+  "is_purchase_item": 0,
+  "item_default": {
+    "company": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary",
+    "income_account": "4160 - Inpatient and Ward Services Revenue - DECOD",
+    "selling_cost_center": "Inpatient and Ward - DECOD"
+  },
+  "default_warehouse": null
+}
+
+=====================================================================================
+7. FINAL VALIDATION
+=====================================================================================
+PROPOSED GROUPS: 6
+PROPOSED SERVICE ITEMS: 4
+ERROR COUNT: 1
+WARNING COUNT: 0
+
+ERRORS:
+- Required UOM does not exist: Nos
+
+RESULT: REVIEW REQUIRED - DO NOT APPLY
+
+========== READ ONLY: NO DATABASE CHANGES ==========
+
+In [2]: Do you really want to exit ([y]/n)? 
+

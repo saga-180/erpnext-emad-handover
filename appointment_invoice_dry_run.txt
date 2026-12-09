@@ -1,0 +1,1471 @@
+Apps in this namespace:
+frappe, erpnext, healthcare
+
+In [1]: 
+==========================================================================================
+1. CURRENT DOCTOR AND HEALTHCARE SETTINGS
+==========================================================================================
+DOCTOR: HLC-PRAC-2026-00001
+NAME: Emad Al-Shaibi
+TYPE: Internal
+DEPARTMENT: Orthopaedics
+ACCOUNTS: []
+
+ income_account
+{'name': 'vgu4s728ta', 'owner': 'Administrator', 'creation': datetime.datetime(2026, 12, 9, 13, 39, 2, 87978), 'modified': datetime.datetime(2026, 12, 9, 13, 39, 2, 87978), 'modified_by': 'Administrator', 'docstatus': 0, 'idx': 1, 'company': 'Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary', 'account': '4110 - Sales - DECOD', 'advance_account': None, 'parent': 'Healthcare Settings', 'parentfield': 'income_account', 'parenttype': 'Healthcare Settings', 'doctype': 'Party Account'}
+
+ receivable_account
+{'name': 'vgu481eihj', 'owner': 'Administrator', 'creation': datetime.datetime(2026, 12, 9, 13, 39, 2, 88842), 'modified': datetime.datetime(2026, 12, 9, 13, 39, 2, 88842), 'modified_by': 'Administrator', 'docstatus': 0, 'idx': 1, 'company': 'Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary', 'account': '1310 - Debtors - DECOD', 'advance_account': None, 'parent': 'Healthcare Settings', 'parentfield': 'receivable_account', 'parenttype': 'Healthcare Settings', 'doctype': 'Party Account'}
+
+==========================================================================================
+2. SERVICE ITEM AND ITEM DEFAULTS
+==========================================================================================
+ITEM: SVC-ORTHO-CONSULT
+ITEM NAME: Orthopedic Consultation
+STOCK ITEM: 0
+SALES ITEM: 1
+UOM: Nos
+
+ITEM DEFAULTS:
+{"name": "hs09eu7l2p", "owner": "Administrator", "creation": "2026-12-09 13:15:42.435656", "modified": "2026-12-09 13:15:42.435656", "modified_by": "Administrator", "docstatus": 0, "idx": 1, "company": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary", "default_warehouse": null, "default_price_list": null, "default_discount_account": null, "default_inventory_account": null, "inventory_account_currency": null, "buying_cost_center": null, "default_supplier": null, "expense_account": null, "default_provisional_account": null, "purchase_expense_account": null, "purchase_expense_contra_account": null, "expenses_added_to_stock_account": null, "expenses_added_to_stock_contra_account": null, "selling_cost_center": "Clinics - DECOD", "income_account": "4130 - Orthopedic Consultation Revenue - DECOD", "default_cogs_account": null, "deferred_expense_account": null, "deferred_revenue_account": null, "parent": "SVC-ORTHO-CONSULT", "parentfield": "item_defaults", "parenttype": "Item", "doctype": "Item Default"}
+
+==========================================================================================
+3. PATIENT APPOINTMENT METADATA
+==========================================================================================
+{"fieldname": "status", "fieldtype": "Select", "options": "\nScheduled\nOpen\nConfirmed\nChecked In\nChecked Out\nClosed\nCancelled\nNo Show", "reqd": 0}
+{"fieldname": "appointment_type", "fieldtype": "Link", "options": "Appointment Type", "reqd": 1}
+{"fieldname": "appointment_for", "fieldtype": "Select", "options": "\nPractitioner\nDepartment\nService Unit", "reqd": 1}
+{"fieldname": "company", "fieldtype": "Link", "options": "Company", "reqd": 1}
+{"fieldname": "practitioner", "fieldtype": "Link", "options": "Healthcare Practitioner", "reqd": 0}
+{"fieldname": "practitioner_name", "fieldtype": "Data", "options": null, "reqd": 0}
+{"fieldname": "service_unit", "fieldtype": "Link", "options": "Healthcare Service Unit", "reqd": 0}
+{"fieldname": "appointment_date", "fieldtype": "Date", "options": null, "reqd": 1}
+{"fieldname": "section_patient_details", "fieldtype": "Section Break", "options": null, "reqd": 0}
+{"fieldname": "patient", "fieldtype": "Link", "options": "Patient", "reqd": 1}
+{"fieldname": "patient_name", "fieldtype": "Data", "options": null, "reqd": 0}
+{"fieldname": "inpatient_record", "fieldtype": "Link", "options": "Inpatient Record", "reqd": 0}
+{"fieldname": "patient_sex", "fieldtype": "Link", "options": "Gender", "reqd": 0}
+{"fieldname": "patient_age", "fieldtype": "Data", "options": null, "reqd": 0}
+{"fieldname": "coverage_status", "fieldtype": "Data", "options": null, "reqd": 0}
+{"fieldname": "referring_practitioner", "fieldtype": "Link", "options": "Healthcare Practitioner", "reqd": 0}
+{"fieldname": "service_request", "fieldtype": "Link", "options": "Service Request", "reqd": 0}
+{"fieldname": "appointment_time", "fieldtype": "Time", "options": null, "reqd": 0}
+{"fieldname": "appointment_datetime", "fieldtype": "Datetime", "options": null, "reqd": 0}
+{"fieldname": "appointment_end_datetime", "fieldtype": "Datetime", "options": null, "reqd": 0}
+{"fieldname": "billing_item", "fieldtype": "Link", "options": "Item", "reqd": 0}
+{"fieldname": "invoiced", "fieldtype": "Check", "options": null, "reqd": 0}
+{"fieldname": "ref_sales_invoice", "fieldtype": "Link", "options": "Sales Invoice", "reqd": 0}
+{"fieldname": "appointment_based_on_check_in", "fieldtype": "Check", "options": null, "reqd": 0}
+{"fieldname": "appointment_notes_section", "fieldtype": "Section Break", "options": null, "reqd": 0}
+
+==========================================================================================
+4. HEALTHCARE SOURCE CODE: INVOICE AND ACCOUNT CALL SITES
+==========================================================================================
+
+--- FILE: setup.py ---
+  35: 		"Nursing User",
+  36: 		"Physician",
+  37: 		"Patient",
+  38: 	],
+  39: 	"custom_fields": {
+  40: 		"Sales Invoice": [
+  41: 			{
+  42: 				"fieldname": "patient",
+  43: 				"label": "Patient",
+  44: 				"fieldtype": "Link",
+  45: 				"options": "Patient",
+  46: 				"insert_after": "naming_series",
+  82: 				"insert_after": "total_insurance_coverage_amount",
+  83: 				"read_only": True,
+  84: 				"no_copy": True,
+  85: 			},
+  86: 		],
+  87: 		"Sales Invoice Item": [
+  88: 			{
+  89: 				"fieldname": "reference_dt",
+  90: 				"label": "Reference DocType",
+  91: 				"fieldtype": "Link",
+  92: 				"options": "DocType",
+  93: 				"insert_after": "edit_references",
+
+--- FILE: hooks.py ---
+  38: 
+  39: # include js in page
+  40: # page_js = {"page" : "public/js/file.js"}
+  41: 
+  42: # include js in doctype views
+  43: doctype_js = {"Sales Invoice": "public/js/sales_invoice.js"}
+  44: # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+  45: # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
+  46: # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
+  47: 
+  48: # Home Pages
+  49: # ----------
+ 107: # DocType Class
+ 108: # ---------------
+ 109: # Override standard doctype classes
+ 110: 
+ 111: extend_doctype_class = {
+ 112: 	"Sales Invoice": "healthcare.healthcare.custom_doctype.sales_invoice.SalesInvoiceMixin",
+ 113: }
+ 114: 
+ 115: # Document Events
+ 116: # ---------------
+ 117: # Hook on document methods and events
+ 118: 
+ 120: 	"*": {
+ 121: 		"on_submit": "healthcare.healthcare.doctype.patient_history_settings.patient_history_settings.create_medical_record",
+ 122: 		"on_cancel": "healthcare.healthcare.doctype.patient_history_settings.patient_history_settings.delete_medical_record",
+ 123: 		"on_update_after_submit": "healthcare.healthcare.doctype.patient_history_settings.patient_history_settings.update_medical_record",
+ 124: 	},
+ 125: 	"Sales Invoice": {
+ 126: 		"on_submit": "healthcare.healthcare.utils.manage_invoice_submit_cancel",
+ 127: 		"on_cancel": "healthcare.healthcare.utils.manage_invoice_submit_cancel",
+ 128: 		"validate": "healthcare.healthcare.utils.manage_invoice_validate",
+ 129: 	},
+ 130: 	"Company": {
+ 131: 		"after_insert": "healthcare.healthcare.utils.create_healthcare_service_unit_tree_root",
+
+--- FILE: healthcare/utils.py ---
+  19: 	manage_fee_validity,
+  20: 	query_fee_validity,
+  21: 	set_sales_invoice_reference,
+  22: )
+  23: from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import (
+  24: 	get_income_account,
+  25: )
+  26: from healthcare.healthcare.doctype.lab_test.lab_test import create_multiple
+  27: from healthcare.healthcare.doctype.observation.observation import new_observation
+  28: from healthcare.healthcare.doctype.observation_template.observation_template import (
+  29: 	get_observation_template_details,
+  30: )
+  33: @frappe.whitelist()
+  34: def get_healthcare_services_to_invoice(
+  35: 	patient: str, customer: str, company: str, link_customer: bool | int | float | str = False
+  36: ) -> list[dict]:
+  37: 	link_customer = bool(cint(link_customer))
+  38: 	frappe.has_permission("Sales Invoice", "create", throw=True)
+  39: 	frappe.has_permission("Patient", "read", patient, throw=True)
+  40: 	if link_customer:
+  41: 		frappe.has_permission("Patient", "write", patient, throw=True)
+  42: 	patient = frappe.get_doc("Patient", patient)
+  43: 	items_to_invoice = []
+  44: 	if patient:
+ 109: 			if is_free_follow_up_enabled(appointment.practitioner):
+ 110: 				if query_fee_validity(appointment.name, appointment.appointment_date, ignore_status=True):
+ 111: 					continue  # Skip invoicing, fee validity exists
+ 112: 
+ 113: 			practitioner_charge = 0
+ 114: 			income_account = None
+ 115: 			service_item = None
+ 116: 			if appointment.practitioner:
+ 117: 				details = get_appointment_billing_item_and_rate(appointment)
+ 118: 				service_item = details.get("service_item")
+ 119: 				practitioner_charge = details.get("practitioner_charge")
+ 120: 				income_account = get_income_account(appointment.practitioner, appointment.company)
+ 148: 			):
+ 149: 				appointments_to_invoice.append(
+ 150: 					{
+ 151: 						"reference_type": "Patient Appointment",
+ 152: 						"reference_name": appointment.name,
+ 153: 						"income_account": income_account,  # TODO: can be None?
+ 154: 						"insurance_coverage": appointment.insurance_coverage,
+ 155: 						"patient_insurance_policy": coverage_details.policy_number,
+ 156: 						"insurance_payor": coverage_details.insurance_payor,
+ 157: 						"service": coverage_details.item_code,
+ 158: 						"rate": coverage_details.price_list_rate,
+ 159: 						"coverage_percentage": coverage_details.coverage,
+ 174: 					{
+ 175: 						"reference_type": "Patient Appointment",
+ 176: 						"reference_name": appointment.name,
+ 177: 						"service": service_item,
+ 178: 						"rate": practitioner_charge,
+ 179: 						"income_account": income_account,  # TODO: can be None?
+ 180: 					}
+ 181: 				)
+ 182: 				# no insurance
+ 183: 
+ 184: 	return appointments_to_invoice
+ 185: 
+ 205: 						reference_dt="Patient Encounter",
+ 206: 					):
+ 207: 						continue  # Skip invoicing, fee validity exists
+ 208: 
+ 209: 				practitioner_charge = 0
+ 210: 				income_account = None
+ 211: 				service_item = None
+ 212: 				if encounter.practitioner:  # TODO:???
+ 213: 					if encounter.inpatient_record and frappe.db.get_single_value(
+ 214: 						"Healthcare Settings",
+ 215: 						"do_not_bill_inpatient_encounters",  # TODO: move this check before the loop?
+ 216: 					):
+ 246: 				):
+ 247: 					encounters_to_invoice.append(
+ 248: 						{
+ 249: 							"reference_type": "Patient Encounter",
+ 250: 							"reference_name": encounter.name,
+ 251: 							"income_account": income_account,
+ 252: 							"insurance_coverage": encounter.insurance_coverage,
+ 253: 							"patient_insurance_policy": coverage_details.policy_number,
+ 254: 							"insurance_payor": coverage_details.insurance_payor,
+ 255: 							"service": coverage_details.item_code,
+ 256: 							"rate": coverage_details.price_list_rate,
+ 257: 							"coverage_percentage": coverage_details.coverage,
+ 273: 						{
+ 274: 							"reference_type": "Patient Encounter",
+ 275: 							"reference_name": encounter.name,
+ 276: 							"service": service_item,
+ 277: 							"rate": practitioner_charge,
+ 278: 							"income_account": income_account,
+ 279: 						}
+ 280: 					)
+ 281: 
+ 282: 	return encounters_to_invoice
+ 283: 
+ 284: 
+ 294: 			"docstatus": 1,
+ 295: 			"service_request": "",
+ 296: 		},
+ 297: 	)
+ 298: 
+ 299: 	# TODO: income_account?
+ 300: 	for lab_test in lab_tests:
+ 301: 		item, is_billable = frappe.get_cached_value(
+ 302: 			"Lab Test Template", lab_test.template, ["item", "is_billable"]
+ 303: 		)
+ 304: 		if is_billable:
+ 305: 			coverage_details = None
+ 657: 
+ 658: 	return services_to_invoice
+ 659: 
+ 660: 
+ 661: def get_emergency_occupancy_qty(occupancy, unit_type):
+ 662: 	# Reuse the single source of truth so the Sales Invoice pull path bills the same
+ 663: 	# quantity as the Emergency Record push path (create_sales_invoice / coverage).
+ 664: 	from healthcare.healthcare.doctype.emergency_record.emergency_record import occupancy_qty
+ 665: 
+ 666: 	check_out = occupancy.check_out or frappe.utils.now_datetime()
+ 667: 	hours = flt(time_diff_in_hours(check_out, occupancy.check_in))
+ 668: 	return occupancy_qty(hours, unit_type.no_of_hours, unit_type.minimum_billable_qty)
+ 834: 		)
+ 835: 		# price_list, price_list_currency = frappe.db.get_values(
+ 836: 		# 	"Price List", {"selling": 1}, ["name", "currency"]
+ 837: 		# )[0]
+ 838: 		# args = {
+ 839: 		# 	"doctype": "Sales Invoice",
+ 840: 		# 	"item_code": item,
+ 841: 		# 	"company": service_request.get("company"),
+ 842: 		# 	"customer": frappe.db.get_value("Patient", service_request.get("patient"), "customer"),
+ 843: 		# 	"plc_conversion_rate": 1.0,
+ 844: 		# 	"conversion_rate": 1.0,
+ 845: 		# }
+1045: 			if item.get("reference_dt") and item.get("reference_dn"):
+1046: 				# TODO check
+1047: 				# if frappe.get_meta(item.reference_dt).has_field("invoiced"):
+1048: 				set_invoiced(item, method, doc.name)
+1049: 
+1050: 				# update Fee validity with Sales Invoice Reference if exists
+1051: 				if item.reference_dt == "Patient Appointment":
+1052: 					manage_fee_validity(frappe.get_doc("Patient Appointment", item.reference_dn))
+1053: 				elif item.reference_dt == "Patient Encounter":
+1054: 					# an encounter manages its fee validity on submit, and only then, so the
+1055: 					# invoice is only stamped on a validity that already exists
+1056: 					set_sales_invoice_reference(
+1079: 		):
+1080: 			create_sample_collection_and_observation(doc)
+1081: 
+1082: 	if method == "on_submit":
+1083: 		if frappe.db.get_single_value("Healthcare Settings", "create_lab_test_on_si_submit"):
+1084: 			create_multiple("Sales Invoice", doc.name)
+1085: 
+1086: 		# handle insurance
+1087: 		post_transfer_journal_entry_and_update_coverage(doc)
+1088: 		doc.reload()
+1089: 
+1090: 	elif method == "on_cancel":
+1161: 			{
+1162: 				"account": sales_invoice.debit_to,
+1163: 				"credit_in_account_currency": item.insurance_coverage_amount,
+1164: 				"party_type": "Customer",
+1165: 				"party": sales_invoice.customer,
+1166: 				"reference_type": "Sales Invoice",
+1167: 				"reference_name": sales_invoice.name,
+1168: 				"reference_detail_no": item.name,
+1169: 				"cost_center": item.cost_center,
+1170: 			}
+1171: 		)
+1172: 
+1255: 		is_invoiced = True if billing_status == "Invoiced" else False
+1256: 
+1257: 	elif item.reference_dt == "Patient":
+1258: 		if frappe.db.get_single_value("Healthcare Settings", "collect_registration_fee"):
+1259: 			is_invoiced = frappe.db.exists(
+1260: 				"Sales Invoice Item",
+1261: 				{
+1262: 					"name": ["!=", item.name],
+1263: 					"reference_dn": item.reference_dn,
+1264: 					"item_name": "Registration Fee",
+1265: 					"docstatus": 1,
+1266: 				},
+1644: 		service_unit_doc.flags.on_trash_company = True
+1645: 		service_unit_doc.delete()
+1646: 
+1647: 
+1648: def create_sample_collection_and_observation(doc):
+1649: 	meta = frappe.get_meta("Sales Invoice Item", cached=True)
+1650: 	diag_report_required = False
+1651: 	data = []
+1652: 	for item in doc.items:
+1653: 		# to set patient in item table if not set
+1654: 		if meta.has_field("patient") and not item.patient:
+1655: 			item.patient = doc.patient
+
+--- FILE: healthcare/healthcare.py ---
+  22: 		"Nursing User",
+  23: 		"Physician",
+  24: 		"Patient",
+  25: 	],
+  26: 	"custom_fields": {
+  27: 		"Sales Invoice": [
+  28: 			{
+  29: 				"fieldname": "patient",
+  30: 				"label": "Patient",
+  31: 				"fieldtype": "Link",
+  32: 				"options": "Patient",
+  33: 				"insert_after": "naming_series",
+  62: 				"insert_after": "total_insurance_coverage_amount",
+  63: 				"read_only": True,
+  64: 				"no_copy": True,
+  65: 			},
+  66: 		],
+  67: 		"Sales Invoice Item": [
+  68: 			{
+  69: 				"fieldname": "reference_dt",
+  70: 				"label": "Reference DocType",
+  71: 				"fieldtype": "Link",
+  72: 				"options": "DocType",
+  73: 				"insert_after": "edit_references",
+
+--- FILE: tests/test_whitelist_permissions.py ---
+ 428: 
+ 429: 		self.assertRaises(frappe.PermissionError, create_medication_request, self.encounter)
+ 430: 
+ 431: 
+ 432: class TestBillableServices(WhitelistPermissionTestCase):
+ 433: 	"""The Sales Invoice "Get Items From > Healthcare Services" endpoint."""
+ 434: 
+ 435: 	def setUp(self):
+ 436: 		super().setUp()
+ 437: 		self.company = frappe.get_all("Company", pluck="name", limit=1)[0]
+ 438: 		self.customer = frappe.get_all("Customer", pluck="name", limit=1)[0]
+ 439: 
+
+--- FILE: tests/test_approval_consumables.py ---
+ 153: 
+ 154: 		self.assertEqual(get_service_unit_type(template.name, request), "_Test Consumables Ultrasound")
+ 155: 
+ 156: 
+ 157: def make_report(patient):
+ 158: 	"""A report on an invoice that only names it; the Sales Invoice itself is not needed."""
+ 159: 	report = frappe.get_doc(
+ 160: 		{
+ 161: 			"doctype": "Diagnostic Report",
+ 162: 			"patient": patient,
+ 163: 			"company": "_Test Company",
+ 164: 			"ref_doctype": "Sales Invoice",
+
+--- FILE: patches/v16_0/add_patient_role_permissions.py ---
+   2: 
+   3: 
+   4: def execute():
+   5: 	custom_permissions = [
+   6: 		{
+   7: 			"parent": "Sales Invoice",
+   8: 			"role": "Patient",
+   9: 			"print": 1,
+  10: 			"read": 0,
+  11: 			"export": 0,
+  12: 		},
+  13: 		{
+
+--- FILE: patches/v15_0/create_custom_fields_in_sales_invoice_item.py ---
+   1: from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+   2: 
+   3: 
+   4: def execute():
+   5: 	custom_field = {
+   6: 		"Sales Invoice Item": [
+   7: 			{
+   8: 				"fieldname": "practitioner",
+   9: 				"label": "Practitioner",
+  10: 				"fieldtype": "Link",
+  11: 				"options": "Healthcare Practitioner",
+  12: 				"insert_after": "reference_dn",
+  27: 				"options": "Healthcare Service Unit",
+  28: 				"insert_after": "medical_department",
+  29: 				"read_only": True,
+  30: 			},
+  31: 		],
+  32: 		"Sales Invoice": [
+  33: 			{
+  34: 				"fieldname": "service_unit",
+  35: 				"label": "Service Unit",
+  36: 				"fieldtype": "Link",
+  37: 				"options": "Healthcare Service Unit",
+  38: 				"insert_after": "customer_name",
+
+--- FILE: patches/v15_0/add_custom_fields_if_not_exists.py ---
+   3: from healthcare.regional.india.abdm.setup import setup as abdm_setup
+   4: 
+   5: 
+   6: def execute():
+   7: 	custom_field = {
+   8: 		"Sales Invoice": [
+   9: 			{
+  10: 				"fieldname": "patient",
+  11: 				"label": "Patient",
+  12: 				"fieldtype": "Link",
+  13: 				"options": "Patient",
+  14: 				"insert_after": "naming_series",
+  34: 				"fieldtype": "Link",
+  35: 				"options": "Healthcare Service Unit",
+  36: 				"insert_after": "customer_name",
+  37: 			},
+  38: 		],
+  39: 		"Sales Invoice Item": [
+  40: 			{
+  41: 				"fieldname": "reference_dt",
+  42: 				"label": "Reference DocType",
+  43: 				"fieldtype": "Link",
+  44: 				"options": "DocType",
+  45: 				"insert_after": "edit_references",
+
+--- FILE: healthcare/api/patient_portal.py ---
+ 220: 	}
+ 221: 
+ 222: 
+ 223: @frappe.whitelist()
+ 224: def get_print_format(doctype: str, name: str):
+ 225: 	allowed_doctypes = ["Sales Invoice", "Patient Encounter", "Diagnostic Report"]
+ 226: 	if doctype not in allowed_doctypes:
+ 227: 		frappe.throw(_("Not allowed to print this document."), frappe.PermissionError)
+ 228: 
+ 229: 	meta = frappe.get_meta(doctype)
+ 230: 
+ 231: 	print_format = (
+ 307: 		if row.billing_status in ["Invoiced", "Partly Invoiced", "Paid", "Partly Paid"]:
+ 308: 			if from_invoice:
+ 309: 				invoice = row.order_name
+ 310: 			else:
+ 311: 				invoice = frappe.db.get_value(
+ 312: 					"Sales Invoice Item", {"reference_dn": row.service_request, "docstatus": 1}, "parent"
+ 313: 				)
+ 314: 
+ 315: 		if invoice and invoice not in orders_map[key]["invoice"]:
+ 316: 			orders_map[key]["invoice"].append(invoice)
+ 317: 
+ 318: 		orders_map[key]["tests"].append(build_template_dict(row))
+ 510: 	return rows.run(as_dict=True)
+ 511: 
+ 512: 
+ 513: def get_data_from_invoices(patients):
+ 514: 	diagnostic_report = frappe.qb.DocType("Diagnostic Report")
+ 515: 	si_item = frappe.qb.DocType("Sales Invoice Item")
+ 516: 	si = frappe.qb.DocType("Sales Invoice")
+ 517: 	observation = frappe.qb.DocType("Observation")
+ 518: 	observation_template = frappe.qb.DocType("Observation Template")
+ 519: 	sample_collection = frappe.qb.DocType("Sample Collection")
+ 520: 	sample_collection_item = frappe.qb.DocType("Observation Sample Collection")
+ 521: 	patient = frappe.qb.DocType("Patient")
+
+--- FILE: healthcare/custom_doctype/test_sales_invoice.py ---
+   3: from healthcare.tests.utils import HealthcareTestSuite
+   4: 
+   5: 
+   6: class TestSalesInvoice(HealthcareTestSuite):
+   7: 	def test_set_healthcare_services_should_preserve_state(self):
+   8: 		self.load_test_records("Sales Invoice")
+   9: 		invoice = frappe.copy_doc(self.globalTestRecords["Sales Invoice"][0])
+  10: 
+  11: 		count = len(invoice.items)
+  12: 		item = invoice.items[0]
+  13: 		checked_values = [
+  14: 			{
+  15: 				"dt": "Item",
+  16: 				"dn": item.item_name,
+  17: 				"item": item.item_code,
+  18: 				"qty": False,
+  19: 				"rate": False,
+  20: 				"income_account": False,
+  21: 				"description": False,
+  22: 			}
+  23: 		]
+  24: 
+  25: 		invoice.set_healthcare_services(checked_values)
+  26: 		self.assertEqual(count + 1, len(invoice.items))
+
+--- FILE: healthcare/custom_doctype/sales_invoice.py ---
+  19: 			)[0]
+  20: 			stock_uom = frappe.db.get_value("Item", checked_item.get("item"), "stock_uom")
+  21: 			requested_qty = flt(checked_item.get("qty")) or 1
+  22: 			ctx: ItemDetailsCtx = ItemDetailsCtx(
+  23: 				{
+  24: 					"doctype": "Sales Invoice",
+  25: 					"item_code": checked_item.get("item"),
+  26: 					"company": self.company,
+  27: 					"customer": frappe.db.get_value("Patient", self.patient, "customer"),
+  28: 					"selling_price_list": self.selling_price_list or price_list,
+  29: 					"price_list_currency": self.currency or price_list_currency,
+  30: 					"currency": self.currency or price_list_currency,
+  44: 			if checked_item.get("rate"):
+  45: 				item_line.rate = checked_item.get("rate")
+  46: 			else:
+  47: 				item_line.rate = item_details.price_list_rate
+  48: 
+  49: 			if checked_item.get("income_account"):
+  50: 				item_line.income_account = checked_item.get("income_account")
+  51: 
+  52: 			if checked_item.get("dt"):
+  53: 				item_line.reference_dt = checked_item.get("dt")
+  54: 
+  55: 			if checked_item.get("dn"):
+
+--- FILE: healthcare/doctype/healthcare_payment_record/healthcare_payment_record.py ---
+  36: 			self.process_sales_invoice()
+  37: 
+  38: 	def process_sales_invoice(self):
+  39: 		appointment_doc = frappe.get_doc("Patient Appointment", self.payment_for_document)
+  40: 
+  41: 		sales_invoice = frappe.new_doc("Sales Invoice")
+  42: 		sales_invoice.patient = appointment_doc.patient
+  43: 		sales_invoice.customer = frappe.get_value("Patient", appointment_doc.patient, "customer")
+  44: 		sales_invoice.appointment = appointment_doc.name
+  45: 		sales_invoice.due_date = getdate()
+  46: 		sales_invoice.company = appointment_doc.company
+  47: 		sales_invoice.debit_to = get_receivable_account(appointment_doc.company)
+
+--- FILE: healthcare/doctype/therapy_session/therapy_session.py ---
+   9: from frappe.model.document import Document
+  10: from frappe.model.mapper import get_mapped_doc
+  11: from frappe.utils import flt, get_link_to_form, get_time, getdate
+  12: 
+  13: from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import (
+  14: 	get_income_account,
+  15: 	get_receivable_account,
+  16: )
+  17: from healthcare.healthcare.doctype.nursing_task.nursing_task import NursingTask
+  18: from healthcare.healthcare.doctype.service_request.service_request import (
+  19: 	update_service_request_status,
+  20: )
+ 196: @frappe.whitelist()
+ 197: def invoice_therapy_session(source_name, target_doc=None):
+ 198: 	def set_missing_values(source, target):
+ 199: 		target.customer = frappe.db.get_value("Patient", source.patient, "customer")
+ 200: 		target.due_date = getdate()
+ 201: 		target.debit_to = get_receivable_account(source.company)
+ 202: 		item = target.append("items", {})
+ 203: 		item = get_therapy_item(source, item)
+ 204: 		target.set_missing_values(for_validate=True)
+ 205: 
+ 206: 	doc = get_mapped_doc(
+ 207: 		"Therapy Session",
+ 225: 
+ 226: 
+ 227: def get_therapy_item(therapy, item):
+ 228: 	item.item_code = frappe.db.get_value("Therapy Type", therapy.therapy_type, "item")
+ 229: 	item.description = _("Therapy Session Charges: {0}").format(therapy.practitioner)
+ 230: 	item.income_account = get_income_account(therapy.practitioner, therapy.company)
+ 231: 	item.cost_center = frappe.get_cached_value("Company", therapy.company, "cost_center")
+ 232: 	item.rate = therapy.rate
+ 233: 	item.amount = therapy.rate
+ 234: 	item.qty = 1
+ 235: 	item.reference_dt = "Therapy Session"
+ 236: 	item.reference_dn = therapy.name
+
+--- FILE: healthcare/doctype/patient/patient.py ---
+  16: from erpnext import get_default_currency
+  17: from erpnext.accounts.party import get_dashboard_info
+  18: from erpnext.selling.doctype.customer.customer import make_address
+  19: 
+  20: from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import (
+  21: 	get_income_account,
+  22: 	get_receivable_account,
+  23: 	send_registration_sms,
+  24: )
+  25: 
+  26: 
+  27: class Patient(Document):
+ 190: 		if not registration_fee:
+ 191: 			return
+ 192: 
+ 193: 		# Check if registration invoice already exists
+ 194: 		existing_item = frappe.db.exists(
+ 195: 			"Sales Invoice Item",
+ 196: 			{
+ 197: 				"reference_dt": "Patient",
+ 198: 				"reference_dn": self.name,
+ 199: 				"item_name": "Registration Fee",
+ 200: 				"docstatus": 0,
+ 201: 			},
+ 345: 
+ 346: 
+ 347: def make_invoice(patient, company):
+ 348: 	uom = frappe.db.exists("UOM", "Nos") or frappe.db.get_single_value("Stock Settings", "stock_uom")
+ 349: 	registration_item = frappe.db.get_single_value("Healthcare Settings", "registration_item") or None
+ 350: 	sales_invoice = frappe.new_doc("Sales Invoice")
+ 351: 	sales_invoice.customer = frappe.db.get_value("Patient", patient, "customer")
+ 352: 	sales_invoice.patient = patient
+ 353: 	sales_invoice.due_date = getdate()
+ 354: 	sales_invoice.company = company
+ 355: 	sales_invoice.is_pos = 0
+ 356: 	sales_invoice.debit_to = get_receivable_account(company)
+ 364: 			"qty": 1,
+ 365: 			"uom": uom or "Nos",
+ 366: 			"stock_uom": uom or "Nos",
+ 367: 			"rate": frappe.db.get_single_value("Healthcare Settings", "registration_fee"),
+ 368: 			"price_list_rate": frappe.db.get_single_value("Healthcare Settings", "registration_fee"),
+ 369: 			"income_account": get_income_account(None, company),
+ 370: 			"conversion_factor": 1,
+ 371: 			"reference_dt": "Patient",
+ 372: 			"reference_dn": patient,
+ 373: 		},
+ 374: 	)
+ 375: 
+
+--- FILE: healthcare/doctype/patient/test_patient.py ---
+  32: 		self.assertEqual(patient.status, "Disabled")
+  33: 
+  34: 		frappe.db.set_single_value("Global Defaults", "default_company", "_Test Company")
+  35: 		# check sales invoice and patient status
+  36: 		result = patient.invoice_patient_registration()
+  37: 		self.assertTrue(frappe.db.exists("Sales Invoice", result.get("name")))
+  38: 
+  39: 		invoice_doc = frappe.get_doc("Sales Invoice", result.get("name"))
+  40: 		self.assertTrue(invoice_doc.status, "Draft")
+  41: 
+  42: 		invoice_doc.submit()
+  43: 		self.assertTrue(patient.status, "Active")
+
+--- FILE: healthcare/doctype/healthcare_settings/healthcare_settings.py ---
+ 133: 			send_sms(number, messages)
+ 134: 		else:
+ 135: 			frappe.msgprint(doc.name + " has no mobile number to send registration SMS", alert=True)
+ 136: 
+ 137: 
+ 138: def get_receivable_account(company):
+ 139: 	receivable_account = get_account(None, "receivable_account", "Healthcare Settings", company)
+ 140: 	if receivable_account:
+ 141: 		return receivable_account
+ 142: 
+ 143: 	return frappe.get_cached_value("Company", company, "default_receivable_account")
+ 144: 
+ 145: 
+ 146: def get_income_account(practitioner, company):
+ 147: 	# check income account in Healthcare Practitioner
+ 148: 	if practitioner:
+ 149: 		income_account = get_account("Healthcare Practitioner", None, practitioner, company)
+ 150: 		if income_account:
+ 151: 			return income_account
+ 152: 
+ 153: 	# else check income account in Healthcare Settings
+ 154: 	income_account = get_account(None, "income_account", "Healthcare Settings", company)
+ 155: 	if income_account:
+ 156: 		return income_account
+
+--- FILE: healthcare/doctype/lab_test/lab_test.py ---
+ 135: 
+ 136: @frappe.whitelist()
+ 137: def create_multiple(doctype, docname):
+ 138: 	if not doctype or not docname:
+ 139: 		frappe.throw(
+ 140: 			_("Sales Invoice or Patient Encounter is required to create Lab Tests"),
+ 141: 			title=_("Insufficient Data"),
+ 142: 		)
+ 143: 
+ 144: 	lab_test_created = False
+ 145: 	if doctype == "Sales Invoice":
+ 146: 		lab_test_created = create_lab_test_from_invoice(docname)
+ 188: 	return lab_test_created
+ 189: 
+ 190: 
+ 191: def create_lab_test_from_invoice(sales_invoice):
+ 192: 	lab_tests_created = False
+ 193: 	invoice = frappe.get_doc("Sales Invoice", sales_invoice)
+ 194: 	if invoice and invoice.patient:
+ 195: 		patient = frappe.get_doc("Patient", invoice.patient)
+ 196: 		for item in invoice.items:
+ 197: 			lab_test_created = 0
+ 198: 			if item.reference_dt == "Service Request":
+ 199: 				lab_test_created = (
+ 210: 					if item.reference_dt == "Service Request":
+ 211: 						lab_test.service_request = item.reference_dn
+ 212: 					lab_test.save(ignore_permissions=True)
+ 213: 					if item.reference_dt != "Service Request":
+ 214: 						frappe.db.set_value(
+ 215: 							"Sales Invoice Item",
+ 216: 							item.name,
+ 217: 							{"reference_dt": "Lab Test", "reference_dn": lab_test.name},
+ 218: 						)
+ 219: 					if not lab_tests_created:
+ 220: 						lab_tests_created = lab_test.name
+ 221: 					else:
+
+--- FILE: healthcare/doctype/lab_test/test_lab_test.py ---
+   4: 
+   5: import frappe
+   6: from frappe.utils import getdate, nowtime
+   7: 
+   8: from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import (
+   9: 	get_income_account,
+  10: 	get_receivable_account,
+  11: )
+  12: from healthcare.healthcare.doctype.lab_test.lab_test import create_multiple
+  13: from healthcare.tests.utils import HealthcareTestSuite
+  14: 
+  15: 
+  65: 		lab_test.reload()
+  66: 		self.assertEqual(lab_test.sample, None)
+  67: 
+  68: 	def test_create_lab_tests_from_sales_invoice(self):
+  69: 		sales_invoice = create_sales_invoice()
+  70: 		create_multiple("Sales Invoice", sales_invoice.name)
+  71: 		sales_invoice.reload()
+  72: 		self.assertIsNotNone(sales_invoice.items[0].reference_dn)
+  73: 		self.assertIsNotNone(sales_invoice.items[1].reference_dn)
+  74: 
+  75: 	def test_create_lab_tests_from_patient_encounter(self):
+  76: 		patient_encounter = create_patient_encounter()
+ 150: def create_sales_invoice():
+ 151: 	patient = frappe.get_list("Patient", pluck="name")[0]
+ 152: 	insulin_resistance_template = frappe.get_doc("Lab Test Template", "_Test Lab Test - Sensitivity")
+ 153: 	blood_test_template = frappe.get_doc("Lab Test Template", "_Test Lab Test - with Sample")
+ 154: 
+ 155: 	sales_invoice = frappe.new_doc("Sales Invoice")
+ 156: 	sales_invoice.patient = patient
+ 157: 	sales_invoice.customer = frappe.db.get_value("Patient", patient, "customer")
+ 158: 	sales_invoice.due_date = getdate()
+ 159: 	sales_invoice.company = "_Test Company"
+ 160: 	sales_invoice.debit_to = get_receivable_account("_Test Company")
+ 161: 
+ 168: 				"item_name": entry.lab_test_name,
+ 169: 				"description": entry.lab_test_description,
+ 170: 				"qty": 1,
+ 171: 				"uom": "Nos",
+ 172: 				"conversion_factor": 1,
+ 173: 				"income_account": get_income_account(None, "_Test Company"),
+ 174: 				"rate": entry.lab_test_rate,
+ 175: 				"amount": entry.lab_test_rate,
+ 176: 			},
+ 177: 		)
+ 178: 
+ 179: 	sales_invoice.set_missing_values()
+
+--- FILE: healthcare/doctype/sample_collection/sample_collection.py ---
+  42: 							obs.get("component_observation_parent"),
+  43: 							{
+  44: 								"doc": "Sample Collection",
+  45: 								"docname": self.name,
+  46: 								"invoice": self.reference_name
+  47: 								if self.reference_doc == "Sales Invoice"
+  48: 								else None,
+  49: 							},
+  50: 						)
+  51: 						frappe.db.set_value(
+  52: 							"Observation Sample Collection",
+  53: 							obs.get("name"),
+ 416: 			return found
+ 417: 	return None
+ 418: 
+ 419: 
+ 420: def invoice(context):
+ 421: 	if context.sample_col.reference_doc == "Sales Invoice":
+ 422: 		return context.sample_col.get("reference_name")
+ 423: 	return None
+ 424: 
+ 425: 
+ 426: def sample_practitioner(context, obs):
+ 427: 	return (
+
+--- FILE: healthcare/doctype/fee_validity/fee_validity.py ---
+ 129: 	fee_validity.patient = visit.patient
+ 130: 	fee_validity.medical_department = get_visit_department(visit)
+ 131: 	fee_validity.reference_dt = visit.doctype
+ 132: 	fee_validity.reference_dn = visit.name
+ 133: 	fee_validity.sales_invoice_ref = frappe.db.get_value(
+ 134: 		"Sales Invoice Item", {"reference_dt": visit.doctype, "reference_dn": visit.name}, "parent"
+ 135: 	)
+ 136: 	fee_validity.max_visits = max_visits or 1
+ 137: 	fee_validity.visited = 0
+ 138: 	fee_validity.start_date = visit_date
+ 139: 	fee_validity.valid_till = visit_date + datetime.timedelta(days=int(valid_days or 1))
+ 140: 	fee_validity.save(ignore_permissions=True)
+ 276: 				fee_validity.start_date = visit_date
+ 277: 
+ 278: 		if not fee_validity.sales_invoice_ref:
+ 279: 			# an encounter is invoiced after the validity is created, unlike an appointment
+ 280: 			fee_validity.sales_invoice_ref = frappe.db.get_value(
+ 281: 				"Sales Invoice Item", {"reference_dt": visit.doctype, "reference_dn": visit.name}, "parent"
+ 282: 			)
+ 283: 
+ 284: 		fee_validity.save(ignore_permissions=True)
+ 285: 	else:
+ 286: 		# remove visit from fee validity reference when rescheduling a visit to date not in fee validity
+ 287: 		free_visit_validity = frappe.db.get_value(
+
+--- FILE: healthcare/doctype/fee_validity/test_fee_validity.py ---
+  14: 	manage_fee_validity,
+  15: 	query_fee_validity,
+  16: 	update_validity_status,
+  17: )
+  18: from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import (
+  19: 	get_income_account,
+  20: 	get_receivable_account,
+  21: )
+  22: from healthcare.healthcare.doctype.inpatient_record.inpatient_record import admit_patient
+  23: from healthcare.healthcare.doctype.inpatient_record.test_inpatient_record import (
+  24: 	create_inpatient,
+  25: 	get_healthcare_service_unit,
+ 675: 
+ 676: 		sales_invoice.cancel()
+ 677: 		self.assertFalse(frappe.db.get_value("Fee Validity", fee_validity, "sales_invoice_ref"))
+ 678: 
+ 679: 	def invoice_encounter(self, encounter):
+ 680: 		sales_invoice = frappe.new_doc("Sales Invoice")
+ 681: 		sales_invoice.patient = encounter.patient
+ 682: 		sales_invoice.customer = frappe.db.get_value("Patient", encounter.patient, "customer")
+ 683: 		sales_invoice.due_date = getdate()
+ 684: 		sales_invoice.company = "_Test Company"
+ 685: 		sales_invoice.debit_to = get_receivable_account("_Test Company")
+ 686: 		sales_invoice.append(
+ 688: 			{
+ 689: 				"item_code": "HLC-SI-001",
+ 690: 				"qty": 1,
+ 691: 				"uom": "Nos",
+ 692: 				"conversion_factor": 1,
+ 693: 				"income_account": get_income_account(None, "_Test Company"),
+ 694: 				"rate": 300,
+ 695: 				"amount": 300,
+ 696: 				"reference_dt": "Patient Encounter",
+ 697: 				"reference_dn": encounter.name,
+ 698: 			},
+ 699: 		)
+
+--- FILE: healthcare/doctype/clinical_procedure/clinical_procedure.py ---
+ 206: 		return customer
+ 207: 
+ 208: 	def get_consumable_price(self, item, customer, currency):
+ 209: 		ctx: ItemDetailsCtx = ItemDetailsCtx(
+ 210: 			{
+ 211: 				"doctype": "Sales Invoice",
+ 212: 				"item_code": item.item_code,
+ 213: 				"qty": item.qty,
+ 214: 				"uom": item.uom,
+ 215: 				"transaction_date": nowdate(),
+ 216: 				"company": self.company,
+ 217: 				"warehouse": self.warehouse,
+
+--- FILE: healthcare/doctype/insurance_claim/insurance_claim.py ---
+ 196: 			)
+ 197: 
+ 198: 		valid_statuses = ["Partly Invoiced", "Invoiced"]
+ 199: 
+ 200: 		PatientInsuranceCoverage = frappe.qb.DocType("Patient Insurance Coverage")
+ 201: 		SalesInvoiceItem = frappe.qb.DocType("Sales Invoice Item")
+ 202: 		SalesInvoice = frappe.qb.DocType("Sales Invoice")
+ 203: 		JournalEntryAccount = frappe.qb.DocType("Journal Entry Account")
+ 204: 
+ 205: 		filter_date_based_on = (
+ 206: 			SalesInvoice.posting_date
+ 207: 			if self.posting_date_based_on == "Sales Invoice"
+
+--- FILE: healthcare/doctype/service_request/test_service_request.py ---
+   5: from frappe.utils import getdate, nowdate, nowtime
+   6: 
+   7: import erpnext
+   8: 
+   9: from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import (
+  10: 	get_income_account,
+  11: 	get_receivable_account,
+  12: )
+  13: from healthcare.healthcare.doctype.lab_test.test_lab_test import create_lab_test
+  14: from healthcare.healthcare.doctype.patient_encounter.patient_encounter import (
+  15: 	create_patient_referral,
+  16: )
+ 281: 
+ 282: 	return patient_encounter
+ 283: 
+ 284: 
+ 285: def create_sales_invoice(patient, service_request, template, type):
+ 286: 	sales_invoice = frappe.new_doc("Sales Invoice")
+ 287: 	sales_invoice.patient = patient
+ 288: 	sales_invoice.customer = frappe.db.get_value("Patient", patient, "customer")
+ 289: 	sales_invoice.due_date = getdate()
+ 290: 	sales_invoice.currency = "INR"
+ 291: 	sales_invoice.company = "_Test Company"
+ 292: 	sales_invoice.debit_to = get_receivable_account("_Test Company")
+ 295: 			"items",
+ 296: 			{
+ 297: 				"qty": 1,
+ 298: 				"uom": "Nos",
+ 299: 				"conversion_factor": 1,
+ 300: 				"income_account": get_income_account(None, "_Test Company"),
+ 301: 				"rate": template.lab_test_rate,
+ 302: 				"amount": template.lab_test_rate,
+ 303: 				"reference_dt": service_request.doctype,
+ 304: 				"reference_dn": service_request.name,
+ 305: 				"cost_center": erpnext.get_default_cost_center("_Test Company"),
+ 306: 				"item_code": template.item,
+ 313: 			"items",
+ 314: 			{
+ 315: 				"qty": 1,
+ 316: 				"uom": "Nos",
+ 317: 				"conversion_factor": 1,
+ 318: 				"income_account": get_income_account(None, "_Test Company"),
+ 319: 				"reference_dt": service_request.doctype,
+ 320: 				"reference_dn": service_request.name,
+ 321: 				"cost_center": erpnext.get_default_cost_center("_Test Company"),
+ 322: 				"item_name": template.name,
+ 323: 				"description": template.name,
+ 324: 			},
+ 328: 			"items",
+ 329: 			{
+ 330: 				"qty": 1,
+ 331: 				"uom": "Nos",
+ 332: 				"conversion_factor": 1,
+ 333: 				"income_account": get_income_account(None, "_Test Company"),
+ 334: 				"rate": template.rate,
+ 335: 				"amount": template.rate,
+ 336: 				"reference_dt": service_request.doctype,
+ 337: 				"reference_dn": service_request.name,
+ 338: 				"cost_center": erpnext.get_default_cost_center("_Test Company"),
+ 339: 				"item_code": template.item,
+ 346: 			"items",
+ 347: 			{
+ 348: 				"qty": 1,
+ 349: 				"uom": "Nos",
+ 350: 				"conversion_factor": 1,
+ 351: 				"income_account": get_income_account(None, "_Test Company"),
+ 352: 				"rate": template.rate,
+ 353: 				"amount": template.rate,
+ 354: 				"reference_dt": service_request.doctype,
+ 355: 				"reference_dn": service_request.name,
+ 356: 				"cost_center": erpnext.get_default_cost_center("_Test Company"),
+ 357: 				"item_code": template.item_code,
+
+--- FILE: healthcare/doctype/observation/observation.py ---
+  30: 
+  31: class Observation(Document):
+  32: 	@property
+  33: 	def sales_invoice_status(self):
+  34: 		if self.sales_invoice:
+  35: 			return frappe.db.get_value("Sales Invoice", self.sales_invoice, "status")
+  36: 
+  37: 	def validate(self):
+  38: 		self.set_age()
+  39: 		self.set_result_time()
+  40: 		self.set_status()
+  41: 		self.reference = get_observation_reference(self)
+ 164: def get_root_observations(docname):
+ 165: 	"""Observations of a Diagnostic Report that are not components of another Observation"""
+ 166: 	reference = frappe.get_value("Diagnostic Report", docname, ["docname", "ref_doctype"], as_dict=True)
+ 167: 	observation = []
+ 168: 
+ 169: 	if reference.get("ref_doctype") == "Sales Invoice":
+ 170: 		observation = frappe.get_list(
+ 171: 			"Observation",
+ 172: 			fields=["*"],
+ 173: 			filters={
+ 174: 				"sales_invoice": reference.get("docname"),
+ 175: 				"parent_observation": "",
+ 929: 	)
+ 930: 
+ 931: 
+ 932: def set_diagnostic_report_status(doc):
+ 933: 	if not doc.has_component:
+ 934: 		ref_doctype = "Sales Invoice" if doc.sales_invoice else doc.reference_doctype
+ 935: 		ref_docname = doc.sales_invoice if doc.sales_invoice else doc.reference_docname
+ 936: 
+ 937: 		if doc.reference_doctype == "Sample Collection" and doc.reference_docname:
+ 938: 			ref_doctype, ref_docname = frappe.get_cached_value(
+ 939: 				"Sample Collection", doc.reference_docname, ["reference_doc", "reference_name"]
+ 940: 			)
+
+--- FILE: healthcare/doctype/observation/test_observation.py ---
+   6: import frappe
+   7: from frappe.custom.doctype.custom_field.custom_field import create_custom_fields
+   8: from frappe.utils import flt, getdate, nowtime
+   9: 
+  10: from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import (
+  11: 	get_income_account,
+  12: 	get_receivable_account,
+  13: )
+  14: from healthcare.healthcare.doctype.observation.observation import (
+  15: 	add_note,
+  16: 	is_numbers_with_exceptions,
+  17: 	numeric_value_in_band,
+ 826: 		}
+ 827: 		create_custom_fields(custom_fields, update=True)
+ 828: 
+ 829: 
+ 830: def create_sales_invoice(patient, item):
+ 831: 	sales_invoice = frappe.new_doc("Sales Invoice")
+ 832: 	sales_invoice.patient = patient
+ 833: 	sales_invoice.customer = frappe.db.get_value("Patient", patient, "customer")
+ 834: 	sales_invoice.due_date = getdate()
+ 835: 	sales_invoice.company = "_Test Company"
+ 836: 	sales_invoice.debit_to = get_receivable_account("_Test Company")
+ 837: 	sales_invoice.append(
+ 841: 			"item_name": item,
+ 842: 			"description": item,
+ 843: 			"qty": 1,
+ 844: 			"uom": "Nos",
+ 845: 			"conversion_factor": 1,
+ 846: 			"income_account": get_income_account(None, "_Test Company"),
+ 847: 			"rate": 300,
+ 848: 			"amount": 300,
+ 849: 		},
+ 850: 	)
+ 851: 
+ 852: 	sales_invoice.set_missing_values()
+
+--- FILE: healthcare/doctype/therapy_plan/test_therapy_plan.py ---
+   7: 
+   8: from healthcare.healthcare.doctype.patient_appointment.test_patient_appointment import (
+   9: 	create_appointment,
+  10: )
+  11: from healthcare.healthcare.doctype.therapy_plan.therapy_plan import (
+  12: 	make_sales_invoice,
+  13: 	make_therapy_session,
+  14: )
+  15: from healthcare.tests.utils import HealthcareTestSuite
+  16: 
+  17: 
+  18: class TestTherapyPlan(HealthcareTestSuite):
+ 119: 		# check linked item
+ 120: 		self.assertTrue(frappe.db.exists("Therapy Plan Template", {"linked_item": "Complete Rehab"}))
+ 121: 
+ 122: 		plan = create_therapy_plan(template)
+ 123: 		# invoice
+ 124: 		si = make_sales_invoice(plan.name, patient, "_Test Company", template)
+ 125: 		si.save()
+ 126: 
+ 127: 		therapy_plan_template_amt = frappe.db.get_value("Therapy Plan Template", template, "total_amount")
+ 128: 		self.assertEqual(si.items[0].amount, therapy_plan_template_amt)
+ 129: 
+ 130: 
+
+--- FILE: healthcare/doctype/therapy_plan/therapy_plan.py ---
+ 143: 		therapy_session.start_date = today()
+ 144: 	return therapy_session.as_dict()
+ 145: 
+ 146: 
+ 147: @frappe.whitelist()
+ 148: def make_sales_invoice(reference_name: str, patient: str, company: str, therapy_plan_template: str) -> dict:
+ 149: 	si = frappe.new_doc("Sales Invoice")
+ 150: 	si.company = company
+ 151: 	si.patient = patient
+ 152: 	si.customer = frappe.db.get_value("Patient", patient, "customer")
+ 153: 
+ 154: 	item = frappe.db.get_value("Therapy Plan Template", therapy_plan_template, "linked_item")
+ 155: 	price_list, price_list_currency = frappe.db.get_values(
+ 156: 		"Price List", {"selling": 1}, ["name", "currency"]
+ 157: 	)[0]
+ 158: 	ctx: ItemDetailsCtx = ItemDetailsCtx(
+ 159: 		{
+ 160: 			"doctype": "Sales Invoice",
+ 161: 			"item_code": item,
+ 162: 			"company": company,
+ 163: 			"customer": si.customer,
+ 164: 			"selling_price_list": price_list,
+ 165: 			"price_list_currency": price_list_currency,
+ 166: 			"currency": price_list_currency,
+
+--- FILE: healthcare/doctype/patient_appointment/patient_appointment.py ---
+  30: 	query_fee_validity,
+  31: 	validate_fee_validity_cancellation,
+  32: 	validate_visit_access,
+  33: )
+  34: from healthcare.healthcare.doctype.healthcare_settings.healthcare_settings import (
+  35: 	get_income_account,
+  36: 	get_receivable_account,
+  37: )
+  38: from healthcare.healthcare.doctype.patient_insurance_coverage.patient_insurance_coverage import (
+  39: 	make_insurance_coverage as generate_insurance_coverage,
+  40: )
+  41: from healthcare.healthcare.utils import get_appointment_billing_item_and_rate
+ 552: 		create_sales_invoice(appointment_doc, discount_percentage, discount_amount)
+ 553: 	update_fee_validity(appointment_doc)
+ 554: 
+ 555: 
+ 556: def create_sales_invoice(appointment_doc, discount_percentage=0, discount_amount=0):
+ 557: 	sales_invoice = frappe.new_doc("Sales Invoice")
+ 558: 	sales_invoice.patient = appointment_doc.patient
+ 559: 	sales_invoice.customer = frappe.get_value("Patient", appointment_doc.patient, "customer")
+ 560: 	sales_invoice.appointment = appointment_doc.name
+ 561: 	sales_invoice.due_date = getdate()
+ 562: 	sales_invoice.company = appointment_doc.company
+ 563: 	sales_invoice.debit_to = get_receivable_account(appointment_doc.company)
+ 585: 
+ 586: 	sales_invoice.set_missing_values(for_validate=True)
+ 587: 	sales_invoice.flags.ignore_mandatory = True
+ 588: 	sales_invoice.save(ignore_permissions=True)
+ 589: 	sales_invoice.submit()
+ 590: 	frappe.msgprint(_("Sales Invoice {0} created").format(sales_invoice.name), alert=True)
+ 591: 	frappe.db.set_value(
+ 592: 		"Patient Appointment",
+ 593: 		appointment_doc.name,
+ 594: 		{
+ 595: 			"invoiced": 1,
+ 596: 			"ref_sales_invoice": sales_invoice.name,
+ 637: def get_appointment_item(appointment_doc, item):
+ 638: 	details = get_appointment_billing_item_and_rate(appointment_doc)
+ 639: 	charge = appointment_doc.paid_amount or details.get("practitioner_charge")
+ 640: 	item.item_code = details.get("service_item")
+ 641: 	item.description = _("Consulting Charges: {0}").format(appointment_doc.practitioner)
+ 642: 	item.income_account = get_income_account(appointment_doc.practitioner, appointment_doc.company)
+ 643: 	item.cost_center = frappe.get_cached_value("Company", appointment_doc.company, "cost_center")
+ 644: 	item.rate = charge
+ 645: 	item.amount = charge
+ 646: 	item.qty = 1
+ 647: 	item.reference_dt = "Patient Appointment"
+ 648: 	item.reference_dn = appointment_doc.name
+ 663: 		frappe.db.set_value("Service Request", appointment.service_request, "status", "active-Request Status")
+ 664: 
+ 665: 	if appointment.invoiced:
+ 666: 		sales_invoice = check_sales_invoice_exists(appointment)
+ 667: 		if sales_invoice and cancel_sales_invoice(sales_invoice):
+ 668: 			msg = _("Appointment {0} and Sales Invoice {1} cancelled").format(
+ 669: 				appointment.name, sales_invoice.name
+ 670: 			)
+ 671: 		else:
+ 672: 			msg = _("Appointment Cancelled. Please review and cancel the invoice {0}").format(
+ 673: 				sales_invoice.name
+ 674: 			)
+ 697: 	return False
+ 698: 
+ 699: 
+ 700: def check_sales_invoice_exists(appointment):
+ 701: 	sales_invoice = frappe.db.get_value(
+ 702: 		"Sales Invoice Item",
+ 703: 		{"reference_dt": "Patient Appointment", "reference_dn": appointment.name},
+ 704: 		"parent",
+ 705: 	)
+ 706: 
+ 707: 	if sales_invoice:
+ 708: 		sales_invoice = frappe.get_doc("Sales Invoice", sales_invoice)
+
+--- FILE: healthcare/doctype/patient_appointment/test_patient_appointment.py ---
+ 104: 
+ 105: 		frappe.db.set_single_value("Healthcare Settings", "show_payment_popup", 1)
+ 106: 		appointment = create_appointment(self.patient, self.practitioner, add_days(nowdate(), 2), invoice=1)
+ 107: 		self.assertEqual(frappe.db.get_value("Patient Appointment", appointment.name, "invoiced"), 1)
+ 108: 		sales_invoice_name = frappe.db.get_value(
+ 109: 			"Sales Invoice Item", {"reference_dn": appointment.name}, "parent"
+ 110: 		)
+ 111: 		self.assertTrue(sales_invoice_name)
+ 112: 		self.assertEqual(
+ 113: 			frappe.db.get_value("Sales Invoice", sales_invoice_name, "company"), appointment.company
+ 114: 		)
+ 115: 		self.assertEqual(
+ 125: 		appointment = create_appointment(
+ 126: 			self.patient, self.practitioner, nowdate(), invoice=1, discount_amount=100
+ 127: 		)
+ 128: 		self.assertEqual(frappe.db.get_value("Patient Appointment", appointment.name, "invoiced"), 1)
+ 129: 		sales_invoice_name = frappe.db.get_value(
+ 130: 			"Sales Invoice Item", {"reference_dn": appointment.name}, "parent"
+ 131: 		)
+ 132: 		self.assertTrue(sales_invoice_name)
+ 133: 		self.assertEqual(
+ 134: 			frappe.db.get_value("Sales Invoice", sales_invoice_name, "company"),
+ 135: 			appointment.company,
+ 136: 		)
+ 137: 		self.assertEqual(
+ 138: 			frappe.db.get_value("Sales Invoice", sales_invoice_name, "patient"),
+ 139: 			appointment.patient,
+ 140: 		)
+ 141: 		self.assertEqual(
+ 142: 			frappe.db.get_value("Sales Invoice", sales_invoice_name, "paid_amount"),
+ 143: 			(appointment.paid_amount - 100),
+ 144: 		)
+ 145: 
+ 146: 	def test_auto_invoicing_with_discount_percentage(self):
+ 147: 		frappe.db.set_single_value("Healthcare Settings", "enable_free_follow_ups", 0)
+ 148: 		frappe.db.set_single_value("Healthcare Settings", "show_payment_popup", 1)
+ 149: 		appointment = create_appointment(
+ 150: 			self.patient, self.practitioner, nowdate(), invoice=1, discount_percentage=10
+ 151: 		)
+ 152: 		self.assertEqual(frappe.db.get_value("Patient Appointment", appointment.name, "invoiced"), 1)
+ 153: 		sales_invoice_name = frappe.db.get_value(
+ 154: 			"Sales Invoice Item", {"reference_dn": appointment.name}, "parent"
+ 155: 		)
+ 156: 		self.assertTrue(sales_invoice_name)
+ 157: 		self.assertEqual(
+ 158: 			frappe.db.get_value("Sales Invoice", sales_invoice_name, "company"),
+ 159: 			appointment.company,
+ 160: 		)
+ 161: 		self.assertEqual(
+ 162: 			frappe.db.get_value("Sales Invoice", sales_invoice_name, "patient"),
+ 163: 			appointment.patient,
+ 164: 		)
+ 165: 		self.assertEqual(
+ 166: 			frappe.db.get_value("Sales Invoice", sales_invoice_name, "paid_amount"),
+ 167: 			(appointment.paid_amount - (appointment.paid_amount * (10 / 100))),
+ 168: 		)
+ 169: 
+ 170: 	def test_auto_invoicing_based_on_practitioner_department(self):
+ 171: 		practitioner = frappe.get_list(
+ 172: 			"Healthcare Practitioner", filters={"last_name": "Healthcare Practitioner 0"}, pluck="name"
+ 199: 		self.assertEqual(appointment.invoiced, 1)
+ 200: 		self.assertEqual(appointment.billing_item, "HLC-SI-001")
+ 201: 		self.assertEqual(appointment.paid_amount, 200)
+ 202: 
+ 203: 		sales_invoice_name = frappe.db.get_value(
+ 204: 			"Sales Invoice Item", {"reference_dn": appointment.name}, "parent"
+ 205: 		)
+ 206: 		self.assertTrue(sales_invoice_name)
+ 207: 		self.assertEqual(
+ 208: 			frappe.db.get_value("Sales Invoice", sales_invoice_name, "paid_amount"), appointment.paid_amount
+ 209: 		)
+ 210: 
+ 227: 		self.assertEqual(appointment.invoiced, 1)
+ 228: 		self.assertEqual(appointment.billing_item, "HLC-SI-001")
+ 229: 		self.assertEqual(appointment.paid_amount, 1000)
+ 230: 
+ 231: 		sales_invoice_name = frappe.db.get_value(
+ 232: 			"Sales Invoice Item", {"reference_dn": appointment.name}, "parent"
+ 233: 		)
+ 234: 		self.assertTrue(sales_invoice_name)
+ 235: 
+ 236: 	def test_auto_invoicing_based_on_service_unit(self):
+ 237: 		frappe.db.set_single_value("Healthcare Settings", "enable_free_follow_ups", 0)
+ 238: 		frappe.db.set_single_value("Healthcare Settings", "show_payment_popup", 1)
+ 257: 		self.assertEqual(appointment.invoiced, 1)
+ 258: 		self.assertEqual(appointment.billing_item, "HLC-SI-001")
+ 259: 		self.assertEqual(appointment.paid_amount, 300)
+ 260: 
+ 261: 		sales_invoice_name = frappe.db.get_value(
+ 262: 			"Sales Invoice Item", {"reference_dn": appointment.name}, "parent"
+ 263: 		)
+ 264: 		self.assertTrue(sales_invoice_name)
+ 265: 
+ 266: 	def test_auto_invoicing_according_to_appointment_type_charge(self):
+ 267: 		frappe.db.set_value(
+ 268: 			"Healthcare Practitioner",
+ 289: 		self.assertEqual(appointment.invoiced, 1)
+ 290: 		self.assertEqual(appointment.billing_item, "HLC-SI-001")
+ 291: 		self.assertEqual(appointment.paid_amount, 200)
+ 292: 
+ 293: 		sales_invoice_name = frappe.db.get_value(
+ 294: 			"Sales Invoice Item", {"reference_dn": appointment.name}, "parent"
+ 295: 		)
+ 296: 		self.assertTrue(sales_invoice_name)
+ 297: 
+ 298: 	def test_appointment_cancel(self):
+ 299: 		frappe.db.set_single_value("Healthcare Settings", "enable_free_follow_ups", 1)
+ 300: 		appointment = create_appointment(self.patient, self.practitioner, nowdate())
+ 316: 		frappe.db.set_single_value("Healthcare Settings", "show_payment_popup", 1)
+ 317: 		appointment = create_appointment(self.patient, self.practitioner, add_days(nowdate(), 1), invoice=1)
+ 318: 		update_status(appointment.name, "Cancelled")
+ 319: 		# check invoice cancelled
+ 320: 		sales_invoice_name = frappe.db.get_value(
+ 321: 			"Sales Invoice Item", {"reference_dn": appointment.name}, "parent"
+ 322: 		)
+ 323: 		self.assertEqual(frappe.db.get_value("Sales Invoice", sales_invoice_name, "status"), "Cancelled")
+ 324: 
+ 325: 	def test_department_appointment_cancel_with_fee_validity_setting_on(self):
+ 326: 		frappe.db.set_single_value("Healthcare Settings", "enable_free_follow_ups", 1)
+ 327: 		appointment_type = frappe.get_doc(
+ 423: 		payment_required = check_payment_reqd(patient.name)
+ 424: 		assert payment_required is True
+ 425: 
+ 426: 	def test_sales_invoice_should_be_generated_for_new_patient_appointment(self):
+ 427: 		frappe.db.set_single_value("Healthcare Settings", "show_payment_popup", 1)
+ 428: 		invoice_count = frappe.db.count("Sales Invoice")
+ 429: 
+ 430: 		assert check_is_new_patient(self.patient)
+ 431: 		create_appointment(self.patient, self.practitioner, nowdate())
+ 432: 		new_invoice_count = frappe.db.count("Sales Invoice")
+ 433: 
+ 434: 		assert new_invoice_count == invoice_count + 1
+
+--- FILE: healthcare/doctype/inpatient_record/inpatient_record.py ---
+ 203: 							"Selling Price List not found. Please configure a valid Price List in the document."
+ 204: 						)
+ 205: 					)
+ 206: 				ctx: ItemDetailsCtx = ItemDetailsCtx(
+ 207: 					{
+ 208: 						"doctype": "Sales Invoice",
+ 209: 						"item_code": inpatient.get("item"),
+ 210: 						"company": self.company,
+ 211: 						"customer": frappe.db.get_value("Patient", self.patient, "customer"),
+ 212: 						"selling_price_list": self.price_list or price_list,
+ 213: 						"price_list_currency": self.currency or price_list_currency,
+ 214: 						"currency": self.currency or price_list_currency,
+ 786: 
+ 787: 	for item in doc.items:
+ 788: 		if not item.rate:
+ 789: 			ctx: ItemDetailsCtx = ItemDetailsCtx(
+ 790: 				{
+ 791: 					"doctype": "Sales Invoice",
+ 792: 					"item_code": item.get("item_code"),
+ 793: 					"company": doc.company,
+ 794: 					"customer": frappe.db.get_value("Patient", doc.patient, "customer"),
+ 795: 					"selling_price_list": doc.price_list or price_list,
+ 796: 					"price_list_currency": doc.currency or price_list_currency,
+ 797: 					"plc_conversion_rate": 1.0,
+
+--- FILE: healthcare/doctype/emergency_record/emergency_record.py ---
+ 234: 		self.inpatient_record = record.name
+ 235: 
+ 236: 	@frappe.whitelist()
+ 237: 	def create_sales_invoice(self) -> str:
+ 238: 		if frappe.db.exists(
+ 239: 			"Sales Invoice Item",
+ 240: 			{"reference_dt": self.doctype, "reference_dn": self.name, "docstatus": ["<", 2]},
+ 241: 		):
+ 242: 			frappe.throw(_("A Sales Invoice already exists for this Emergency Record"))
+ 243: 
+ 244: 		customer = frappe.db.get_value("Patient", self.patient, "customer")
+ 245: 		if not customer:
+ 247: 				_("Please set a Customer for Patient {0} to raise an invoice").format(
+ 248: 					frappe.bold(self.patient)
+ 249: 				)
+ 250: 			)
+ 251: 
+ 252: 		invoice = frappe.new_doc("Sales Invoice")
+ 253: 		invoice.patient = self.patient
+ 254: 		invoice.customer = customer
+ 255: 		invoice.company = self.company
+ 256: 		invoice.due_date = today()
+ 257: 		invoice.ref_practitioner = self.attending_practitioner
+ 258: 		self.append_billable_lines(invoice)
+
+--- FILE: healthcare/doctype/emergency_record/test_emergency_record.py ---
+ 236: 		record.assign_bed("_Test HSU - Occupancy - _TC", check_in=add_to_date(now_datetime(), hours=-2))
+ 237: 		invoice_name = record.create_sales_invoice()
+ 238: 		record.reload()
+ 239: 		self.assertEqual(record.sales_invoice, invoice_name)
+ 240: 
+ 241: 		invoice = frappe.get_doc("Sales Invoice", invoice_name)
+ 242: 		item_codes = [row.item_code for row in invoice.items]
+ 243: 		self.assertIn("HLC-SI-001", item_codes)
+ 244: 		bed_item = frappe.db.get_value(
+ 245: 			"Healthcare Service Unit Type", "_Test Service Unit Type - Occupancy", "item"
+ 246: 		)
+ 247: 		self.assertIn(bed_item, item_codes)
+
+--- FILE: healthcare/doctype/diagnostic_report/diagnostic_report.py ---
+  15: 		self.set_age()
+  16: 		self.set_title()
+  17: 		# set_diagnostic_status(self)
+  18: 
+  19: 	def before_insert(self):
+  20: 		if self.ref_doctype == "Sales Invoice" and self.docname:
+  21: 			self.practitioner = frappe.db.get_value(self.ref_doctype, self.docname, "ref_practitioner")
+  22: 
+  23: 	def set_age(self):
+  24: 		if not self.age:
+  25: 			patient_doc = frappe.get_doc("Patient", self.patient)
+  26: 			if patient_doc.dob:
+  28: 
+  29: 	def set_title(self):
+  30: 		self.title = f"{self.patient_name} - {self.age or ''} {self.gender}"
+  31: 
+  32: 	def set_reference_details(self):
+  33: 		if self.ref_doctype == "Sales Invoice" and self.docname:
+  34: 			self.reference_posting_date = frappe.db.get_value("Sales Invoice", self.docname, "posting_date")
+  35: 
+  36: 	@property
+  37: 	def sales_invoice_status(self):
+  38: 		return frappe.db.get_value(self.ref_doctype, self.docname, "status")
+  39: 
+  41: def diagnostic_report_print(diagnostic_report):
+  42: 	return get_observation_details(diagnostic_report)
+  43: 
+  44: 
+  45: def validate_observations_has_result(doc):
+  46: 	if doc.ref_doctype == "Sales Invoice":
+  47: 		submittable = True
+  48: 		observations = frappe.db.get_all(
+  49: 			"Observation",
+  50: 			{
+  51: 				"sales_invoice": doc.docname,
+  52: 				"docstatus": ["!=", 2],
+  79: 
+  80: 
+  81: @frappe.whitelist()
+  82: def set_observation_status(docname: str) -> None:
+  83: 	doc = frappe.get_doc("Diagnostic Report", docname)
+  84: 	if doc.ref_doctype == "Sales Invoice":
+  85: 		observations = frappe.db.get_all(
+  86: 			"Observation",
+  87: 			{
+  88: 				"sales_invoice": doc.docname,
+  89: 				"docstatus": ["!=", 2],
+  90: 				"has_component": False,
+
+--- FILE: healthcare/doctype/diagnostic_report/test_diagnostic_report.py ---
+ 283: 		frappe.db.set_single_value("Healthcare Settings", "create_observation_on_si_submit", 1)
+ 284: 		patient = frappe.get_list("Patient", pluck="name")[0]
+ 285: 		sales_invoice = create_sales_invoice(patient, observation_template)
+ 286: 
+ 287: 		diagnostic_report = frappe.db.get_value(
+ 288: 			"Diagnostic Report", {"ref_doctype": "Sales Invoice", "docname": sales_invoice.name}
+ 289: 		)
+ 290: 		self.assertTrue(diagnostic_report)
+ 291: 
+ 292: 		observations = frappe.get_all(
+ 293: 			"Observation",
+ 294: 			filters={"sales_invoice": sales_invoice.name, "parent_observation": ""},
+
+--- FILE: healthcare/doctype/patient_insurance_coverage/patient_insurance_coverage.py ---
+ 336: 
+ 337: 
+ 338: def get_item_price_list_rate(item_code, price_list, qty, company):
+ 339: 	ctx: ItemDetailsCtx = ItemDetailsCtx(
+ 340: 		{
+ 341: 			"doctype": "Sales Invoice",
+ 342: 			"item_code": item_code,
+ 343: 			"qty": qty,
+ 344: 			"selling_price_list": price_list,
+ 345: 			"currency": frappe.get_value("Price List", price_list, "currency"),
+ 346: 			"company": company,
+ 347: 			"plc_conversion_rate": 1.0,
+
+--- FILE: healthcare/doctype/patient_insurance_coverage/test_patient_insurance_coverage.py ---
+  55: 			frappe.get_doc("Patient", self.patient), "_Test Company"
+  56: 		)
+  57: 		sales_invoice = create_sales_invoice(appointment, appointments_to_invoice)
+  58: 
+  59: 		invoice_dict = frappe.db.get_value(
+  60: 			"Sales Invoice",
+  61: 			sales_invoice,
+  62: 			["total_insurance_coverage_amount", "patient_payable_amount"],
+  63: 			as_dict=1,
+  64: 		)
+  65: 		self.assertEqual(invoice_dict.total_insurance_coverage_amount, 192)
+  66: 		self.assertEqual(invoice_dict.patient_payable_amount, 48)
+ 140: 			"insurance_payor",
+ 141: 		],
+ 142: 		as_dict=True,
+ 143: 	)
+ 144: 
+ 145: 	sales_invoice = frappe.new_doc("Sales Invoice")
+ 146: 	sales_invoice.patient = appointment_doc.patient
+ 147: 	sales_invoice.customer = frappe.get_value("Patient", appointment_doc.patient, "customer")
+ 148: 	sales_invoice.appointment = appointment_doc.name
+ 149: 	sales_invoice.due_date = getdate()
+ 150: 	sales_invoice.company = appointment_doc.company
+ 151: 	sales_invoice.debit_to = get_receivable_account(appointment_doc.company)
+
+==========================================================================================
+5. EXISTING LINKED INVOICES
+==========================================================================================
+APPOINTMENTS FOR DOCTOR: 0
+
+No invoice will be created by this diagnostic.
+
+========== READ ONLY: NO DATABASE CHANGES ==========
+
+In [2]: Do you really want to exit ([y]/n)? 
+

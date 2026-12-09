@@ -1,0 +1,118 @@
+Apps in this namespace:
+frappe, erpnext, healthcare, emad_medical_custom
+
+In [1]: ========== APPOINTMENT TYPE CHILD FIELDS ==========
+[
+  {
+    "fieldname": "dt",
+    "type": "Link",
+    "options": "DocType",
+    "reqd": 0
+  },
+  {
+    "fieldname": "dn",
+    "type": "Dynamic Link",
+    "options": "dt",
+    "reqd": 0
+  },
+  {
+    "fieldname": "op_consulting_charge_item",
+    "type": "Link",
+    "options": "Item",
+    "reqd": 0
+  },
+  {
+    "fieldname": "op_consulting_charge",
+    "type": "Currency",
+    "options": null,
+    "reqd": 0
+  },
+  {
+    "fieldname": "column_break_4",
+    "type": "Column Break",
+    "options": null,
+    "reqd": 0
+  },
+  {
+    "fieldname": "inpatient_visit_charge_item",
+    "type": "Link",
+    "options": "Item",
+    "reqd": 0
+  },
+  {
+    "fieldname": "inpatient_visit_charge",
+    "type": "Currency",
+    "options": null,
+    "reqd": 0
+  }
+]
+
+========== APPOINTMENT TYPE BILLING HELPER ==========
+def get_appointment_type_billing_details(appointment_type, dep_su, is_inpatient):
+	from healthcare.healthcare.doctype.appointment_type.appointment_type import get_billing_details
+
+	if not dep_su:
+		return None, None
+
+	item_list = get_billing_details(appointment_type, dep_su)
+	service_item = None
+	practitioner_charge = None
+
+	if item_list:
+		if is_inpatient:
+			service_item = item_list.get("inpatient_visit_charge_item")
+			practitioner_charge = item_list.get("inpatient_visit_charge")
+		else:
+			service_item = item_list.get("op_consulting_charge_item")
+			practitioner_charge = item_list.get("op_consulting_charge")
+
+	return service_item, practitioner_charge
+
+
+========== PATIENT AFTER INSERT ==========
+	def after_insert(self):
+		if frappe.db.get_single_value("Healthcare Settings", "collect_registration_fee"):
+			frappe.db.set_value("Patient", self.name, "status", "Disabled")
+		else:
+			send_registration_sms(self)
+		self.reload()
+
+
+========== PATIENT VALIDATE ==========
+	def validate(self):
+		self.set_full_name()
+		self.validate_dob()
+		self.flags.is_new_doc = self.is_new()
+		self.flags.existing_customer = self.is_new() and bool(self.customer)
+
+
+========== APPOINTMENT VALIDATE ==========
+	def validate(self):
+		self.validate_overlaps()
+		self.validate_based_on_appointments_for()
+		self.validate_service_unit()
+		self.set_appointment_datetime()
+		self.validate_practitioner_unavailability()
+		self.validate_customer_created()
+		self.set_status()
+		self.set_title()
+		self.update_event()
+		self.set_position_in_queue()
+
+
+========== GENDER RECORDS ==========
+[]
+
+========== CUSTOMER GROUPS ==========
+[]
+
+========== TERRITORIES ==========
+[]
+
+========== COMPANY ==========
+{"name": "Dr. Emad Al-Shaibi Consultant Orthopedic Dispensary", "default_currency": "YER", "default_receivable_account": "1310 - Debtors - DECOD"}
+
+========== READ ONLY: NO CHANGES MADE ==========
+
+In [2]: Do you really want to exit ([y]/n)? 
+

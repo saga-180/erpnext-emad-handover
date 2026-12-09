@@ -1,0 +1,42 @@
+Apps in this namespace:
+frappe, erpnext, healthcare
+
+In [1]: 
+========== PRACTITIONER APPLY ==========
+
+========== FAILED: ROLLED BACK ==========
+[0;31m---------------------------------------------------------------------------[0m
+[0;31mMandatoryError[0m                            Traceback (most recent call last)
+File [0;32m/tmp/practitioner_apply_fixed.py:77[0m
+[1;32m     74[0m practitioner[38;5;241m.[39mpractitioner_type [38;5;241m=[39m [38;5;124m"[39m[38;5;124mInternal[39m[38;5;124m"[39m
+[1;32m     75[0m practitioner[38;5;241m.[39mdepartment [38;5;241m=[39m DEPARTMENT
+[0;32m---> 77[0m [43mpractitioner[49m[38;5;241;43m.[39;49m[43minsert[49m[43m([49m[43mignore_permissions[49m[38;5;241;43m=[39;49m[38;5;28;43;01mTrue[39;49;00m[43m)[49m
+[1;32m     78[0m [38;5;28mprint[39m([38;5;124m"[39m[38;5;124mPRACTITIONER CREATED:[39m[38;5;124m"[39m, practitioner[38;5;241m.[39mname)
+[1;32m     80[0m ensure_mapping([38;5;124m"[39m[38;5;124mincome_account[39m[38;5;124m"[39m, GENERAL_INCOME)
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:725[0m, in [0;36mDocument.insert[0;34m(self, ignore_permissions, ignore_links, ignore_if_duplicate, ignore_mandatory, set_name, set_child_names)[0m
+[1;32m    723[0m [38;5;28mself[39m[38;5;241m.[39mflags[38;5;241m.[39min_insert [38;5;241m=[39m [38;5;28;01mTrue[39;00m
+[1;32m    724[0m [38;5;28mself[39m[38;5;241m.[39mrun_before_save_methods()
+[0;32m--> 725[0m [38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43m_validate[49m[43m([49m[43m)[49m
+[1;32m    726[0m [38;5;28mself[39m[38;5;241m.[39mset_docstatus()
+[1;32m    727[0m [38;5;28mself[39m[38;5;241m.[39mflags[38;5;241m.[39min_insert [38;5;241m=[39m [38;5;28;01mFalse[39;00m
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:1067[0m, in [0;36mDocument._validate[0;34m(self)[0m
+[1;32m   1066[0m [38;5;28;01mdef[39;00m[38;5;250m [39m[38;5;21m_validate[39m([38;5;28mself[39m):
+[0;32m-> 1067[0m 	[38;5;28;43mself[39;49m[38;5;241;43m.[39;49m[43m_validate_mandatory[49m[43m([49m[43m)[49m
+[1;32m   1068[0m 	[38;5;28mself[39m[38;5;241m.[39m_validate_data_fields()
+[1;32m   1069[0m 	[38;5;28mself[39m[38;5;241m.[39m_validate_selects()
+
+File [0;32m~/erp_manual/frappe-bench/apps/frappe/frappe/model/document.py:1471[0m, in [0;36mDocument._validate_mandatory[0;34m(self)[0m
+[1;32m   1468[0m [38;5;28;01mif[39;00m frappe[38;5;241m.[39mflags[38;5;241m.[39mprint_messages:
+[1;32m   1469[0m 	[38;5;28mprint[39m([38;5;28mself[39m[38;5;241m.[39mas_json()[38;5;241m.[39mencode([38;5;124m"[39m[38;5;124mutf-8[39m[38;5;124m"[39m))
+[0;32m-> 1471[0m [38;5;28;01mraise[39;00m frappe[38;5;241m.[39mMandatoryError(
+[1;32m   1472[0m 	[38;5;124m"[39m[38;5;124m[[39m[38;5;132;01m{doctype}[39;00m[38;5;124m, [39m[38;5;132;01m{name}[39;00m[38;5;124m]: [39m[38;5;132;01m{fields}[39;00m[38;5;124m"[39m[38;5;241m.[39mformat(
+[1;32m   1473[0m 		fields[38;5;241m=[39m[38;5;124m"[39m[38;5;124m, [39m[38;5;124m"[39m[38;5;241m.[39mjoin(each[[38;5;241m0[39m] [38;5;28;01mfor[39;00m each [38;5;129;01min[39;00m missing), doctype[38;5;241m=[39m[38;5;28mself[39m[38;5;241m.[39mdoctype, name[38;5;241m=[39m[38;5;28mself[39m[38;5;241m.[39mname
+[1;32m   1474[0m 	)
+[1;32m   1475[0m )
+
+[0;31mMandatoryError[0m: [Healthcare Practitioner, Dr. Emad Al-Shaibi]: first_name
+
+In [2]: Do you really want to exit ([y]/n)? 
+
